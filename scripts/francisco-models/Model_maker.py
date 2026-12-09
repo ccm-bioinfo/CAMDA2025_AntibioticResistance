@@ -18,7 +18,7 @@ Etiqueta: columna 'adjusted_phenotype'; 'intermediate' -> 'resistant'; se excluy
 las filas con 'test' en 'dataset' (todo dentro de sparse_fileter).
 
 Salidas:
-    /files2/camda2026/representations/<etiqueta>/
+    /files2/camda2026/francisco/representations/<etiqueta>/
         tfidf_, svd_, nmf_<etiqueta>.pkl  modelos ajustados con TRAIN (nmf_ solo si se pidió)
         cols_<etiqueta>.npy               genes conservados (no vacíos en train)
         samples_<etiqueta>.txt            n_comp, modelos ajustados y accessions de train
@@ -72,7 +72,7 @@ N_JOBS = args.n_jobs
 SEMILLA = 42
 LABEL = make_label(ANTIBIOTICO, GENERO)        # p. ej. 'erythromycin_Streptococcus'
 
-RUTA_FACT = os.path.join("/files2/camda2026/representations", LABEL)  # TF-IDF / SVD / NMF (fuera de /home)
+RUTA_FACT = os.path.join("/files2/camda2026/francisco/representations", LABEL)  # TF-IDF / SVD / NMF (fuera de /home)
 RUTA_FOLDS = os.path.join(RUTA_FACT, "cv_folds")                      # representación reducida por fold
 RUTA_MODELOS = "modelos_fenotipo/"                           # clasificadores entrenados
 RUTA_RESULTADOS = os.path.join("resultados_fenotipo", LABEL)  # métricas, gráficas, log
