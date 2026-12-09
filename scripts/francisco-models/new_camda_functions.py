@@ -5,9 +5,17 @@ Funciones para el pipeline de predicción de fenotipo (resistente / susceptible)
 
     1. Carga de datos ............ get_data2
     2. Filtrado .................. sparse_fileter, make_label, available_combinations
-    3. Representación ............ get_tfidf, get_factorization, transforms2, transforms_test2
-    4. Respuesta y partición ..... get_y_ordinal, split_stratified_into_train_val_test
-    5. Entrenamiento ............. search_params_binary, train_and_save_binary_models
+    3. Representación ............ get_tfidf, get_factorization, transforms2, transforms_test2,
+                                   cv_fold_representations, saved_representation_status,
+                                   saved_representation_ok, save_sample_list
+    4. Respuesta y partición ..... get_y_ordinal, split_stratified_into_train_val_test, make_cv_folds
+    5. Entrenamiento ............. get_models_param_grid, cv_grid_search, train_and_save_binary_models,
+                                   search_params_binary
+
+Orden sin fuga de información (ver Model_maker.py):
+    filtrar -> split train/test (sobre conteos) -> folds sobre train
+    -> TF-IDF+SVD/NMF ajustados DENTRO de cada fold -> grid search CV
+    -> TF-IDF+SVD/NMF con todo train -> reajuste final -> test solo con transform
     6. Evaluación ................ results_report_phenotype, evaluate_models
     Utilidades ................... save_pickle_model, load_from_pickle
 
@@ -32,10 +40,18 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.svm import SVC
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import StandardScaler, LabelEncoder
-from sklearn.model_selection import train_test_split, GridSearchCV
+from sklearn.model_selection import train_test_split, GridSearchCV, StratifiedKFold, ParameterGrid
+from sklearn.metrics import get_scorer
+from sklearn.base import clone
+from joblib import Parallel, delayed
 from sklearn.utils.class_weight import compute_class_weight
 from sklearn.feature_extraction.text import TfidfTransformer
 from sklearn.decomposition import TruncatedSVD, NMF
+
+
+# Columna de metadata de la que se toma la etiqueta de fenotipo (resistant /
+# susceptible / intermediate). Todas las funciones usan esta constante.
+PHENOTYPE_COL = "adjusted_phenotype"
 
 
 # ==========================================================================
@@ -140,20 +156,21 @@ def available_combinations(metadata, intermediate='resistant', drop_test=True):
         metadata = metadata[~metadata["dataset"].str.contains("test", na=False)]
 
     # trabajar sobre una copia de la columna, nunca sobre la tabla original
-    fenotipo = _recode_intermediate(metadata["adjusted_phenotype"], intermediate)
+    fenotipo = _recode_intermediate(metadata[PHENOTYPE_COL], intermediate)
 
-    # tabla de conteos por fenotipo para cada antibiótico/género (los NaN se ignoran)
-    tabla = (metadata[["antibiotic", "gtdb_genus"]].assign(phenotype=fenotipo)
-             .groupby(["antibiotic", "gtdb_genus", "adjusted_phenotype"]).size()
+    # tabla de conteos por fenotipo RECODIFICADO para cada antibiótico/género (los NaN se ignoran)
+    tabla = (metadata[["antibiotic", "gtdb_genus"]].assign(fenotipo=fenotipo)
+             .groupby(["antibiotic", "gtdb_genus", "fenotipo"]).size()
              .unstack(fill_value=0))
+    tabla.columns.name = None
     tabla.insert(0, "n", tabla.sum(axis=1))
     return tabla.sort_values("n", ascending=False).reset_index()
 
 
 def _recode_intermediate(phenotype, intermediate='resistant'):
     """
-    Devuelve una COPIA de la columna phenotype con las muestras 'intermediate'
-    recodificadas ('resistant') o marcadas como NaN para descartarlas ('drop').
+    Devuelve una COPIA de la columna de fenotipo (PHENOTYPE_COL) con las muestras
+    'intermediate' recodificadas ('resistant') o marcadas como NaN para descartarlas ('drop').
     """
     if intermediate not in ("resistant", "drop"):
         raise ValueError("intermediate debe ser 'resistant' o 'drop'.")
@@ -194,7 +211,8 @@ def sparse_fileter(counts, metadata, antibiotic, genus=None, intermediate='resis
     genus : str o None, default=None
         Valor de la columna 'gtdb_genus' a conservar. None = no filtrar por género.
     intermediate : 'resistant' (default) o 'drop'
-        Qué hacer con las muestras de fenotipo 'intermediate':
+        Qué hacer con las muestras 'intermediate' de la columna PHENOTYPE_COL
+        ('adjusted_phenotype'):
         'resistant' -> se cuentan como resistentes (problema binario).
         'drop'      -> se eliminan.
         El cambio se hace sobre una copia; metadata NO se modifica.
@@ -206,8 +224,9 @@ def sparse_fileter(counts, metadata, antibiotic, genus=None, intermediate='resis
     Returns
     -------
     metadata_filtered : pd.DataFrame
-        Copia filtrada. 'phenotype' ya viene recodificada y la columna
-        'phenotype_original' conserva el valor original.
+        Copia filtrada. 'adjusted_phenotype' ya viene recodificada (solo
+        resistant / susceptible) y 'adjusted_phenotype_original' conserva el
+        valor original. La columna 'phenotype' no se toca.
     counts_filtered : csr_matrix
         Misma cantidad de filas y mismo orden que metadata_filtered.
     """
@@ -223,7 +242,7 @@ def sparse_fileter(counts, metadata, antibiotic, genus=None, intermediate='resis
     if drop_test:
         mask &= ~metadata["dataset"].str.contains("test", na=False)
     # fenotipo recodificado (copia; la tabla original no se toca)
-    fenotipo = _recode_intermediate(metadata["adjusted_phenotype"], intermediate)
+    fenotipo = _recode_intermediate(metadata[PHENOTYPE_COL], intermediate)
     # muestras sin fenotipo (o 'intermediate' con 'drop') no sirven para entrenar ni evaluar
     mask &= fenotipo.notna()
     mask = mask.to_numpy()
@@ -245,9 +264,14 @@ def sparse_fileter(counts, metadata, antibiotic, genus=None, intermediate='resis
     # Filtrar filas (mismas posiciones en metadata y en la matriz)
     rows_to_keep = np.where(mask)[0]
     metadata_filtered = metadata.iloc[rows_to_keep].copy()
-    metadata_filtered["phenotype_original"] = metadata_filtered["adjusted_phenotype"]
-    metadata_filtered["adjusted_phenotype"] = fenotipo.iloc[rows_to_keep].to_numpy()
+    metadata_filtered[f"{PHENOTYPE_COL}_original"] = metadata_filtered[PHENOTYPE_COL]
+    metadata_filtered[PHENOTYPE_COL] = fenotipo.iloc[rows_to_keep].to_numpy()
     counts_filtered = counts_matrix[rows_to_keep]
+
+    # La etiqueta final solo debe tener resistant / susceptible (sin intermedios ni NaN)
+    etiquetas = set(metadata_filtered[PHENOTYPE_COL].unique())
+    if not etiquetas <= {"resistant", "susceptible"}:
+        raise ValueError(f"Etiquetas inesperadas en {PHENOTYPE_COL}: {etiquetas}")
 
     # Con un solo antibiótico cada genoma debería aparecer una vez; si no,
     # el mismo genoma podría caer en train y en test a la vez.
@@ -273,6 +297,80 @@ def _row_index(amr_count, index=None):
     if len(index) != amr_count.shape[0]:
         raise ValueError(f"index tiene {len(index)} elementos y la matriz {amr_count.shape[0]} filas.")
     return index
+
+
+def _nonzero_columns(X):
+    """
+    Posiciones de las columnas (genes) que tienen al menos un valor distinto
+    de cero en X. Las demás no aportan nada a TF-IDF ni a SVD/NMF.
+    """
+    X = csr_matrix(X)
+    return np.flatnonzero(np.bincount(X.indices, minlength=X.shape[1]) > 0)
+
+
+def save_sample_list(index, fact_path, data_label, n_comp, models=("tfidf", "svd", "nmf"),
+                     drop_empty_cols=True):
+    """
+    Guarda en <fact_path>/samples_<data_label>.txt con qué se ajustaron
+    TF-IDF/SVD/NMF, para poder decidir después si se pueden reutilizar:
+
+        n_comp=<n>
+        models=tfidf,svd[,nmf]
+        cols=nonzero | cols=all
+        <accession 1>
+        <accession 2>
+        ...
+
+    Son solo nombres de muestras (unos KB), no ocupa espacio relevante.
+    """
+    with open(os.path.join(fact_path, f"samples_{data_label}.txt"), "w") as f:
+        f.write(f"n_comp={n_comp}\nmodels={','.join(models)}\n"
+                f"cols={'nonzero' if drop_empty_cols else 'all'}\n"
+                + "\n".join(map(str, index)) + "\n")
+
+
+def saved_representation_status(fact_path, data_label, index, n_comp):
+    """
+    Qué modelos guardados (tfidf, svd, nmf) se pueden reutilizar.
+
+    Devuelve el conjunto de modelos registrados en samples_<data_label>.txt
+    cuyo .pkl existe, SOLO si el archivo registra el mismo n_comp y
+    exactamente los mismos accessions (mismo orden) que `index` (los de TRAIN).
+    Si no coinciden, o no hay registro, devuelve un conjunto vacío.
+
+    Ejemplos: {"tfidf", "svd"} -> se reutilizan TF-IDF y SVD; si se pide NMF
+    solo se ajusta NMF. {"tfidf", "svd", "nmf"} -> no hay que ajustar nada.
+    (Acepta también registros antiguos sin la línea 'cols=': todas las columnas.)
+    """
+    archivo = os.path.join(fact_path, f"samples_{data_label}.txt")
+    if not os.path.exists(archivo):
+        return set()
+    with open(archivo) as f:
+        lineas = f.read().split()
+    if len(lineas) < 2 or lineas[0] != f"n_comp={n_comp}" or not lineas[1].startswith("models="):
+        return set()
+    resto = lineas[2:]
+    cols_mode = "all"
+    if resto and resto[0].startswith("cols="):
+        cols_mode = resto[0][len("cols="):]
+        resto = resto[1:]
+    if resto != [str(i) for i in index]:
+        return set()
+    if cols_mode == "nonzero" and not os.path.exists(os.path.join(fact_path, f"cols_{data_label}.npy")):
+        return set()
+    registrados = lineas[1][len("models="):].split(",")
+    disponibles = {m for m in registrados if os.path.exists(os.path.join(fact_path, f"{m}_{data_label}.pkl"))}
+    # TF-IDF y SVD van juntos: sin alguno de ellos no se reutiliza nada
+    return disponibles if {"tfidf", "svd"} <= disponibles else set()
+
+
+def saved_representation_ok(fact_path, data_label, index, n_comp, nmf=True):
+    """
+    True si se pueden reutilizar TODOS los modelos necesarios (TF-IDF, SVD y,
+    si nmf=True, NMF). Ver saved_representation_status.
+    """
+    requeridos = {"tfidf", "svd"} | ({"nmf"} if nmf else set())
+    return requeridos <= saved_representation_status(fact_path, data_label, index, n_comp)
 
 
 def get_tfidf(data):
@@ -321,11 +419,12 @@ def get_factorization(data, n_comp=100, nmf=True):
     -------
     fact_model : modelo ajustado (usar fact_model.transform(X)).
     """
+    # random_state fijo: mismos componentes en cada corrida (reproducible)
     if nmf == False:
-        fact_model = TruncatedSVD(n_components=n_comp)
+        fact_model = TruncatedSVD(n_components=n_comp, random_state=42)
         fact_model.fit(data)
     else:
-        fact_model = NMF(n_components=n_comp, init=None, max_iter=12000)
+        fact_model = NMF(n_components=n_comp, init=None, max_iter=12000, random_state=42)
         fact_model.fit(data)
 
     return fact_model
@@ -338,12 +437,18 @@ def transforms2(amr_count,
                 exist_vect=False,
                 fact_path=os.getcwd(),
                 n_comp=100,
-                index=None):
+                index=None,
+                nmf=True,
+                exist_nmf=None,
+                drop_empty_cols=True):
     """
-    Realiza transformaciones TF-IDF + reducción dimensional (SVD/NMF)
-    sobre una matriz de conteos AMR, y guarda los modelos ajustados en
-    fact_path como tfidf_<label>.pkl, svd_<label>.pkl y nmf_<label>.pkl
-    (o svd_count_/nmf_count_ si only_counts=True).
+    Realiza transformaciones TF-IDF + reducción dimensional (SVD y, si
+    nmf=True, NMF) sobre una matriz de conteos AMR, y guarda los modelos
+    ajustados en fact_path como tfidf_<label>.pkl, svd_<label>.pkl y
+    nmf_<label>.pkl (o svd_count_/nmf_count_ si only_counts=True).
+
+    IMPORTANTE: para evitar fuga de información, llamar SOLO con los datos de
+    entrenamiento; el test se transforma después con transforms_test2.
 
     La función está optimizada para trabajar con matrices sparse
     (`csr_matrix`) sin densificarlas innecesariamente.
@@ -357,133 +462,136 @@ def transforms2(amr_count,
     only_counts : bool, default=False
         Si True, omite TF-IDF y trabaja directamente con los conteos.
     exist_fact : bool, default=False
-        Si True, carga modelos SVD/NMF previamente guardados en lugar de ajustarlos.
+        Si True, carga el SVD guardado en lugar de ajustarlo.
     exist_vect : bool, default=False
-        Si True, carga un transformador TF-IDF previamente guardado.
+        Si True, carga el TF-IDF guardado (y la lista de columnas). Si es
+        False se reajusta todo (TF-IDF, SVD y NMF), porque dependen de él.
     fact_path : str
         Ruta donde guardar/cargar modelos.
     n_comp : int, default=100
         Número de componentes para SVD y NMF.
     index : array-like o None
-        Índice para las filas de amr_lsa / amr_nmf; normalmente
-        metadata_filtered.index (accessions), para que X y Y queden con el
-        mismo índice. Si es None se usa amr_count.index (si es DataFrame)
-        o 0..n-1 (si es matriz sparse).
+        Índice para las filas de amr_lsa / amr_nmf; normalmente los accessions
+        de las muestras, para que X y Y queden con el mismo índice. Si es None
+        se usa amr_count.index (si es DataFrame) o 0..n-1 (si es matriz sparse).
+        Si se da, al ajustar algo se actualiza samples_<label>.txt.
+    nmf : bool, default=True
+        Si False no se ajusta ni se aplica NMF (mucho más rápido) y amr_nmf es None.
+    exist_nmf : bool o None
+        Si True, carga el NMF guardado; si False lo ajusta (aunque TF-IDF y
+        SVD se carguen: así añadir NMF después no recalcula TF-IDF+SVD).
+        None = igual que exist_fact.
+    drop_empty_cols : bool, default=True
+        Solo pipeline TF-IDF. Si True, al ajustar se descartan los genes que
+        son cero en todas las muestras de amr_count; las columnas conservadas
+        se guardan en cols_<label>.npy y se aplican igual al test. Reduce
+        mucho el tamaño y el tiempo de SVD/NMF.
 
     Returns
     -------
     if only_counts=False:
-        X_tfidf : sparse matrix
+        X_tfidf : sparse matrix (solo con las columnas conservadas)
         tfidf_vect : TfidfTransformer
         amr_lsa : pd.DataFrame  (muestras x n_comp, SVD)
-        amr_nmf : pd.DataFrame  (muestras x n_comp, NMF)
+        amr_nmf : pd.DataFrame  (muestras x n_comp, NMF) o None si nmf=False
 
     if only_counts=True:
         amr_count : original input
         amr_lsa : pd.DataFrame
-        amr_nmf : pd.DataFrame
+        amr_nmf : pd.DataFrame o None si nmf=False
     """
     if not os.path.exists(fact_path):
         os.makedirs(fact_path)
 
-    # ==========================================================
-    # PIPELINE CON TF-IDF
-    # ==========================================================
+    prefix = '' if not only_counts else 'count_'
+    if not exist_vect:          # sin TF-IDF guardado, todo lo demás debe reajustarse
+        exist_fact = False
+        exist_nmf = False
+    if exist_nmf is None:
+        exist_nmf = exist_fact
+    ajustado_algo = not (exist_vect and exist_fact and (exist_nmf or not nmf))
+
+    # ------------------------------------------------------
+    # Matriz de entrada a la factorización: TF-IDF o conteos
+    # ------------------------------------------------------
     if not only_counts:
-
-        # ------------------------------------------------------
-        # Obtener o cargar TF-IDF
-        # ------------------------------------------------------
+        cols_file = os.path.join(fact_path, f"cols_{data_label}.npy")
         if not exist_vect:
-
-            tfidf_vect, X_tfidf = get_tfidf(amr_count)
+            # Columnas a conservar (solo se decide con estos datos, es decir, train)
+            if drop_empty_cols:
+                cols = _nonzero_columns(amr_count)
+                np.save(cols_file, cols)
+                print(f"columnas conservadas: {len(cols)} de {amr_count.shape[1]}")
+            else:
+                cols = None
+                if os.path.exists(cols_file):
+                    os.remove(cols_file)   # no dejar una lista vieja que se aplicaría al test
+            X_in = amr_count[:, cols] if cols is not None else amr_count
+            tfidf_vect, X_tfidf = get_tfidf(X_in)
+            save_pickle_model(tfidf_vect, fact_path, f'tfidf_{data_label}.pkl')
             print("tfidf hecho")
-
-            pkl_file = f'tfidf_{data_label}.pkl'
-            save_pickle_model(tfidf_vect, fact_path, pkl_file)
-
         else:
-
-            pkl_file = f'tfidf_{data_label}.pkl'
-            tfidf_vect = load_from_pickle(fact_path, pkl_file)
-
+            cols = np.load(cols_file) if os.path.exists(cols_file) else None
+            X_in = amr_count[:, cols] if cols is not None else amr_count
+            tfidf_vect = load_from_pickle(fact_path, f'tfidf_{data_label}.pkl')
             # IMPORTANTE:
             # NO usar .toarray()
-            X_tfidf = tfidf_vect.transform(amr_count)
+            X_tfidf = tfidf_vect.transform(X_in)
+        datos = X_tfidf
+    else:
+        datos = amr_count
 
-        # ------------------------------------------------------
-        # Obtener o cargar modelos de factorización
-        # ------------------------------------------------------
-        if not exist_fact:
-            print("inicia svd")
-            svd_fact = get_factorization(data=X_tfidf, n_comp=n_comp, nmf=False)
-            save_pickle_model(svd_fact, fact_path, f'svd_{data_label}.pkl')
-            print("terminó svd")
+    # ------------------------------------------------------
+    # SVD: cargar o ajustar
+    # ------------------------------------------------------
+    if exist_fact:
+        svd_fact = load_from_pickle(fact_path, f'svd_{prefix}{data_label}.pkl')
+    else:
+        print("inicia svd")
+        svd_fact = get_factorization(data=datos, n_comp=n_comp, nmf=False)
+        save_pickle_model(svd_fact, fact_path, f'svd_{prefix}{data_label}.pkl')
+        print("terminó svd")
 
+    # ------------------------------------------------------
+    # NMF (opcional): cargar o ajustar, independiente del SVD
+    # ------------------------------------------------------
+    nmf_fact = None
+    if nmf:
+        if exist_nmf:
+            nmf_fact = load_from_pickle(fact_path, f'nmf_{prefix}{data_label}.pkl')
+        else:
             print("inicia nmf")
-            nmf_fact = get_factorization(data=X_tfidf, n_comp=n_comp, nmf=True)
-            save_pickle_model(nmf_fact, fact_path, f'nmf_{data_label}.pkl')
+            nmf_fact = get_factorization(data=datos, n_comp=n_comp, nmf=True)
+            save_pickle_model(nmf_fact, fact_path, f'nmf_{prefix}{data_label}.pkl')
             print("terminó nmf")
 
-        else:
-            svd_fact = load_from_pickle(fact_path, f'svd_{data_label}.pkl')
-            nmf_fact = load_from_pickle(fact_path, f'nmf_{data_label}.pkl')
+    # Se escribe AL FINAL: si el proceso se corta antes, no queda marcado como
+    # completo. Solo se reescribe si se ajustó algo nuevo.
+    if index is not None and not only_counts and ajustado_algo:
+        modelos = ["tfidf", "svd"] + (["nmf"] if nmf else [])
+        save_sample_list(index, fact_path, data_label, n_comp, models=modelos,
+                         drop_empty_cols=cols is not None)
 
-        # ------------------------------------------------------
-        # Aplicar transformaciones
-        # ------------------------------------------------------
-        print("amr inicia")
+    # ------------------------------------------------------
+    # Aplicar transformaciones (solo los resultados reducidos se vuelven DataFrame)
+    # ------------------------------------------------------
+    print("amr inicia")
+    idx = _row_index(amr_count, index)
+    amr_lsa = pd.DataFrame(svd_fact.transform(datos), index=idx)
+    amr_nmf = pd.DataFrame(nmf_fact.transform(datos), index=idx) if nmf else None
 
-        amr_lsa = svd_fact.transform(X_tfidf)
-        amr_nmf = nmf_fact.transform(X_tfidf)
-
-        # ------------------------------------------------------
-        # Convertir SOLO resultados reducidos a DataFrame
-        # ------------------------------------------------------
-        idx = _row_index(amr_count, index)
-
-        amr_lsa = pd.DataFrame(amr_lsa, index=idx)
-        amr_nmf = pd.DataFrame(amr_nmf, index=idx)
-
+    if not only_counts:
         return X_tfidf, tfidf_vect, amr_lsa, amr_nmf
-
-    # ==========================================================
-    # PIPELINE SOLO CON CONTEOS
-    # ==========================================================
-    else:
-
-        if not exist_fact:
-            svd_fact = get_factorization(data=amr_count, n_comp=n_comp, nmf=False)
-            save_pickle_model(svd_fact, fact_path, f'svd_count_{data_label}.pkl')
-
-            nmf_fact = get_factorization(data=amr_count, n_comp=n_comp, nmf=True)
-            save_pickle_model(nmf_fact, fact_path, f'nmf_count_{data_label}.pkl')
-
-        else:
-            svd_fact = load_from_pickle(fact_path, f'svd_count_{data_label}.pkl')
-            nmf_fact = load_from_pickle(fact_path, f'nmf_count_{data_label}.pkl')
-
-        # ------------------------------------------------------
-        # Aplicar transformaciones
-        # ------------------------------------------------------
-        amr_lsa = svd_fact.transform(amr_count)
-        amr_nmf = nmf_fact.transform(amr_count)
-
-        # ------------------------------------------------------
-        # Índices opcionales
-        # ------------------------------------------------------
-        idx = _row_index(amr_count, index)
-
-        amr_lsa = pd.DataFrame(amr_lsa, index=idx)
-        amr_nmf = pd.DataFrame(amr_nmf, index=idx)
-
-        return amr_count, amr_lsa, amr_nmf
+    return amr_count, amr_lsa, amr_nmf
 
 
-def transforms_test2(amr_count, data_label, only_counts=False, fact_path=os.getcwd(), index=None):
+def transforms_test2(amr_count, data_label, only_counts=False, fact_path=os.getcwd(), index=None, nmf=True):
     """
-    Aplica a datos nuevos los modelos TF-IDF / SVD / NMF guardados por
-    transforms2 (no reajusta nada). Trabaja con la matriz sparse sin densificarla.
+    Aplica a datos nuevos (p. ej. el conjunto de prueba) los modelos
+    TF-IDF / SVD / NMF guardados por transforms2. NO reajusta nada: solo
+    transform, así el test no influye en la representación. Si en el ajuste
+    se descartaron columnas vacías (cols_<label>.npy), se descartan las mismas.
+    Trabaja con la matriz sparse sin densificarla.
 
     Parameters
     ----------
@@ -492,31 +600,141 @@ def transforms_test2(amr_count, data_label, only_counts=False, fact_path=os.getc
     only_counts : bool, True si los modelos se ajustaron sin TF-IDF.
     fact_path : str, carpeta donde están los .pkl.
     index : array-like o None, índice para las filas (ver transforms2).
+    nmf : bool, si False no se carga ni se aplica NMF (amr_nmf = None).
 
     Returns
     -------
     the_data : matriz TF-IDF sparse (o los conteos si only_counts=True)
     amr_lsa  : pd.DataFrame
-    amr_nmf  : pd.DataFrame
+    amr_nmf  : pd.DataFrame o None
     """
     prefix = 'count_' if only_counts else ''
 
     svd_fact = load_from_pickle(fact_path, f'svd_{prefix}{data_label}.pkl')
-    nmf_fact = load_from_pickle(fact_path, f'nmf_{prefix}{data_label}.pkl')
+    nmf_fact = load_from_pickle(fact_path, f'nmf_{prefix}{data_label}.pkl') if nmf else None
 
     if only_counts:
         the_data = amr_count
     else:
+        cols_file = os.path.join(fact_path, f"cols_{data_label}.npy")
+        X_in = amr_count[:, np.load(cols_file)] if os.path.exists(cols_file) else amr_count
         tfidf_vect = load_from_pickle(fact_path, f'tfidf_{data_label}.pkl')
         # IMPORTANTE:
         # NO usar .toarray()
-        the_data = tfidf_vect.transform(amr_count)
+        the_data = tfidf_vect.transform(X_in)
 
     idx = _row_index(amr_count, index)
     amr_lsa = pd.DataFrame(svd_fact.transform(the_data), index=idx)
-    amr_nmf = pd.DataFrame(nmf_fact.transform(the_data), index=idx)
+    amr_nmf = pd.DataFrame(nmf_fact.transform(the_data), index=idx) if nmf else None
 
     return the_data, amr_lsa, amr_nmf
+
+
+def cv_fold_representations(X_counts, folds, n_comp=100, nmf=True, index=None,
+                            cache_dir=None, data_label=None, drop_empty_cols=True):
+    """
+    Representación TF-IDF + SVD (+ NMF) DENTRO de cada fold del cross validation.
+
+    Para cada fold (train_k, val_k) ajusta TF-IDF y SVD/NMF SOLO con train_k y
+    transforma train_k y val_k. Así la parte de validación nunca influye en la
+    transformación con la que se evalúa (equivale a meter TF-IDF + SVD/NMF +
+    clasificador en un Pipeline dentro de GridSearchCV, pero ajustando la
+    transformación una sola vez por fold en lugar de una vez por combinación
+    de hiperparámetros). Con drop_empty_cols=True se descartan, en cada fold,
+    los genes que son cero en todo train_k.
+
+    Los modelos de cada fold se descartan; solo se conservan las matrices
+    reducidas (muestras x n_comp, pequeñas). Si se da cache_dir, cada fold se
+    guarda en <cache_dir>/cvfold<k>_<data_label>.npz (unos cientos de KB) junto
+    con los accessions y n_comp, y se reutiliza si coinciden exactamente. Si
+    el fold guardado tiene SVD pero no NMF y se pide NMF, solo se ajusta el NMF
+    (el TF-IDF del fold se recalcula, es rápido) y se añade al .npz.
+
+    Parameters
+    ----------
+    X_counts : csr_matrix, conteos de TRAIN (sin el test).
+    folds : lista de (idx_train_k, idx_val_k), posiciones dentro de X_counts
+            (salida de make_cv_folds).
+    n_comp : int, componentes de SVD y NMF.
+    nmf : bool, si False solo se calcula SVD.
+    index : array-like o None, accessions de las filas de X_counts.
+    cache_dir, data_label : opcionales, para guardar / reutilizar cada fold.
+    drop_empty_cols : bool, descartar genes vacíos en el train de cada fold.
+
+    Returns
+    -------
+    lista (un elemento por fold) de dicts:
+        {"train_idx": idx_train_k, "val_idx": idx_val_k,
+         "lsa": (Z_train_k, Z_val_k), "nmf": (Z_train_k, Z_val_k) o ausente}
+    """
+    index = np.asarray(_row_index(X_counts, index) if index is not None else np.arange(X_counts.shape[0])).astype(str)
+    if cache_dir:
+        os.makedirs(cache_dir, exist_ok=True)
+
+    def _tfidf_fold(tr, va, drop):
+        """TF-IDF ajustado con train_k (y columnas no vacías de train_k si drop)."""
+        Xtr, Xva = X_counts[tr], X_counts[va]
+        if drop:
+            cols = _nonzero_columns(Xtr)
+            Xtr, Xva = Xtr[:, cols], Xva[:, cols]
+        tfidf_k, T_tr = get_tfidf(Xtr)
+        return T_tr, tfidf_k.transform(Xva)
+
+    resultado = []
+    for k, (tr, va) in enumerate(folds, start=1):
+        fold = {"train_idx": tr, "val_idx": va}
+        cache = os.path.join(cache_dir, f"cvfold{k}_{data_label}.npz") if cache_dir else None
+
+        # ¿Hay un fold guardado con las mismas muestras y n_comp?
+        guardado = None
+        if cache and os.path.exists(cache):
+            z = dict(np.load(cache, allow_pickle=False))
+            if (int(z["n_comp"]) == n_comp and np.array_equal(z["acc_train"], index[tr])
+                    and np.array_equal(z["acc_val"], index[va])):
+                guardado = z
+
+        if guardado is not None:
+            # los folds antiguos no registran 'drop_cols': se ajustaron con todas las columnas
+            drop_k = bool(guardado.get("drop_cols", False))
+            fold["lsa"] = (guardado["lsa_train"], guardado["lsa_val"])
+            if nmf and bool(guardado["has_nmf"]):
+                fold["nmf"] = (guardado["nmf_train"], guardado["nmf_val"])
+                print(f"fold {k}: SVD y NMF reutilizados de {cache}")
+            elif nmf:
+                print(f"fold {k}: SVD reutilizado; ajustando solo NMF")
+                T_tr, T_va = _tfidf_fold(tr, va, drop_k)
+                nmf_k = get_factorization(T_tr, n_comp=n_comp, nmf=True)
+                fold["nmf"] = (nmf_k.transform(T_tr), nmf_k.transform(T_va))
+                del nmf_k, T_tr, T_va
+                guardado.update(has_nmf=True, nmf_train=fold["nmf"][0], nmf_val=fold["nmf"][1])
+                np.savez(cache, **guardado)
+            else:
+                print(f"fold {k}: SVD reutilizado de {cache}")
+            resultado.append(fold)
+            continue
+
+        # Ajustar SOLO con la parte de entrenamiento del fold
+        print(f"fold {k}: ajustando TF-IDF + SVD{' + NMF' if nmf else ''} con {len(tr)} muestras")
+        T_tr, T_va = _tfidf_fold(tr, va, drop_empty_cols)
+
+        svd_k = get_factorization(T_tr, n_comp=n_comp, nmf=False)
+        fold["lsa"] = (svd_k.transform(T_tr), svd_k.transform(T_va))
+        del svd_k
+
+        if nmf:
+            nmf_k = get_factorization(T_tr, n_comp=n_comp, nmf=True)
+            fold["nmf"] = (nmf_k.transform(T_tr), nmf_k.transform(T_va))
+            del nmf_k
+        del T_tr, T_va
+
+        if cache:
+            extra = {"nmf_train": fold["nmf"][0], "nmf_val": fold["nmf"][1]} if nmf else {}
+            np.savez(cache, n_comp=n_comp, has_nmf=nmf, drop_cols=drop_empty_cols,
+                     acc_train=index[tr], acc_val=index[va],
+                     lsa_train=fold["lsa"][0], lsa_val=fold["lsa"][1], **extra)
+        resultado.append(fold)
+
+    return resultado
 
 
 # ==========================================================================
@@ -531,7 +749,8 @@ def get_y_ordinal(metadata, ordinal=True):
     ----------
     metadata : pd.DataFrame (ya filtrada).
     ordinal : bool
-        False -> devuelve la columna 'phenotype' (resistant / susceptible).
+        False -> devuelve la columna PHENOTYPE_COL ('adjusted_phenotype'),
+                 ya recodificada por sparse_fileter (resistant / susceptible).
         True  -> devuelve el MIC recategorizado ('adjusted_mic') codificado
                  como clases ordinales, junto con el LabelEncoder.
 
@@ -555,7 +774,7 @@ def get_y_ordinal(metadata, ordinal=True):
 
         return Y, le
     else:
-        Y = metadata["phenotype"]
+        Y = metadata[PHENOTYPE_COL]
     return Y
 
 
@@ -620,66 +839,42 @@ def split_stratified_into_train_val_test(X, y, frac_train=0.6, frac_val=0.15, fr
     return x_train, y_train, x_val, y_val, x_test, y_test, class_w, scaler
 
 
+def make_cv_folds(y, n_splits=5, random_state=42):
+    """
+    Define de forma explícita los folds del cross validation.
+
+    Usa StratifiedKFold con shuffle=True y semilla fija: cada fold conserva la
+    proporción de resistentes / susceptibles, las muestras se mezclan antes de
+    repartirse (no dependen del orden de las filas) y los folds son siempre
+    los mismos para todos los clasificadores, para SVD y NMF, y entre corridas.
+
+    Parameters
+    ----------
+    y : etiquetas de TRAIN.
+    n_splits : int, número de folds.
+    random_state : int, semilla.
+
+    Returns
+    -------
+    lista de n_splits tuplas (idx_train_k, idx_val_k) con posiciones (0..n-1).
+    """
+    skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
+    return list(skf.split(np.zeros(len(y)), np.asarray(y)))
+
+
 # ==========================================================================
 # 5. Entrenamiento de modelos de fenotipo
 # ==========================================================================
 
-def search_params_binary(clf, X, y, param_grid, cv=5, scoring='accuracy'):
+def get_models_param_grid():
     """
-    Busca los mejores hiperparámetros de un clasificador con GridSearchCV
-    (validación cruzada de cv particiones, en paralelo con todos los núcleos).
+    Clasificadores a entrenar y su rejilla de hiperparámetros.
 
     Returns
     -------
-    best_model : clasificador reajustado con los mejores parámetros en todo X.
-    best_params : dict con los mejores parámetros.
-    best_score : float, score promedio de CV de esos parámetros.
+    dict {nombre: (clasificador_sin_ajustar, param_grid)}
     """
-    grid_search = GridSearchCV(
-        estimator=clf,
-        param_grid=param_grid,
-        cv=cv,
-        scoring=scoring,
-        n_jobs=-1
-    )
-
-    grid_search.fit(X, y)
-    best_model = grid_search.best_estimator_
-    best_params = grid_search.best_params_
-    best_score = grid_search.best_score_
-
-    return best_model, best_params, best_score
-
-
-def train_and_save_binary_models(X_train, y_train, label_file, output_dir="modelos_fenotipo",
-                                 params_dir=None, cv=5, scoring='accuracy'):
-    """
-    Entrena 5 clasificadores (RandomForest, KNN, LogisticRegression, SVC, LASSO),
-    cada uno con búsqueda de hiperparámetros por GridSearchCV, y los guarda.
-
-    Archivos generados:
-        <output_dir>/<Modelo>_<label_file>.pkl          un pickle por modelo
-        <params_dir>/parametros_optimos_<label_file>.txt  mejores parámetros y score CV
-
-    Parameters
-    ----------
-    X_train, y_train : datos de entrenamiento.
-    label_file : str, etiqueta para nombrar los archivos (ver make_label).
-    output_dir : str, carpeta para los modelos .pkl.
-    params_dir : str o None, carpeta para el txt de parámetros (None = output_dir).
-    cv : int, número de particiones de validación cruzada.
-    scoring : str, métrica para elegir hiperparámetros (p. ej. 'accuracy', 'balanced_accuracy').
-
-    Returns
-    -------
-    lista de tuplas (nombre, mejores_parámetros, mejor_score_cv).
-    """
-    os.makedirs(output_dir, exist_ok=True)
-    params_dir = params_dir or output_dir
-    os.makedirs(params_dir, exist_ok=True)
-
-    # Clasificadores y sus rejillas de hiperparámetros
-    models_param_grid = {
+    return {
         "RandomForest": (
             RandomForestClassifier(random_state=42),
             {"n_estimators": [50, 100, 200],
@@ -710,29 +905,163 @@ def train_and_save_binary_models(X_train, y_train, label_file, output_dir="model
         ),
     }
 
-    resultados = []
 
-    # Entrenar cada modelo con GridSearchCV y guardarlo
-    for nombre, (modelo, param_grid) in models_param_grid.items():
+def search_params_binary(clf, X, y, param_grid, cv=None, scoring='accuracy', n_jobs=-1):
+    """
+    Busca los mejores hiperparámetros con GridSearchCV sobre una matriz X YA
+    transformada (la transformación no se repite por fold). Para el pipeline
+    sin fuga de información usar cv_grid_search con cv_fold_representations.
+
+    cv : None -> StratifiedKFold(5, shuffle=True, random_state=42); o un int,
+         un objeto de sklearn o una lista de folds (make_cv_folds).
+
+    Returns
+    -------
+    best_model : clasificador reajustado con los mejores parámetros en todo X.
+    best_params : dict con los mejores parámetros.
+    best_score : float, score promedio de CV de esos parámetros.
+    """
+    if cv is None:
+        cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+    grid_search = GridSearchCV(
+        estimator=clf,
+        param_grid=param_grid,
+        cv=cv,
+        scoring=scoring,
+        n_jobs=n_jobs
+    )
+
+    grid_search.fit(X, y)
+    best_model = grid_search.best_estimator_
+    best_params = grid_search.best_params_
+    best_score = grid_search.best_score_
+
+    return best_model, best_params, best_score
+
+
+def _score_one(clf, params, Z_tr, y_tr, Z_va, y_va, scorer):
+    """Ajusta una copia de clf con params en el train del fold y la evalúa en su validación."""
+    modelo = clone(clf).set_params(**params)
+    modelo.fit(Z_tr, y_tr)
+    return scorer(modelo, Z_va, y_va)
+
+
+def cv_grid_search(clf, param_grid, fold_features, rep, y_train, scoring='accuracy', n_jobs=-1):
+    """
+    Grid search con cross validation sobre representaciones calculadas DENTRO
+    de cada fold (salida de cv_fold_representations).
+
+    Para cada combinación de hiperparámetros entrena en Z_train_k y evalúa en
+    Z_val_k para cada fold k, y promedia. Elige la combinación con mayor score
+    promedio (mismo criterio que GridSearchCV).
+
+    Parameters
+    ----------
+    clf : clasificador sin ajustar.
+    param_grid : dict de listas de hiperparámetros.
+    fold_features : salida de cv_fold_representations.
+    rep : 'lsa' o 'nmf', qué representación usar.
+    y_train : etiquetas de TRAIN (posiciones iguales a las de los folds).
+    scoring : métrica de sklearn (p. ej. 'accuracy', 'balanced_accuracy', 'f1_macro').
+    n_jobs : núcleos para evaluar combinaciones/folds en paralelo.
+
+    Returns
+    -------
+    best_params : dict
+    best_mean, best_std : score promedio y desviación entre folds de best_params
+    tabla : pd.DataFrame con el score de cada combinación en cada fold
+    """
+    y_train = np.asarray(y_train)
+    scorer = get_scorer(scoring)
+    combos = list(ParameterGrid(param_grid))
+
+    tareas = [(i, k) for i in range(len(combos)) for k in range(len(fold_features))]
+    scores = Parallel(n_jobs=n_jobs)(
+        delayed(_score_one)(clf, combos[i],
+                            fold_features[k][rep][0], y_train[fold_features[k]["train_idx"]],
+                            fold_features[k][rep][1], y_train[fold_features[k]["val_idx"]],
+                            scorer)
+        for i, k in tareas)
+
+    # tabla combinación x fold
+    matriz = np.full((len(combos), len(fold_features)), np.nan)
+    for (i, k), s in zip(tareas, scores):
+        matriz[i, k] = s
+    tabla = pd.DataFrame(matriz, columns=[f"fold{k + 1}" for k in range(len(fold_features))])
+    tabla.insert(0, "params", [str(c) for c in combos])
+    tabla["mean"] = matriz.mean(axis=1)
+    tabla["std"] = matriz.std(axis=1)
+
+    mejor = int(np.argmax(tabla["mean"].to_numpy()))
+    return combos[mejor], float(tabla["mean"].iloc[mejor]), float(tabla["std"].iloc[mejor]), tabla
+
+
+def train_and_save_binary_models(X_train, y_train, label_file, fold_features, rep,
+                                 output_dir="modelos_fenotipo", params_dir=None,
+                                 scoring='accuracy', n_jobs=-1):
+    """
+    Entrena 5 clasificadores (ver get_models_param_grid) con grid search y
+    cross validation sin fuga de información, y guarda el mejor de cada uno.
+
+    1. Elige hiperparámetros con cv_grid_search sobre fold_features (la
+       representación se ajustó dentro de cada fold).
+    2. Reajusta el clasificador con esos hiperparámetros en TODO X_train
+       (representación ajustada con todo train).
+
+    Archivos generados:
+        <output_dir>/<Modelo>_<label_file>.pkl              un pickle por modelo
+        <params_dir>/parametros_optimos_<label_file>.txt     mejores parámetros y score CV
+        <params_dir>/cv_resultados_<label_file>.csv          score de cada combinación en cada fold
+
+    Parameters
+    ----------
+    X_train : matriz reducida de TODO train (DataFrame de transforms2, rep elegida).
+    y_train : etiquetas de train (mismo orden que X_train y que los folds).
+    label_file : str, etiqueta para nombrar los archivos.
+    fold_features : salida de cv_fold_representations.
+    rep : 'lsa' o 'nmf' (debe coincidir con X_train).
+    output_dir : str, carpeta para los modelos .pkl.
+    params_dir : str o None, carpeta para txt/csv de CV (None = output_dir).
+    scoring : str, métrica para elegir hiperparámetros.
+    n_jobs : int, núcleos para el grid search.
+
+    Returns
+    -------
+    lista de dicts {"Modelo", "Mejores parámetros", "CV mean", "CV std"}.
+    """
+    os.makedirs(output_dir, exist_ok=True)
+    params_dir = params_dir or output_dir
+    os.makedirs(params_dir, exist_ok=True)
+
+    resultados, tablas = [], []
+
+    for nombre, (modelo, param_grid) in get_models_param_grid().items():
         print(f"Entrenando {nombre}...")
-        best_model, best_params, best_score = search_params_binary(modelo, X_train, y_train, param_grid,
-                                                                   cv=cv, scoring=scoring)
+        best_params, cv_mean, cv_std, tabla = cv_grid_search(modelo, param_grid, fold_features, rep,
+                                                             y_train, scoring=scoring, n_jobs=n_jobs)
+
+        # Reajuste final con todo train
+        best_model = clone(modelo).set_params(**best_params)
+        best_model.fit(X_train, y_train)
 
         modelo_path = os.path.join(output_dir, f"{nombre}_{label_file}.pkl")
         with open(modelo_path, "wb") as f:
             pickle.dump(best_model, f)
 
-        print(f"    {nombre}: score CV ({scoring}) = {best_score:.4f} | {best_params}")
-        resultados.append((nombre, best_params, best_score))
+        print(f"    {nombre}: score CV ({scoring}) = {cv_mean:.4f} ± {cv_std:.4f} | {best_params}")
+        resultados.append({"Modelo": f"{nombre}_{label_file}", "Mejores parámetros": str(best_params),
+                           "CV mean": cv_mean, "CV std": cv_std})
+        tablas.append(tabla.assign(Modelo=nombre))
 
-    # Guardar parámetros óptimos (un archivo por etiqueta, para no sobrescribir otros modelos)
-    resultados_path = os.path.join(params_dir, f"parametros_optimos_{label_file}.txt")
-    with open(resultados_path, "w") as f:
-        for nombre, params, score in resultados:
-            f.write(f"Modelo: {nombre}_{label_file}\n")
-            f.write(f"Mejores parámetros: {params}\n")
-            f.write(f"Mejor score (CV, {scoring}): {score:.4f}\n")
+    # Parámetros óptimos (un archivo por etiqueta, para no sobrescribir otros modelos)
+    with open(os.path.join(params_dir, f"parametros_optimos_{label_file}.txt"), "w") as f:
+        for r in resultados:
+            f.write(f"Modelo: {r['Modelo']}\n")
+            f.write(f"Mejores parámetros: {r['Mejores parámetros']}\n")
+            f.write(f"Mejor score (CV, {scoring}): {r['CV mean']:.4f} ± {r['CV std']:.4f}\n")
             f.write("-" * 40 + "\n")
+    pd.concat(tablas, ignore_index=True).to_csv(
+        os.path.join(params_dir, f"cv_resultados_{label_file}.csv"), index=False)
 
     return resultados
 

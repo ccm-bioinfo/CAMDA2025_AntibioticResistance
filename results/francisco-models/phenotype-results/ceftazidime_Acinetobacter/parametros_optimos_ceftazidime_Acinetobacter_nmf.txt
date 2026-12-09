@@ -1,0 +1,20 @@
+Modelo: RandomForest_ceftazidime_Acinetobacter_nmf
+Mejores parámetros: {'max_depth': 20, 'min_samples_split': 5, 'n_estimators': 50}
+Mejor score (CV, accuracy): 0.7643
+----------------------------------------
+Modelo: KNN_ceftazidime_Acinetobacter_nmf
+Mejores parámetros: {'n_neighbors': 5, 'weights': 'distance'}
+Mejor score (CV, accuracy): 0.7571
+----------------------------------------
+Modelo: LogisticRegression_ceftazidime_Acinetobacter_nmf
+Mejores parámetros: {'C': 10, 'solver': 'lbfgs'}
+Mejor score (CV, accuracy): 0.7107
+----------------------------------------
+Modelo: SVC_ceftazidime_Acinetobacter_nmf
+Mejores parámetros: {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Mejor score (CV, accuracy): 0.7571
+----------------------------------------
+Modelo: LASSO_ceftazidime_Acinetobacter_nmf
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, accuracy): 0.7714
+----------------------------------------

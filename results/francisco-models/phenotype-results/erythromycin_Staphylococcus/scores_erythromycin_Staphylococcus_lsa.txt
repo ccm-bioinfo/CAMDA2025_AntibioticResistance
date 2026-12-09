@@ -1,0 +1,6 @@
+                                            Modelo  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_erythromycin_Staphylococcus_lsa  0.789474       0.790661    0.788221              0.800219           0.789474
+             LASSO_erythromycin_Staphylococcus_lsa  0.793522       0.794386    0.790834              0.797358           0.793522
+LogisticRegression_erythromycin_Staphylococcus_lsa  0.797571       0.798577    0.795476              0.803343           0.797571
+      RandomForest_erythromycin_Staphylococcus_lsa  0.825911       0.826810    0.824252              0.832280           0.825911
+               SVC_erythromycin_Staphylococcus_lsa  0.813765       0.814757    0.812136              0.820969           0.813765

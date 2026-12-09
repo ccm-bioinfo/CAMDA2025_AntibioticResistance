@@ -1,0 +1,6 @@
+                                            Modelo  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_ciprofloxacin_Campylobacter_lsa  0.804469       0.804530    0.803857              0.804642           0.804469
+             LASSO_ciprofloxacin_Campylobacter_lsa  0.776536       0.775818    0.774502              0.776864           0.776536
+LogisticRegression_ciprofloxacin_Campylobacter_lsa  0.776536       0.776732    0.776194              0.777703           0.776536
+      RandomForest_ciprofloxacin_Campylobacter_lsa  0.804469       0.804211    0.803266              0.804408           0.804469
+               SVC_ciprofloxacin_Campylobacter_lsa  0.815642       0.814594    0.813312              0.817750           0.815642

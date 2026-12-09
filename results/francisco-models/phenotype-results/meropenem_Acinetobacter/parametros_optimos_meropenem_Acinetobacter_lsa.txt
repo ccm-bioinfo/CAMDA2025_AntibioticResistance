@@ -1,0 +1,20 @@
+Modelo: RandomForest_meropenem_Acinetobacter_lsa
+Mejores parámetros: {'max_depth': None, 'min_samples_split': 5, 'n_estimators': 200}
+Mejor score (CV, f1_macro): 0.9108 ± 0.0143
+----------------------------------------
+Modelo: KNN_meropenem_Acinetobacter_lsa
+Mejores parámetros: {'n_neighbors': 5, 'weights': 'distance'}
+Mejor score (CV, f1_macro): 0.8718 ± 0.0200
+----------------------------------------
+Modelo: LogisticRegression_meropenem_Acinetobacter_lsa
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.8815 ± 0.0147
+----------------------------------------
+Modelo: SVC_meropenem_Acinetobacter_lsa
+Mejores parámetros: {'C': 10, 'gamma': 'scale', 'kernel': 'linear'}
+Mejor score (CV, f1_macro): 0.8859 ± 0.0198
+----------------------------------------
+Modelo: LASSO_meropenem_Acinetobacter_lsa
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.8986 ± 0.0137
+----------------------------------------

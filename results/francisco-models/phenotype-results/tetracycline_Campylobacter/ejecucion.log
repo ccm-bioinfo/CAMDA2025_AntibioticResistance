@@ -1,0 +1,122 @@
+2026-11-28 14:40:05 [PID 3937577] Script iniciado: antibiótico=tetracycline | género=Campylobacter | n_comp=100 | NMF=False | folds=5 | scoring=f1_macro | n_jobs=32 | etiqueta=tetracycline_Campylobacter
+2026-11-28 14:40:05 [PID 3937577] Log en /home/jupyter-franciscosantiago/resultados_fenotipo/tetracycline_Campylobacter/ejecucion.log
+2026-11-28 14:40:05 [PID 3937577] >>> INICIA: get_data2 (carga de datos) | RAM 169 MB
+2026-11-28 14:40:05 [PID 3937577]     metadata: (29438, 11) | counts: (29438, 7023103)
+2026-11-28 14:40:05 [PID 3937577] <<< TERMINA: get_data2 (carga de datos) en 0.1 s | RAM 182 MB
+2026-11-28 14:40:05 [PID 3937577] >>> INICIA: sparse_fileter (tetracycline_Campylobacter) | RAM 182 MB
+2026-11-28 14:40:39 [PID 3937577]     metadata filtrada: (2469, 12) | counts filtrados: (2469, 7023103)
+2026-11-28 14:40:39 [PID 3937577] <<< TERMINA: sparse_fileter (tetracycline_Campylobacter) en 33.3 s | RAM 327 MB
+2026-11-28 14:40:39 [PID 3937577] >>> INICIA: get_y_ordinal | RAM 327 MB
+2026-11-28 14:40:39 [PID 3937577]     Y: (2469,) | clases: {'susceptible': 1744, 'resistant': 725}
+2026-11-28 14:40:39 [PID 3937577] <<< TERMINA: get_y_ordinal en 0.0 s | RAM 327 MB
+2026-11-28 14:40:39 [PID 3937577] >>> INICIA: partición 80/20 sobre los conteos | RAM 327 MB
+2026-11-28 14:40:39 [PID 3937577]     train: (1975, 7023103) {'susceptible': 1395, 'resistant': 580} | test: (494, 7023103) {'susceptible': 349, 'resistant': 145}
+2026-11-28 14:40:39 [PID 3937577] <<< TERMINA: partición 80/20 sobre los conteos en 0.1 s | RAM 328 MB
+2026-11-28 14:40:39 [PID 3937577]     folds: [395, 395, 395, 395, 395] muestras de validación por fold
+2026-11-28 14:40:39 [PID 3937577] >>> INICIA: representación por fold (5 folds, SVD, n_comp=100) | RAM 328 MB
+fold 1: ajustando TF-IDF + SVD con 1580 muestras
+2026-11-28 14:41:05 [PID 3937577] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:01:00 | RAM 1166 MB
+2026-11-28 14:42:05 [PID 3937577] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:02:00 | RAM 1369 MB
+fold 2: ajustando TF-IDF + SVD con 1580 muestras
+2026-11-28 14:43:05 [PID 3937577] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:03:00 | RAM 1421 MB
+fold 3: ajustando TF-IDF + SVD con 1580 muestras
+2026-11-28 14:44:05 [PID 3937577] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:04:00 | RAM 1203 MB
+2026-11-28 14:45:05 [PID 3937577] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:05:00 | RAM 1438 MB
+fold 4: ajustando TF-IDF + SVD con 1580 muestras
+2026-11-28 14:46:06 [PID 3937577] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:06:00 | RAM 1216 MB
+fold 5: ajustando TF-IDF + SVD con 1580 muestras
+2026-11-28 14:47:06 [PID 3937577] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:07:00 | RAM 1218 MB
+2026-11-28 14:48:06 [PID 3937577] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:08:00 | RAM 1450 MB
+2026-11-28 14:48:33 [PID 3937577] <<< TERMINA: representación por fold (5 folds, SVD, n_comp=100) en 474.4 s | RAM 579 MB
+2026-11-28 14:48:33 [PID 3937577] >>> INICIA: transforms2 con todo train (TF-IDF+SVD nuevos) | RAM 579 MB
+columnas conservadas: 289988 de 7023103
+tfidf hecho
+inicia svd
+2026-11-28 14:49:06 [PID 3937577] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:09:00 | RAM 1524 MB
+2026-11-28 14:50:06 [PID 3937577] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:10:00 | RAM 1598 MB
+terminó svd
+amr inicia
+2026-11-28 14:50:31 [PID 3937577] <<< TERMINA: transforms2 con todo train (TF-IDF+SVD nuevos) en 117.7 s | RAM 517 MB
+2026-11-28 14:50:31 [PID 3937577] >>> INICIA: transforms_test2 (test, solo transform) | RAM 517 MB
+2026-11-28 14:50:33 [PID 3937577] <<< TERMINA: transforms_test2 (test, solo transform) en 2.5 s | RAM 613 MB
+2026-11-28 14:50:33 [PID 3937577] >>> INICIA: entrenamiento (lsa) | RAM 613 MB
+Entrenando RandomForest...
+    RandomForest: score CV (f1_macro) = 0.8499 ± 0.0194 | {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 100}
+Entrenando KNN...
+    KNN: score CV (f1_macro) = 0.8465 ± 0.0188 | {'n_neighbors': 3, 'weights': 'distance'}
+Entrenando LogisticRegression...
+    LogisticRegression: score CV (f1_macro) = 0.8937 ± 0.0123 | {'C': 10, 'solver': 'lbfgs'}
+Entrenando SVC...
+    SVC: score CV (f1_macro) = 0.9206 ± 0.0130 | {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Entrenando LASSO...
+    LASSO: score CV (f1_macro) = 0.9053 ± 0.0152 | {'C': 100, 'solver': 'liblinear'}
+2026-11-28 14:50:55 [PID 3937577] <<< TERMINA: entrenamiento (lsa) en 21.7 s | RAM 618 MB
+2026-11-28 14:50:55 [PID 3937577] >>> INICIA: evaluación en test (lsa) | RAM 618 MB
+===== KNN_tetracycline_Campylobacter_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.74      0.66      0.69       145
+ susceptible       0.86      0.90      0.88       349
+
+    accuracy                           0.83       494
+   macro avg       0.80      0.78      0.79       494
+weighted avg       0.83      0.83      0.83       494
+
+===== LASSO_tetracycline_Campylobacter_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.88      0.79      0.83       145
+ susceptible       0.92      0.96      0.94       349
+
+    accuracy                           0.91       494
+   macro avg       0.90      0.87      0.88       494
+weighted avg       0.91      0.91      0.91       494
+
+===== LogisticRegression_tetracycline_Campylobacter_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.89      0.75      0.82       145
+ susceptible       0.90      0.96      0.93       349
+
+    accuracy                           0.90       494
+   macro avg       0.90      0.86      0.87       494
+weighted avg       0.90      0.90      0.90       494
+
+===== RandomForest_tetracycline_Campylobacter_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.85      0.63      0.72       145
+ susceptible       0.86      0.95      0.90       349
+
+    accuracy                           0.86       494
+   macro avg       0.86      0.79      0.81       494
+weighted avg       0.86      0.86      0.85       494
+
+===== SVC_tetracycline_Campylobacter_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.89      0.81      0.84       145
+ susceptible       0.92      0.96      0.94       349
+
+    accuracy                           0.91       494
+   macro avg       0.90      0.88      0.89       494
+weighted avg       0.91      0.91      0.91       494
+
+Scores guardados en 'resultados_fenotipo/tetracycline_Campylobacter/scores_tetracycline_Campylobacter_lsa.txt'.
+2026-11-28 14:50:56 [PID 3937577]     CV y test (lsa):
+                                           Modelo Representación  CV mean   CV std  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+      RandomForest_tetracycline_Campylobacter_lsa            lsa 0.849865 0.019390  0.858300       0.851274    0.813557              0.857531           0.858300
+               KNN_tetracycline_Campylobacter_lsa            lsa 0.846465 0.018782  0.829960       0.826900    0.787892              0.825860           0.829960
+LogisticRegression_tetracycline_Campylobacter_lsa            lsa 0.893703 0.012271  0.900810       0.898120    0.874259              0.900354           0.900810
+               SVC_tetracycline_Campylobacter_lsa            lsa 0.920608 0.013041  0.912955       0.911709    0.892144              0.912001           0.912955
+             LASSO_tetracycline_Campylobacter_lsa            lsa 0.905304 0.015176  0.906883       0.905207    0.883846              0.905867           0.906883
+2026-11-28 14:50:56 [PID 3937577] <<< TERMINA: evaluación en test (lsa) en 1.4 s | RAM 625 MB
+2026-11-28 14:50:56 [PID 3937577] Resumen (ordenado por CV f1_macro):
+                                           Modelo Representación  CV mean   CV std  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               SVC_tetracycline_Campylobacter_lsa            lsa 0.920608 0.013041  0.912955       0.911709    0.892144              0.912001           0.912955
+             LASSO_tetracycline_Campylobacter_lsa            lsa 0.905304 0.015176  0.906883       0.905207    0.883846              0.905867           0.906883
+LogisticRegression_tetracycline_Campylobacter_lsa            lsa 0.893703 0.012271  0.900810       0.898120    0.874259              0.900354           0.900810
+      RandomForest_tetracycline_Campylobacter_lsa            lsa 0.849865 0.019390  0.858300       0.851274    0.813557              0.857531           0.858300
+               KNN_tetracycline_Campylobacter_lsa            lsa 0.846465 0.018782  0.829960       0.826900    0.787892              0.825860           0.829960
+2026-11-28 14:50:56 [PID 3937577] Resultados en /home/jupyter-franciscosantiago/resultados_fenotipo/tetracycline_Campylobacter
+2026-11-28 14:50:56 [PID 3937577] === SCRIPT COMPLETADO OK en 00:10:51 ===

@@ -1,0 +1,6 @@
+                                     Modelo  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_meropenem_Klebsiella_lsa  0.857143       0.856877    0.853849              0.856868           0.857143
+             LASSO_meropenem_Klebsiella_lsa  0.888620       0.888879    0.887030              0.889810           0.888620
+LogisticRegression_meropenem_Klebsiella_lsa  0.888620       0.888761    0.886755              0.889070           0.888620
+      RandomForest_meropenem_Klebsiella_lsa  0.876513       0.875835    0.872861              0.876950           0.876513
+               SVC_meropenem_Klebsiella_lsa  0.915254       0.915283    0.913667              0.915322           0.915254

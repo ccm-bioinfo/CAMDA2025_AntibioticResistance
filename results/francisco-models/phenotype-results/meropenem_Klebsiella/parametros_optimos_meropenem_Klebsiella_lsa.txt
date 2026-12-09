@@ -1,0 +1,20 @@
+Modelo: RandomForest_meropenem_Klebsiella_lsa
+Mejores parámetros: {'max_depth': None, 'min_samples_split': 10, 'n_estimators': 200}
+Mejor score (CV, f1_macro): 0.8505 ± 0.0295
+----------------------------------------
+Modelo: KNN_meropenem_Klebsiella_lsa
+Mejores parámetros: {'n_neighbors': 3, 'weights': 'distance'}
+Mejor score (CV, f1_macro): 0.8385 ± 0.0270
+----------------------------------------
+Modelo: LogisticRegression_meropenem_Klebsiella_lsa
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.8574 ± 0.0283
+----------------------------------------
+Modelo: SVC_meropenem_Klebsiella_lsa
+Mejores parámetros: {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Mejor score (CV, f1_macro): 0.8868 ± 0.0222
+----------------------------------------
+Modelo: LASSO_meropenem_Klebsiella_lsa
+Mejores parámetros: {'C': 100, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.8599 ± 0.0251
+----------------------------------------

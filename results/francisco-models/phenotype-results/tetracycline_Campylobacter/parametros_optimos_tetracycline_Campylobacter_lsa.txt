@@ -1,0 +1,20 @@
+Modelo: RandomForest_tetracycline_Campylobacter_lsa
+Mejores parámetros: {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 100}
+Mejor score (CV, f1_macro): 0.8499 ± 0.0194
+----------------------------------------
+Modelo: KNN_tetracycline_Campylobacter_lsa
+Mejores parámetros: {'n_neighbors': 3, 'weights': 'distance'}
+Mejor score (CV, f1_macro): 0.8465 ± 0.0188
+----------------------------------------
+Modelo: LogisticRegression_tetracycline_Campylobacter_lsa
+Mejores parámetros: {'C': 10, 'solver': 'lbfgs'}
+Mejor score (CV, f1_macro): 0.8937 ± 0.0123
+----------------------------------------
+Modelo: SVC_tetracycline_Campylobacter_lsa
+Mejores parámetros: {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Mejor score (CV, f1_macro): 0.9206 ± 0.0130
+----------------------------------------
+Modelo: LASSO_tetracycline_Campylobacter_lsa
+Mejores parámetros: {'C': 100, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.9053 ± 0.0152
+----------------------------------------

@@ -1,0 +1,38 @@
+2026-11-28 12:30:16 18 combinaciones válidas
+2026-11-28 12:30:16 INICIA meropenem_Enterobacter (n=89)
+2026-11-28 12:33:20 OK     meropenem_Enterobacter
+2026-11-28 12:33:20 INICIA ciprofloxacin_Neisseria (n=234)
+2026-11-28 12:34:18 OK     ciprofloxacin_Neisseria
+2026-11-28 12:34:18 INICIA meropenem_Escherichia (n=259)
+2026-11-28 12:40:57 OK     meropenem_Escherichia
+2026-11-28 12:40:57 INICIA ceftazidime_Acinetobacter (n=351)
+2026-11-28 12:45:43 OK     ceftazidime_Acinetobacter
+2026-11-28 12:45:43 INICIA meropenem_Acinetobacter (n=596)
+2026-11-28 12:52:07 OK     meropenem_Acinetobacter
+2026-11-28 12:52:07 INICIA meropenem_Pseudomonas (n=596)
+2026-11-28 13:00:42 OK     meropenem_Pseudomonas
+2026-11-28 13:00:42 INICIA erythromycin_Streptococcus (n=752)
+2026-11-28 13:04:12 OK     erythromycin_Streptococcus
+2026-11-28 13:04:12 INICIA ceftazidime_Pseudomonas (n=787)
+2026-11-28 13:15:39 OK     ceftazidime_Pseudomonas
+2026-11-28 13:15:39 INICIA ciprofloxacin_Escherichia (n=829)
+2026-11-28 13:33:48 OK     ciprofloxacin_Escherichia
+2026-11-28 13:33:48 INICIA ciprofloxacin_Campylobacter (n=894)
+2026-11-28 13:37:52 OK     ciprofloxacin_Campylobacter
+2026-11-28 13:37:52 INICIA erythromycin_Staphylococcus (n=1231)
+2026-11-28 13:39:13 OK     erythromycin_Staphylococcus
+2026-11-28 13:39:13 INICIA tetracycline_Neisseria (n=1282)
+2026-11-28 13:41:03 OK     tetracycline_Neisseria
+2026-11-28 13:41:03 INICIA ciprofloxacin_Salmonella (n=1509)
+2026-11-28 14:00:47 OK     ciprofloxacin_Salmonella
+2026-11-28 14:00:47 INICIA meropenem_Klebsiella (n=2065)
+2026-11-28 14:40:04 OK     meropenem_Klebsiella
+2026-11-28 14:40:04 INICIA tetracycline_Campylobacter (n=2469)
+2026-11-28 14:50:58 OK     tetracycline_Campylobacter
+2026-11-28 14:50:58 INICIA gentamicin_Escherichia (n=2628)
+2026-11-28 15:43:38 OK     gentamicin_Escherichia
+2026-11-28 15:43:38 INICIA gentamicin_Klebsiella (n=2964)
+2026-11-28 16:44:49 OK     gentamicin_Klebsiella
+2026-11-28 16:44:49 INICIA gentamicin_Salmonella (n=3248)
+2026-11-28 17:26:49 OK     gentamicin_Salmonella
+2026-11-28 17:26:49 FIN

@@ -1,0 +1,20 @@
+Modelo: RandomForest_ceftazidime_Pseudomonas_lsa
+Mejores parámetros: {'max_depth': 10, 'min_samples_split': 5, 'n_estimators': 50}
+Mejor score (CV, f1_macro): 0.6088 ± 0.0427
+----------------------------------------
+Modelo: KNN_ceftazidime_Pseudomonas_lsa
+Mejores parámetros: {'n_neighbors': 7, 'weights': 'distance'}
+Mejor score (CV, f1_macro): 0.6091 ± 0.0455
+----------------------------------------
+Modelo: LogisticRegression_ceftazidime_Pseudomonas_lsa
+Mejores parámetros: {'C': 10, 'solver': 'lbfgs'}
+Mejor score (CV, f1_macro): 0.6425 ± 0.0341
+----------------------------------------
+Modelo: SVC_ceftazidime_Pseudomonas_lsa
+Mejores parámetros: {'C': 10, 'gamma': 'scale', 'kernel': 'linear'}
+Mejor score (CV, f1_macro): 0.6483 ± 0.0318
+----------------------------------------
+Modelo: LASSO_ceftazidime_Pseudomonas_lsa
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.6293 ± 0.0253
+----------------------------------------

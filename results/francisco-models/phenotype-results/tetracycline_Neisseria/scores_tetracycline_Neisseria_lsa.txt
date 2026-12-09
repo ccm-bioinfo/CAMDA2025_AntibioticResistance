@@ -1,0 +1,6 @@
+                                       Modelo  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_tetracycline_Neisseria_lsa  0.961089       0.960637    0.919243              0.960410           0.961089
+             LASSO_tetracycline_Neisseria_lsa  0.968872       0.968872    0.936855              0.968872           0.968872
+LogisticRegression_tetracycline_Neisseria_lsa  0.968872       0.968872    0.936855              0.968872           0.968872
+      RandomForest_tetracycline_Neisseria_lsa  0.945525       0.943488    0.881364              0.943546           0.945525
+               SVC_tetracycline_Neisseria_lsa  0.961089       0.961513    0.922795              0.962144           0.961089

@@ -1,0 +1,20 @@
+Modelo: RandomForest_ceftazidime_Acinetobacter_lsa
+Mejores parámetros: {'max_depth': None, 'min_samples_split': 5, 'n_estimators': 200}
+Mejor score (CV, f1_macro): 0.8435 ± 0.0292
+----------------------------------------
+Modelo: KNN_ceftazidime_Acinetobacter_lsa
+Mejores parámetros: {'n_neighbors': 7, 'weights': 'distance'}
+Mejor score (CV, f1_macro): 0.7656 ± 0.0679
+----------------------------------------
+Modelo: LogisticRegression_ceftazidime_Acinetobacter_lsa
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.8572 ± 0.0554
+----------------------------------------
+Modelo: SVC_ceftazidime_Acinetobacter_lsa
+Mejores parámetros: {'C': 1, 'gamma': 'scale', 'kernel': 'linear'}
+Mejor score (CV, f1_macro): 0.8568 ± 0.0582
+----------------------------------------
+Modelo: LASSO_ceftazidime_Acinetobacter_lsa
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.8528 ± 0.0367
+----------------------------------------

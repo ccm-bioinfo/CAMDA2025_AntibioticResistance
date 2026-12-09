@@ -1,0 +1,20 @@
+Modelo: RandomForest_gentamicin_Escherichia_lsa
+Mejores parámetros: {'max_depth': 20, 'min_samples_split': 5, 'n_estimators': 200}
+Mejor score (CV, f1_macro): 0.7156 ± 0.0139
+----------------------------------------
+Modelo: KNN_gentamicin_Escherichia_lsa
+Mejores parámetros: {'n_neighbors': 7, 'weights': 'distance'}
+Mejor score (CV, f1_macro): 0.7097 ± 0.0246
+----------------------------------------
+Modelo: LogisticRegression_gentamicin_Escherichia_lsa
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.6885 ± 0.0057
+----------------------------------------
+Modelo: SVC_gentamicin_Escherichia_lsa
+Mejores parámetros: {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Mejor score (CV, f1_macro): 0.7356 ± 0.0146
+----------------------------------------
+Modelo: LASSO_gentamicin_Escherichia_lsa
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.6966 ± 0.0092
+----------------------------------------

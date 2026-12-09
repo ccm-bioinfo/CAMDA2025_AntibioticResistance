@@ -1,0 +1,20 @@
+Modelo: RandomForest_ciprofloxacin_Neisseria_lsa
+Mejores parámetros: {'max_depth': None, 'min_samples_split': 5, 'n_estimators': 100}
+Mejor score (CV, f1_macro): 0.8843 ± 0.0384
+----------------------------------------
+Modelo: KNN_ciprofloxacin_Neisseria_lsa
+Mejores parámetros: {'n_neighbors': 7, 'weights': 'uniform'}
+Mejor score (CV, f1_macro): 0.9343 ± 0.0296
+----------------------------------------
+Modelo: LogisticRegression_ciprofloxacin_Neisseria_lsa
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.9713 ± 0.0273
+----------------------------------------
+Modelo: SVC_ciprofloxacin_Neisseria_lsa
+Mejores parámetros: {'C': 10, 'gamma': 'scale', 'kernel': 'linear'}
+Mejor score (CV, f1_macro): 0.9930 ± 0.0140
+----------------------------------------
+Modelo: LASSO_ciprofloxacin_Neisseria_lsa
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.9860 ± 0.0172
+----------------------------------------

@@ -1,0 +1,6 @@
+                                        Modelo  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_ciprofloxacin_Neisseria_lsa  0.914894       0.909521    0.881313              0.923852           0.914894
+             LASSO_ciprofloxacin_Neisseria_lsa  0.936170       0.936876    0.922056              0.938565           0.936170
+LogisticRegression_ciprofloxacin_Neisseria_lsa  0.957447       0.957447    0.946833              0.957447           0.957447
+      RandomForest_ciprofloxacin_Neisseria_lsa  0.893617       0.888927    0.856093              0.894135           0.893617
+               SVC_ciprofloxacin_Neisseria_lsa  0.978723       0.978959    0.974019              0.980243           0.978723

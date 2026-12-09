@@ -1,0 +1,20 @@
+Modelo: RandomForest_ciprofloxacin_Salmonella_lsa
+Mejores parámetros: {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 50}
+Mejor score (CV, f1_macro): 0.4950 ± 0.0004
+----------------------------------------
+Modelo: KNN_ciprofloxacin_Salmonella_lsa
+Mejores parámetros: {'n_neighbors': 3, 'weights': 'distance'}
+Mejor score (CV, f1_macro): 0.6259 ± 0.1148
+----------------------------------------
+Modelo: LogisticRegression_ciprofloxacin_Salmonella_lsa
+Mejores parámetros: {'C': 0.01, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.4950 ± 0.0004
+----------------------------------------
+Modelo: SVC_ciprofloxacin_Salmonella_lsa
+Mejores parámetros: {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Mejor score (CV, f1_macro): 0.6021 ± 0.0889
+----------------------------------------
+Modelo: LASSO_ciprofloxacin_Salmonella_lsa
+Mejores parámetros: {'C': 100, 'solver': 'saga'}
+Mejor score (CV, f1_macro): 0.6361 ± 0.1218
+----------------------------------------

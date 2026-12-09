@@ -1,0 +1,20 @@
+Modelo: RandomForest_erythromycin_Streptococcus_lsa
+Mejores parámetros: {'max_depth': 10, 'min_samples_split': 2, 'n_estimators': 50}
+Mejor score (CV, accuracy): 0.8536 ± 0.0240
+----------------------------------------
+Modelo: KNN_erythromycin_Streptococcus_lsa
+Mejores parámetros: {'n_neighbors': 3, 'weights': 'distance'}
+Mejor score (CV, accuracy): 0.8602 ± 0.0252
+----------------------------------------
+Modelo: LogisticRegression_erythromycin_Streptococcus_lsa
+Mejores parámetros: {'C': 10, 'solver': 'lbfgs'}
+Mejor score (CV, accuracy): 0.8602 ± 0.0062
+----------------------------------------
+Modelo: SVC_erythromycin_Streptococcus_lsa
+Mejores parámetros: {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Mejor score (CV, accuracy): 0.8702 ± 0.0203
+----------------------------------------
+Modelo: LASSO_erythromycin_Streptococcus_lsa
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, accuracy): 0.8702 ± 0.0121
+----------------------------------------

@@ -1,18 +1,33 @@
 """
-Pipeline completo de predicción de fenotipo para UN antibiótico y (opcionalmente) UN género:
+Pipeline completo de predicción de fenotipo para UN antibiótico y (opcionalmente) UN género,
+sin fuga de información del test ni de los folds de validación:
 
-    carga -> filtrado -> TF-IDF + SVD/NMF -> partición 80/20
-          -> entrenamiento (5 clasificadores) -> evaluación (métricas + gráficas)
+    carga -> filtrado -> split 80/20 (sobre conteos) -> 5 folds estratificados sobre train
+          -> TF-IDF + SVD (+ NMF) ajustados DENTRO de cada fold -> grid search CV
+          -> TF-IDF + SVD (+ NMF) con todo train -> reajuste final de cada clasificador
+          -> test: solo transform -> métricas + gráficas
 
 Uso:
-    python -u Streptococcus26.py                                   # erythromycin + Streptococcus
-    python -u Streptococcus26.py --antibiotico meropenem --genero Klebsiella
-    python -u Streptococcus26.py --antibiotico meropenem --genero ninguno   # solo antibiótico
+    python -u Model_maker.py                                   # erythromycin + Streptococcus
+    python -u Model_maker.py --antibiotico meropenem --genero Klebsiella
+    python -u Model_maker.py --antibiotico meropenem --genero ninguno   # solo antibiótico
+    python -u Model_maker.py --sin_nmf                        # solo SVD (mucho más rápido)
+    python -u Model_maker.py --n_jobs 32 --folds 5 --scoring f1_macro
+
+Etiqueta: columna 'adjusted_phenotype'; 'intermediate' -> 'resistant'; se excluyen
+las filas con 'test' en 'dataset' (todo dentro de sparse_fileter).
 
 Salidas:
-    data_models/                          tfidf_/svd_/nmf_<etiqueta>.pkl (se reutilizan si ya existen)
+    /files2/camda2026/representations/<etiqueta>/
+        tfidf_, svd_, nmf_<etiqueta>.pkl  modelos ajustados con TRAIN (nmf_ solo si se pidió)
+        cols_<etiqueta>.npy               genes conservados (no vacíos en train)
+        samples_<etiqueta>.txt            n_comp, modelos ajustados y accessions de train
+        cv_folds/cvfold<k>_<etiqueta>.npz representación reducida de cada fold (pequeños)
+      Se reutilizan si coinciden accessions de train y n_comp. Si ya hay TF-IDF+SVD y se
+      pide NMF, solo se ajusta NMF (en el modelo final y en cada fold).
     modelos_fenotipo/                     <Modelo>_<etiqueta>_<lsa|nmf>.pkl
-    resultados_fenotipo/<etiqueta>/       log, métricas, reportes, gráficas, parámetros óptimos
+    resultados_fenotipo/<etiqueta>/       log, accessions train/test, resultados de CV,
+                                          métricas de test, reportes, gráficas
 """
 import sys
 import time
@@ -29,9 +44,10 @@ matplotlib.use("Agg")
 
 import pandas as pd
 
-from new_camda_functions import (get_data2, sparse_fileter, make_label, transforms2, get_y_ordinal,
-                                 split_stratified_into_train_val_test, train_and_save_binary_models,
-                                 evaluate_models)
+from new_camda_functions import (get_data2, sparse_fileter, make_label, get_y_ordinal,
+                                 split_stratified_into_train_val_test, make_cv_folds,
+                                 cv_fold_representations, saved_representation_status, transforms2,
+                                 transforms_test2, train_and_save_binary_models, evaluate_models)
 
 # ---------------------------------------------------------------------------
 # Configuración
@@ -40,17 +56,27 @@ parser = argparse.ArgumentParser(description="Entrena modelos de fenotipo para u
 parser.add_argument("--antibiotico", default="erythromycin")
 parser.add_argument("--genero", default="Streptococcus", help="'ninguno' para filtrar solo por antibiótico")
 parser.add_argument("--n_comp", type=int, default=100, help="componentes de SVD y NMF")
+parser.add_argument("--sin_nmf", action="store_true", help="no calcular NMF (solo SVD)")
+parser.add_argument("--folds", type=int, default=5, help="folds del cross validation")
+parser.add_argument("--scoring", default="f1_macro", help="métrica para elegir hiperparámetros")
+parser.add_argument("--n_jobs", type=int, default=32, help="núcleos para el grid search (dejar margen)")
 args = parser.parse_args()
 
 ANTIBIOTICO = args.antibiotico
 GENERO = None if args.genero.lower() in ("ninguno", "none", "") else args.genero
 N_COMP = args.n_comp
+USAR_NMF = not args.sin_nmf
+N_FOLDS = args.folds
+SCORING = args.scoring
+N_JOBS = args.n_jobs
+SEMILLA = 42
 LABEL = make_label(ANTIBIOTICO, GENERO)        # p. ej. 'erythromycin_Streptococcus'
 
-RUTA_FACT = "data_models/"                                   # TF-IDF / SVD / NMF
+RUTA_FACT = os.path.join("/files2/camda2026/representations", LABEL)  # TF-IDF / SVD / NMF (fuera de /home)
+RUTA_FOLDS = os.path.join(RUTA_FACT, "cv_folds")                      # representación reducida por fold
 RUTA_MODELOS = "modelos_fenotipo/"                           # clasificadores entrenados
 RUTA_RESULTADOS = os.path.join("resultados_fenotipo", LABEL)  # métricas, gráficas, log
-for d in (RUTA_FACT, RUTA_MODELOS, RUTA_RESULTADOS):
+for d in (RUTA_FACT, RUTA_FOLDS, RUTA_MODELOS, RUTA_RESULTADOS):
     os.makedirs(d, exist_ok=True)
 
 # ---------------------------------------------------------------------------
@@ -140,7 +166,8 @@ faulthandler.enable(file=_log_fh)
 faulthandler.dump_traceback_later(TRACEBACK_SEG, repeat=True, file=_log_fh)
 
 threading.Thread(target=latido, daemon=True).start()
-log.info(f"Script iniciado: antibiótico={ANTIBIOTICO} | género={GENERO} | n_comp={N_COMP} | etiqueta={LABEL}")
+log.info(f"Script iniciado: antibiótico={ANTIBIOTICO} | género={GENERO} | n_comp={N_COMP} | NMF={USAR_NMF} | "
+         f"folds={N_FOLDS} | scoring={SCORING} | n_jobs={N_JOBS} | etiqueta={LABEL}")
 log.info(f"Log en {os.path.abspath(LOG_FILE)}")
 
 # ---------------------------------------------------------------------------
@@ -156,48 +183,85 @@ try:
         del counts  # ya no se necesita la matriz completa
         log.info(f"    metadata filtrada: {metadata_f.shape} | counts filtrados: {counts_f.shape}")
 
-    # Si los modelos de representación ya existen, se cargan en lugar de reajustarlos
-    exist_vect = os.path.exists(os.path.join(RUTA_FACT, f"tfidf_{LABEL}.pkl"))
-    exist_fact = exist_vect and all(os.path.exists(os.path.join(RUTA_FACT, f"{m}_{LABEL}.pkl"))
-                                    for m in ("svd", "nmf"))
-    with Paso(f"transforms2 (TF-IDF + SVD + NMF, n_comp={N_COMP}; "
-              f"tfidf {'cargado' if exist_vect else 'nuevo'}, svd/nmf {'cargados' if exist_fact else 'nuevos'})"):
-        X_tfidf, tfidf_vect, amr_lsa, amr_nmf = \
-            transforms2(amr_count=counts_f, data_label=LABEL, only_counts=False, exist_fact=exist_fact,
-                        exist_vect=exist_vect, fact_path=RUTA_FACT, n_comp=N_COMP,
-                        index=metadata_f.index)
-        del X_tfidf, counts_f
-
     with Paso("get_y_ordinal"):
         Y = get_y_ordinal(metadata=metadata_f, ordinal=False)
         log.info(f"    Y: {Y.shape} | clases: {Y.value_counts().to_dict()}")
-        # X y Y deben tener las mismas muestras en el mismo orden
-        assert amr_lsa.index.equals(Y.index) and amr_nmf.index.equals(Y.index), "X y Y desalineados"
+
+    # 1) Split ANTES de cualquier transformación: el test queda apartado
+    with Paso("partición 80/20 sobre los conteos"):
+        X_train_c, y_train, _, _, X_test_c, y_test, _, _ = \
+            split_stratified_into_train_val_test(counts_f, Y, .80, 0, .20, std=False,
+                                                 two_subsets=True, random_state=SEMILLA)
+        del counts_f
+        for nombre, yy in (("train", y_train), ("test", y_test)):
+            with open(os.path.join(RUTA_RESULTADOS, f"muestras_{nombre}.txt"), "w") as f:
+                f.write("\n".join(map(str, yy.index)) + "\n")
+        log.info(f"    train: {X_train_c.shape} {y_train.value_counts().to_dict()} | "
+                 f"test: {X_test_c.shape} {y_test.value_counts().to_dict()}")
+
+    # 2) Folds del CV, definidos una vez y usados por todos los modelos y representaciones
+    folds = make_cv_folds(y_train, n_splits=N_FOLDS, random_state=SEMILLA)
+    log.info(f"    folds: {[len(va) for _, va in folds]} muestras de validación por fold")
+
+    # n_comp no puede superar el número de muestras de entrenamiento de un fold: si lo hiciera,
+    # SVD daría menos componentes en los folds que en el modelo final. Se usa el mismo en todo.
+    n_comp = min(N_COMP, min(len(tr) for tr, _ in folds))
+    if n_comp < N_COMP:
+        log.info(f"    AVISO: n_comp reducido de {N_COMP} a {n_comp} (muestras mínimas en el train de un fold)")
+
+    # 3) TF-IDF + SVD/NMF ajustados DENTRO de cada fold (solo con su parte de entrenamiento)
+    with Paso(f"representación por fold ({N_FOLDS} folds, SVD{' + NMF' if USAR_NMF else ''}, n_comp={n_comp})"):
+        fold_feats = cv_fold_representations(X_train_c, folds, n_comp=n_comp, nmf=USAR_NMF,
+                                             index=y_train.index, cache_dir=RUTA_FOLDS, data_label=LABEL)
+
+    # 4) TF-IDF + SVD/NMF con TODO train (para el reajuste final y para transformar el test)
+    guardados = saved_representation_status(RUTA_FACT, LABEL, y_train.index, n_comp)
+    hay_base = {"tfidf", "svd"} <= guardados
+    hay_nmf = "nmf" in guardados
+    plan = ("TF-IDF+SVD reutilizados" if hay_base else "TF-IDF+SVD nuevos") + \
+           ((", NMF reutilizado" if hay_nmf else ", NMF nuevo") if USAR_NMF else "")
+    with Paso(f"transforms2 con todo train ({plan})"):
+        _, _, Z_train_lsa, Z_train_nmf = \
+            transforms2(amr_count=X_train_c, data_label=LABEL, only_counts=False, exist_fact=hay_base,
+                        exist_vect=hay_base, exist_nmf=hay_nmf, fact_path=RUTA_FACT, n_comp=n_comp,
+                        index=y_train.index, nmf=USAR_NMF)
+        del X_train_c
+
+    # 5) Test: solo transform con los modelos ajustados en train
+    with Paso("transforms_test2 (test, solo transform)"):
+        _, Z_test_lsa, Z_test_nmf = transforms_test2(X_test_c, LABEL, fact_path=RUTA_FACT,
+                                                     index=y_test.index, nmf=USAR_NMF)
+        del X_test_c
+        assert Z_train_lsa.index.equals(y_train.index) and Z_test_lsa.index.equals(y_test.index), \
+            "X y Y desalineados"
+
+    representaciones = [("lsa", Z_train_lsa, Z_test_lsa)]
+    if USAR_NMF:
+        representaciones.append(("nmf", Z_train_nmf, Z_test_nmf))
 
     todos = []
-    for rep, X in (("lsa", amr_lsa), ("nmf", amr_nmf)):
+    for rep, Z_train, Z_test in representaciones:
         label_rep = f"{LABEL}_{rep}"
 
-        with Paso(f"partición 80/20 ({rep})"):
-            X_train, y_train, _, _, X_test, y_test, class_w, _ = \
-                split_stratified_into_train_val_test(X, Y, .80, 0, .20, std=False,
-                                                     two_subsets=True, random_state=42)
-            log.info(f"    train: {X_train.shape} | test: {X_test.shape}")
-
+        # 6) Grid search con CV sobre la representación por fold + reajuste con todo train
         with Paso(f"entrenamiento ({rep})"):
-            train_and_save_binary_models(X_train, y_train, label_rep, output_dir=RUTA_MODELOS,
-                                         params_dir=RUTA_RESULTADOS)
+            cv_res = train_and_save_binary_models(Z_train, y_train, label_rep, fold_feats, rep,
+                                                  output_dir=RUTA_MODELOS, params_dir=RUTA_RESULTADOS,
+                                                  scoring=SCORING, n_jobs=N_JOBS)
 
-        with Paso(f"evaluación ({rep})"):
-            scores = evaluate_models(X_test, y_test, data_label=label_rep, models_dir=RUTA_MODELOS,
+        # 7) Evaluación en test (se usa una sola vez; no sirve para elegir modelo)
+        with Paso(f"evaluación en test ({rep})"):
+            scores = evaluate_models(Z_test, y_test, data_label=label_rep, models_dir=RUTA_MODELOS,
                                      results_dir=RUTA_RESULTADOS, show_plots=False)
+            scores = pd.DataFrame(cv_res).merge(scores, on="Modelo")
             scores.insert(1, "Representación", rep)
-            log.info(f"    métricas en test ({rep}):\n{scores.to_string(index=False)}")
+            log.info(f"    CV y test ({rep}):\n{scores.drop(columns='Mejores parámetros').to_string(index=False)}")
             todos.append(scores)
 
-    resumen = pd.concat(todos, ignore_index=True).sort_values("F1 (macro)", ascending=False)
+    # El resumen se ordena por el score de CV (criterio de selección); el test solo se reporta
+    resumen = pd.concat(todos, ignore_index=True).sort_values("CV mean", ascending=False)
     resumen.to_csv(os.path.join(RUTA_RESULTADOS, f"resumen_{LABEL}.csv"), index=False)
-    log.info(f"Resumen (ordenado por F1 macro):\n{resumen.to_string(index=False)}")
+    log.info(f"Resumen (ordenado por CV {SCORING}):\n{resumen.drop(columns='Mejores parámetros').to_string(index=False)}")
     log.info(f"Resultados en {os.path.abspath(RUTA_RESULTADOS)}")
 
     log.info(f"=== SCRIPT COMPLETADO OK en {transcurrido()} ===")

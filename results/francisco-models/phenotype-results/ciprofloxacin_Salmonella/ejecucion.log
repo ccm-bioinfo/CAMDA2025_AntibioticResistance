@@ -1,0 +1,133 @@
+2026-11-28 13:41:05 [PID 3927374] Script iniciado: antibiótico=ciprofloxacin | género=Salmonella | n_comp=100 | NMF=False | folds=5 | scoring=f1_macro | n_jobs=32 | etiqueta=ciprofloxacin_Salmonella
+2026-11-28 13:41:05 [PID 3927374] Log en /home/jupyter-franciscosantiago/resultados_fenotipo/ciprofloxacin_Salmonella/ejecucion.log
+2026-11-28 13:41:05 [PID 3927374] >>> INICIA: get_data2 (carga de datos) | RAM 169 MB
+2026-11-28 13:41:05 [PID 3927374]     metadata: (29438, 11) | counts: (29438, 7023103)
+2026-11-28 13:41:05 [PID 3927374] <<< TERMINA: get_data2 (carga de datos) en 0.1 s | RAM 182 MB
+2026-11-28 13:41:05 [PID 3927374] >>> INICIA: sparse_fileter (ciprofloxacin_Salmonella) | RAM 182 MB
+2026-11-28 13:41:35 [PID 3927374]     metadata filtrada: (1509, 12) | counts filtrados: (1509, 7023103)
+2026-11-28 13:41:35 [PID 3927374] <<< TERMINA: sparse_fileter (ciprofloxacin_Salmonella) en 30.6 s | RAM 448 MB
+2026-11-28 13:41:35 [PID 3927374] >>> INICIA: get_y_ordinal | RAM 448 MB
+2026-11-28 13:41:35 [PID 3927374]     Y: (1509,) | clases: {'susceptible': 1479, 'resistant': 30}
+2026-11-28 13:41:35 [PID 3927374] <<< TERMINA: get_y_ordinal en 0.0 s | RAM 448 MB
+2026-11-28 13:41:35 [PID 3927374] >>> INICIA: partición 80/20 sobre los conteos | RAM 448 MB
+2026-11-28 13:41:36 [PID 3927374]     train: (1207, 7023103) {'susceptible': 1183, 'resistant': 24} | test: (302, 7023103) {'susceptible': 296, 'resistant': 6}
+2026-11-28 13:41:36 [PID 3927374] <<< TERMINA: partición 80/20 sobre los conteos en 0.1 s | RAM 449 MB
+2026-11-28 13:41:36 [PID 3927374]     folds: [242, 242, 241, 241, 241] muestras de validación por fold
+2026-11-28 13:41:36 [PID 3927374] >>> INICIA: representación por fold (5 folds, SVD, n_comp=100) | RAM 449 MB
+fold 1: ajustando TF-IDF + SVD con 965 muestras
+2026-11-28 13:42:05 [PID 3927374] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:01:00 | RAM 1326 MB
+2026-11-28 13:43:05 [PID 3927374] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:02:00 | RAM 1791 MB
+2026-11-28 13:44:05 [PID 3927374] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:03:00 | RAM 1906 MB
+fold 2: ajustando TF-IDF + SVD con 965 muestras
+2026-11-28 13:45:05 [PID 3927374] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:04:00 | RAM 1775 MB
+2026-11-28 13:46:05 [PID 3927374] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:05:00 | RAM 2314 MB
+2026-11-28 13:47:05 [PID 3927374] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:06:00 | RAM 2320 MB
+fold 3: ajustando TF-IDF + SVD con 966 muestras
+2026-11-28 13:48:05 [PID 3927374] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:07:00 | RAM 2153 MB
+2026-11-28 13:49:06 [PID 3927374] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:08:01 | RAM 2153 MB
+2026-11-28 13:50:06 [PID 3927374] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:09:01 | RAM 2153 MB
+fold 4: ajustando TF-IDF + SVD con 966 muestras
+2026-11-28 13:51:06 [PID 3927374] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:10:01 | RAM 1926 MB
+2026-11-28 13:52:06 [PID 3927374] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:11:01 | RAM 2479 MB
+2026-11-28 13:53:06 [PID 3927374] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:12:01 | RAM 2479 MB
+fold 5: ajustando TF-IDF + SVD con 966 muestras
+2026-11-28 13:54:06 [PID 3927374] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:13:01 | RAM 1924 MB
+2026-11-28 13:55:06 [PID 3927374] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:14:01 | RAM 1957 MB
+2026-11-28 13:56:06 [PID 3927374] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:15:01 | RAM 2628 MB
+2026-11-28 13:56:47 [PID 3927374] <<< TERMINA: representación por fold (5 folds, SVD, n_comp=100) en 911.5 s | RAM 1103 MB
+2026-11-28 13:56:47 [PID 3927374] >>> INICIA: transforms2 con todo train (TF-IDF+SVD nuevos) | RAM 1103 MB
+columnas conservadas: 570049 de 7023103
+tfidf hecho
+inicia svd
+2026-11-28 13:57:07 [PID 3927374] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:16:02 | RAM 2315 MB
+2026-11-28 13:58:07 [PID 3927374] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:17:02 | RAM 2511 MB
+2026-11-28 13:59:07 [PID 3927374] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:18:02 | RAM 2793 MB
+2026-11-28 14:00:07 [PID 3927374] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:19:02 | RAM 2804 MB
+terminó svd
+amr inicia
+2026-11-28 14:00:25 [PID 3927374] <<< TERMINA: transforms2 con todo train (TF-IDF+SVD nuevos) en 218.1 s | RAM 964 MB
+2026-11-28 14:00:25 [PID 3927374] >>> INICIA: transforms_test2 (test, solo transform) | RAM 964 MB
+2026-11-28 14:00:30 [PID 3927374] <<< TERMINA: transforms_test2 (test, solo transform) en 4.5 s | RAM 991 MB
+2026-11-28 14:00:30 [PID 3927374] >>> INICIA: entrenamiento (lsa) | RAM 991 MB
+Entrenando RandomForest...
+    RandomForest: score CV (f1_macro) = 0.4950 ± 0.0004 | {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 50}
+Entrenando KNN...
+    KNN: score CV (f1_macro) = 0.6259 ± 0.1148 | {'n_neighbors': 3, 'weights': 'distance'}
+Entrenando LogisticRegression...
+    LogisticRegression: score CV (f1_macro) = 0.4950 ± 0.0004 | {'C': 0.01, 'solver': 'liblinear'}
+Entrenando SVC...
+    SVC: score CV (f1_macro) = 0.6021 ± 0.0889 | {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Entrenando LASSO...
+/miniconda3/lib/python3.9/site-packages/sklearn/linear_model/_sag.py:350: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+    LASSO: score CV (f1_macro) = 0.6361 ± 0.1218 | {'C': 100, 'solver': 'saga'}
+2026-11-28 14:00:44 [PID 3927374] <<< TERMINA: entrenamiento (lsa) en 14.3 s | RAM 996 MB
+2026-11-28 14:00:44 [PID 3927374] >>> INICIA: evaluación en test (lsa) | RAM 996 MB
+===== KNN_ciprofloxacin_Salmonella_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       1.00      0.33      0.50         6
+ susceptible       0.99      1.00      0.99       296
+
+    accuracy                           0.99       302
+   macro avg       0.99      0.67      0.75       302
+weighted avg       0.99      0.99      0.98       302
+
+===== LASSO_ciprofloxacin_Salmonella_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       1.00      0.33      0.50         6
+ susceptible       0.99      1.00      0.99       296
+
+    accuracy                           0.99       302
+   macro avg       0.99      0.67      0.75       302
+weighted avg       0.99      0.99      0.98       302
+
+===== LogisticRegression_ciprofloxacin_Salmonella_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.00      0.00      0.00         6
+ susceptible       0.98      1.00      0.99       296
+
+    accuracy                           0.98       302
+   macro avg       0.49      0.50      0.49       302
+weighted avg       0.96      0.98      0.97       302
+
+===== RandomForest_ciprofloxacin_Salmonella_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.00      0.00      0.00         6
+ susceptible       0.98      1.00      0.99       296
+
+    accuracy                           0.98       302
+   macro avg       0.49      0.50      0.49       302
+weighted avg       0.96      0.98      0.97       302
+
+===== SVC_ciprofloxacin_Salmonella_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.00      0.00      0.00         6
+ susceptible       0.98      1.00      0.99       296
+
+    accuracy                           0.98       302
+   macro avg       0.49      0.50      0.49       302
+weighted avg       0.96      0.98      0.97       302
+
+Scores guardados en 'resultados_fenotipo/ciprofloxacin_Salmonella/scores_ciprofloxacin_Salmonella_lsa.txt'.
+2026-11-28 14:00:45 [PID 3927374]     CV y test (lsa):
+                                         Modelo Representación  CV mean   CV std  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+      RandomForest_ciprofloxacin_Salmonella_lsa            lsa 0.494979 0.000419  0.980132       0.970298    0.494983              0.960660           0.980132
+               KNN_ciprofloxacin_Salmonella_lsa            lsa 0.625863 0.114771  0.986755       0.983488    0.746644              0.986932           0.986755
+LogisticRegression_ciprofloxacin_Salmonella_lsa            lsa 0.494979 0.000419  0.980132       0.970298    0.494983              0.960660           0.980132
+               SVC_ciprofloxacin_Salmonella_lsa            lsa 0.602057 0.088922  0.980132       0.970298    0.494983              0.960660           0.980132
+             LASSO_ciprofloxacin_Salmonella_lsa            lsa 0.636072 0.121759  0.986755       0.983488    0.746644              0.986932           0.986755
+2026-11-28 14:00:45 [PID 3927374] <<< TERMINA: evaluación en test (lsa) en 1.4 s | RAM 1007 MB
+2026-11-28 14:00:45 [PID 3927374] Resumen (ordenado por CV f1_macro):
+                                         Modelo Representación  CV mean   CV std  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+             LASSO_ciprofloxacin_Salmonella_lsa            lsa 0.636072 0.121759  0.986755       0.983488    0.746644              0.986932           0.986755
+               KNN_ciprofloxacin_Salmonella_lsa            lsa 0.625863 0.114771  0.986755       0.983488    0.746644              0.986932           0.986755
+               SVC_ciprofloxacin_Salmonella_lsa            lsa 0.602057 0.088922  0.980132       0.970298    0.494983              0.960660           0.980132
+      RandomForest_ciprofloxacin_Salmonella_lsa            lsa 0.494979 0.000419  0.980132       0.970298    0.494983              0.960660           0.980132
+LogisticRegression_ciprofloxacin_Salmonella_lsa            lsa 0.494979 0.000419  0.980132       0.970298    0.494983              0.960660           0.980132
+2026-11-28 14:00:45 [PID 3927374] Resultados en /home/jupyter-franciscosantiago/resultados_fenotipo/ciprofloxacin_Salmonella
+2026-11-28 14:00:45 [PID 3927374] === SCRIPT COMPLETADO OK en 00:19:40 ===

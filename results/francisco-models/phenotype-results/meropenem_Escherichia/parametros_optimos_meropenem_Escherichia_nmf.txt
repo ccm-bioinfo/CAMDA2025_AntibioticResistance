@@ -1,0 +1,20 @@
+Modelo: RandomForest_meropenem_Escherichia_nmf
+Mejores parámetros: {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 50}
+Mejor score (CV, accuracy): 0.8890
+----------------------------------------
+Modelo: KNN_meropenem_Escherichia_nmf
+Mejores parámetros: {'n_neighbors': 5, 'weights': 'distance'}
+Mejor score (CV, accuracy): 0.9035
+----------------------------------------
+Modelo: LogisticRegression_meropenem_Escherichia_nmf
+Mejores parámetros: {'C': 10, 'solver': 'lbfgs'}
+Mejor score (CV, accuracy): 0.8985
+----------------------------------------
+Modelo: SVC_meropenem_Escherichia_nmf
+Mejores parámetros: {'C': 10, 'gamma': 'scale', 'kernel': 'linear'}
+Mejor score (CV, accuracy): 0.9082
+----------------------------------------
+Modelo: LASSO_meropenem_Escherichia_nmf
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, accuracy): 0.9131
+----------------------------------------

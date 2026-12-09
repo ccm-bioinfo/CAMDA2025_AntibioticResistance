@@ -1,0 +1,6 @@
+                                         Modelo  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_ciprofloxacin_Salmonella_lsa  0.986755       0.983488    0.746644              0.986932           0.986755
+             LASSO_ciprofloxacin_Salmonella_lsa  0.986755       0.983488    0.746644              0.986932           0.986755
+LogisticRegression_ciprofloxacin_Salmonella_lsa  0.980132       0.970298    0.494983              0.960660           0.980132
+      RandomForest_ciprofloxacin_Salmonella_lsa  0.980132       0.970298    0.494983              0.960660           0.980132
+               SVC_ciprofloxacin_Salmonella_lsa  0.980132       0.970298    0.494983              0.960660           0.980132

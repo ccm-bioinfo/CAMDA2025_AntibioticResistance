@@ -1,0 +1,20 @@
+Modelo: RandomForest_gentamicin_Salmonella_lsa
+Mejores parámetros: {'max_depth': 20, 'min_samples_split': 2, 'n_estimators': 50}
+Mejor score (CV, f1_macro): 0.8816 ± 0.0168
+----------------------------------------
+Modelo: KNN_gentamicin_Salmonella_lsa
+Mejores parámetros: {'n_neighbors': 3, 'weights': 'distance'}
+Mejor score (CV, f1_macro): 0.8698 ± 0.0147
+----------------------------------------
+Modelo: LogisticRegression_gentamicin_Salmonella_lsa
+Mejores parámetros: {'C': 10, 'solver': 'lbfgs'}
+Mejor score (CV, f1_macro): 0.8885 ± 0.0115
+----------------------------------------
+Modelo: SVC_gentamicin_Salmonella_lsa
+Mejores parámetros: {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Mejor score (CV, f1_macro): 0.9076 ± 0.0088
+----------------------------------------
+Modelo: LASSO_gentamicin_Salmonella_lsa
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.8952 ± 0.0087
+----------------------------------------

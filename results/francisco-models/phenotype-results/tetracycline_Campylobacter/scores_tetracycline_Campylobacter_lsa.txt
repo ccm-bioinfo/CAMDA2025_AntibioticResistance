@@ -1,0 +1,6 @@
+                                           Modelo  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_tetracycline_Campylobacter_lsa  0.829960       0.826900    0.787892              0.825860           0.829960
+             LASSO_tetracycline_Campylobacter_lsa  0.906883       0.905207    0.883846              0.905867           0.906883
+LogisticRegression_tetracycline_Campylobacter_lsa  0.900810       0.898120    0.874259              0.900354           0.900810
+      RandomForest_tetracycline_Campylobacter_lsa  0.858300       0.851274    0.813557              0.857531           0.858300
+               SVC_tetracycline_Campylobacter_lsa  0.912955       0.911709    0.892144              0.912001           0.912955

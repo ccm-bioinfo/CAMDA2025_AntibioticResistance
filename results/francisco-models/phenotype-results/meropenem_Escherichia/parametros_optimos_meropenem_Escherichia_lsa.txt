@@ -1,0 +1,20 @@
+Modelo: RandomForest_meropenem_Escherichia_lsa
+Mejores parámetros: {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 50}
+Mejor score (CV, f1_macro): 0.5477 ± 0.0932
+----------------------------------------
+Modelo: KNN_meropenem_Escherichia_lsa
+Mejores parámetros: {'n_neighbors': 7, 'weights': 'distance'}
+Mejor score (CV, f1_macro): 0.6691 ± 0.1261
+----------------------------------------
+Modelo: LogisticRegression_meropenem_Escherichia_lsa
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.6088 ± 0.1302
+----------------------------------------
+Modelo: SVC_meropenem_Escherichia_lsa
+Mejores parámetros: {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Mejor score (CV, f1_macro): 0.6937 ± 0.0514
+----------------------------------------
+Modelo: LASSO_meropenem_Escherichia_lsa
+Mejores parámetros: {'C': 100, 'solver': 'saga'}
+Mejor score (CV, f1_macro): 0.7035 ± 0.0785
+----------------------------------------

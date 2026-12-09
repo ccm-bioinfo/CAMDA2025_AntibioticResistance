@@ -1,0 +1,20 @@
+Modelo: RandomForest_ceftazidime_Pseudomonas_nmf
+Mejores parámetros: {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 100}
+Mejor score (CV, accuracy): 0.6073
+----------------------------------------
+Modelo: KNN_ceftazidime_Pseudomonas_nmf
+Mejores parámetros: {'n_neighbors': 7, 'weights': 'distance'}
+Mejor score (CV, accuracy): 0.5818
+----------------------------------------
+Modelo: LogisticRegression_ceftazidime_Pseudomonas_nmf
+Mejores parámetros: {'C': 10, 'solver': 'lbfgs'}
+Mejor score (CV, accuracy): 0.5914
+----------------------------------------
+Modelo: SVC_ceftazidime_Pseudomonas_nmf
+Mejores parámetros: {'C': 1, 'gamma': 'scale', 'kernel': 'rbf'}
+Mejor score (CV, accuracy): 0.5914
+----------------------------------------
+Modelo: LASSO_ceftazidime_Pseudomonas_nmf
+Mejores parámetros: {'C': 10, 'solver': 'saga'}
+Mejor score (CV, accuracy): 0.6025
+----------------------------------------

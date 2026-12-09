@@ -1,0 +1,6 @@
+                                       Modelo  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_meropenem_Enterobacter_lsa  0.777778       0.777778    0.766234              0.777778           0.777778
+             LASSO_meropenem_Enterobacter_lsa  0.722222       0.717577    0.698997              0.717593           0.722222
+LogisticRegression_meropenem_Enterobacter_lsa  0.777778       0.768519    0.750000              0.781197           0.777778
+      RandomForest_meropenem_Enterobacter_lsa  0.833333       0.820606    0.803636              0.869048           0.833333
+               SVC_meropenem_Enterobacter_lsa  0.666667       0.666667    0.649351              0.666667           0.666667
