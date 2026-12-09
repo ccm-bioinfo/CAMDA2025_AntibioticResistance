@@ -1,0 +1,855 @@
+2026-10-26 07:41:56 [PID 2852596] Script iniciado: antibiótico=meropenem | género=Acinetobacter | n_comp=100 | etiqueta=meropenem_Acinetobacter
+2026-10-26 07:41:56 [PID 2852596] Log en /home/jupyter-franciscosantiago/resultados_fenotipo/meropenem_Acinetobacter/ejecucion.log
+2026-10-26 07:41:56 [PID 2852596] >>> INICIA: get_data2 (carga de datos) | RAM 169 MB
+2026-10-26 07:41:56 [PID 2852596]     metadata: (29438, 11) | counts: (29438, 7023103)
+2026-10-26 07:41:56 [PID 2852596] <<< TERMINA: get_data2 (carga de datos) en 0.1 s | RAM 182 MB
+2026-10-26 07:41:56 [PID 2852596] >>> INICIA: sparse_fileter (meropenem_Acinetobacter) | RAM 182 MB
+2026-10-26 07:42:56 [PID 2852596] [latido] vivo | paso: sparse_fileter (meropenem_Acinetobacter) | transcurrido 00:01:00 | RAM 4241 MB
+2026-10-26 07:43:56 [PID 2852596] [latido] vivo | paso: sparse_fileter (meropenem_Acinetobacter) | transcurrido 00:02:00 | RAM 9195 MB
+2026-10-26 07:44:21 [PID 2852596]     metadata filtrada: (596, 12) | counts filtrados: (596, 7023103)
+2026-10-26 07:44:21 [PID 2852596] <<< TERMINA: sparse_fileter (meropenem_Acinetobacter) en 145.4 s | RAM 243 MB
+2026-10-26 07:44:21 [PID 2852596] >>> INICIA: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | RAM 243 MB
+tfidf hecho
+inicia svd
+2026-10-26 07:44:56 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:03:00 | RAM 5515 MB
+2026-10-26 07:46:08 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:04:12 | RAM 6393 MB
+2026-10-26 07:47:40 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:05:44 | RAM 6393 MB
+2026-10-26 07:48:44 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:06:48 | RAM 6393 MB
+2026-10-26 07:49:44 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:07:48 | RAM 9972 MB
+2026-10-26 07:50:55 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:08:58 | RAM 6393 MB
+2026-10-26 07:51:55 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:09:59 | RAM 12843 MB
+2026-10-26 07:52:55 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:10:59 | RAM 8210 MB
+2026-10-26 07:53:55 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:11:59 | RAM 8029 MB
+2026-10-26 07:55:22 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:13:25 | RAM 16741 MB
+terminó svd
+inicia nmf
+2026-10-26 07:56:54 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:14:58 | RAM 17277 MB
+2026-10-26 07:57:54 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:15:58 | RAM 21048 MB
+2026-10-26 07:58:54 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:16:58 | RAM 22748 MB
+2026-10-26 08:01:18 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:19:22 | RAM 17239 MB
+2026-10-26 08:02:18 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:20:22 | RAM 21376 MB
+2026-10-26 08:03:19 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:21:22 | RAM 13980 MB
+2026-10-26 08:04:19 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:22:22 | RAM 18738 MB
+2026-10-26 08:05:19 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:23:22 | RAM 12630 MB
+2026-10-26 08:06:19 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:24:22 | RAM 17781 MB
+2026-10-26 08:07:19 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:25:22 | RAM 19414 MB
+2026-10-26 08:08:19 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:26:22 | RAM 22460 MB
+2026-10-26 08:09:19 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:27:22 | RAM 12632 MB
+2026-10-26 08:10:19 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:28:22 | RAM 19123 MB
+2026-10-26 08:11:19 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:29:22 | RAM 20961 MB
+Timeout (0:30:00)!
+Thread 0x00007c663b7ff640 (most recent call first):
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 113 in latido
+  File "/miniconda3/lib/python3.9/threading.py", line 917 in run
+  File "/miniconda3/lib/python3.9/threading.py", line 980 in _bootstrap_inner
+  File "/miniconda3/lib/python3.9/threading.py", line 937 in _bootstrap
+
+Thread 0x00007c69dc074740 (most recent call first):
+  File "/miniconda3/lib/python3.9/site-packages/scipy/linalg/_decomp_qr.py", line 19 in safecall
+  File "/miniconda3/lib/python3.9/site-packages/scipy/linalg/_decomp_qr.py", line 141 in qr
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/extmath.py", line 345 in randomized_range_finder
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/extmath.py", line 523 in randomized_svd
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/_param_validation.py", line 186 in wrapper
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 320 in _initialize_nmf
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1268 in _check_w_h
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1730 in _fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1666 in fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/base.py", line 1474 in wrapper
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/_set_output.py", line 295 in wrapped
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1310 in fit
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 329 in get_factorization
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 424 in transforms2
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 166 in <module>
+2026-10-26 08:12:19 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:30:23 | RAM 23383 MB
+2026-10-26 08:13:19 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:31:23 | RAM 17794 MB
+2026-10-26 08:14:19 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:32:23 | RAM 18151 MB
+2026-10-26 08:15:19 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:33:23 | RAM 19001 MB
+2026-10-26 08:16:19 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:34:23 | RAM 19812 MB
+2026-10-26 08:17:19 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:35:23 | RAM 20636 MB
+2026-10-26 08:18:19 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:36:23 | RAM 21432 MB
+2026-10-26 08:19:19 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:37:23 | RAM 22331 MB
+2026-10-26 08:20:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:38:23 | RAM 23128 MB
+2026-10-26 08:21:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:39:23 | RAM 19054 MB
+2026-10-26 08:22:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:40:23 | RAM 20990 MB
+2026-10-26 08:23:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:41:23 | RAM 22817 MB
+2026-10-26 08:24:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:42:23 | RAM 19696 MB
+2026-10-26 08:25:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:43:23 | RAM 21738 MB
+2026-10-26 08:26:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:44:23 | RAM 22617 MB
+2026-10-26 08:27:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:45:23 | RAM 22789 MB
+2026-10-26 08:28:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:46:23 | RAM 22773 MB
+2026-10-26 08:29:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:47:23 | RAM 22762 MB
+2026-10-26 08:30:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:48:23 | RAM 22790 MB
+2026-10-26 08:31:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:49:24 | RAM 22796 MB
+2026-10-26 08:32:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:50:24 | RAM 22755 MB
+2026-10-26 08:33:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:51:24 | RAM 22774 MB
+2026-10-26 08:34:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:52:24 | RAM 22774 MB
+2026-10-26 08:35:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:53:24 | RAM 22845 MB
+2026-10-26 08:36:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:54:24 | RAM 22751 MB
+2026-10-26 08:37:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:55:24 | RAM 22771 MB
+2026-10-26 08:38:20 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:56:24 | RAM 22777 MB
+2026-10-26 08:39:21 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:57:24 | RAM 22856 MB
+2026-10-26 08:40:21 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:58:24 | RAM 22778 MB
+2026-10-26 08:41:21 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 00:59:24 | RAM 22764 MB
+Timeout (0:30:00)!
+Thread 0x00007c663b7ff640 (most recent call first):
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 113 in latido
+  File "/miniconda3/lib/python3.9/threading.py", line 917 in run
+  File "/miniconda3/lib/python3.9/threading.py", line 980 in _bootstrap_inner
+  File "/miniconda3/lib/python3.9/threading.py", line 937 in _bootstrap
+
+Thread 0x00007c69dc074740 (most recent call first):
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 333 in _initialize_nmf
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1268 in _check_w_h
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1730 in _fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1666 in fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/base.py", line 1474 in wrapper
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/_set_output.py", line 295 in wrapped
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1310 in fit
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 329 in get_factorization
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 424 in transforms2
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 166 in <module>
+2026-10-26 08:42:21 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:00:24 | RAM 22799 MB
+2026-10-26 08:43:21 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:01:24 | RAM 22790 MB
+2026-10-26 08:44:21 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:02:24 | RAM 22791 MB
+2026-10-26 08:45:21 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:03:24 | RAM 22797 MB
+2026-10-26 08:46:21 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:04:24 | RAM 22764 MB
+2026-10-26 08:47:21 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:05:24 | RAM 22789 MB
+2026-10-26 08:48:21 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:06:24 | RAM 22830 MB
+2026-10-26 08:49:21 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:07:25 | RAM 22770 MB
+2026-10-26 08:50:21 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:08:25 | RAM 22753 MB
+2026-10-26 08:51:21 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:09:25 | RAM 22996 MB
+2026-10-26 08:52:21 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:10:25 | RAM 17090 MB
+2026-10-26 08:53:21 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:11:25 | RAM 17206 MB
+2026-10-26 08:54:21 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:12:25 | RAM 17206 MB
+2026-10-26 08:55:21 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:13:25 | RAM 17206 MB
+2026-10-26 08:56:21 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:14:25 | RAM 17206 MB
+2026-10-26 08:57:22 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:15:25 | RAM 17206 MB
+2026-10-26 08:58:22 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:16:25 | RAM 17206 MB
+2026-10-26 08:59:22 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:17:25 | RAM 17206 MB
+2026-10-26 09:00:22 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:18:25 | RAM 17205 MB
+2026-10-26 09:01:22 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:19:25 | RAM 17205 MB
+2026-10-26 09:02:22 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:20:25 | RAM 17205 MB
+2026-10-26 09:03:22 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:21:25 | RAM 17205 MB
+2026-10-26 09:04:22 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:22:25 | RAM 17205 MB
+2026-10-26 09:05:22 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:23:26 | RAM 17205 MB
+2026-10-26 09:06:22 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:24:26 | RAM 17205 MB
+2026-10-26 09:07:22 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:25:26 | RAM 17205 MB
+2026-10-26 09:08:22 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:26:26 | RAM 17167 MB
+2026-10-26 09:09:22 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:27:26 | RAM 17205 MB
+2026-10-26 09:10:22 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:28:26 | RAM 16695 MB
+2026-10-26 09:11:22 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:29:26 | RAM 17205 MB
+Timeout (0:30:00)!
+Thread 0x00007c663b7ff640 (most recent call first):
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 113 in latido
+  File "/miniconda3/lib/python3.9/threading.py", line 917 in run
+  File "/miniconda3/lib/python3.9/threading.py", line 980 in _bootstrap_inner
+  File "/miniconda3/lib/python3.9/threading.py", line 937 in _bootstrap
+
+Thread 0x00007c69dc074740 (most recent call first):
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 406 in _update_coordinate_descent
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 508 in _fit_coordinate_descent
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1736 in _fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1666 in fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/base.py", line 1474 in wrapper
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/_set_output.py", line 295 in wrapped
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1310 in fit
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 329 in get_factorization
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 424 in transforms2
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 166 in <module>
+2026-10-26 09:12:22 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:30:26 | RAM 17205 MB
+2026-10-26 09:13:23 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:31:26 | RAM 17205 MB
+2026-10-26 09:14:23 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:32:26 | RAM 17205 MB
+2026-10-26 09:15:23 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:33:26 | RAM 17205 MB
+2026-10-26 09:16:23 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:34:26 | RAM 17205 MB
+2026-10-26 09:17:23 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:35:26 | RAM 17205 MB
+2026-10-26 09:18:23 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:36:26 | RAM 17205 MB
+2026-10-26 09:19:23 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:37:26 | RAM 17205 MB
+2026-10-26 09:20:23 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:38:26 | RAM 16694 MB
+2026-10-26 09:21:23 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:39:27 | RAM 17205 MB
+2026-10-26 09:22:23 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:40:27 | RAM 17192 MB
+2026-10-26 09:23:23 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:41:27 | RAM 17205 MB
+2026-10-26 09:24:23 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:42:27 | RAM 16694 MB
+2026-10-26 09:25:23 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:43:27 | RAM 17205 MB
+2026-10-26 09:26:23 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:44:27 | RAM 17205 MB
+2026-10-26 09:27:23 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:45:27 | RAM 17205 MB
+2026-10-26 09:28:23 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:46:27 | RAM 17205 MB
+2026-10-26 09:29:24 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:47:27 | RAM 17205 MB
+2026-10-26 09:30:24 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:48:27 | RAM 17205 MB
+2026-10-26 09:31:24 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:49:27 | RAM 17204 MB
+2026-10-26 09:32:24 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:50:27 | RAM 17204 MB
+2026-10-26 09:33:24 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:51:27 | RAM 17204 MB
+2026-10-26 09:34:24 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:52:27 | RAM 17204 MB
+2026-10-26 09:35:24 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:53:27 | RAM 17204 MB
+2026-10-26 09:36:24 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:54:27 | RAM 17204 MB
+2026-10-26 09:37:24 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:55:27 | RAM 17204 MB
+2026-10-26 09:38:24 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:56:28 | RAM 17204 MB
+2026-10-26 09:39:24 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:57:28 | RAM 17204 MB
+2026-10-26 09:40:24 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:58:28 | RAM 17204 MB
+2026-10-26 09:41:24 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 01:59:28 | RAM 17204 MB
+Timeout (0:30:00)!
+Thread 0x00007c663b7ff640 (most recent call first):
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 113 in latido
+  File "/miniconda3/lib/python3.9/threading.py", line 917 in run
+  File "/miniconda3/lib/python3.9/threading.py", line 980 in _bootstrap_inner
+  File "/miniconda3/lib/python3.9/threading.py", line 937 in _bootstrap
+
+Thread 0x00007c69dc074740 (most recent call first):
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 406 in _update_coordinate_descent
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 508 in _fit_coordinate_descent
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1736 in _fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1666 in fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/base.py", line 1474 in wrapper
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/_set_output.py", line 295 in wrapped
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1310 in fit
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 329 in get_factorization
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 424 in transforms2
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 166 in <module>
+2026-10-26 09:42:24 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:00:28 | RAM 17204 MB
+2026-10-26 09:43:24 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:01:28 | RAM 17204 MB
+2026-10-26 09:44:24 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:02:28 | RAM 17204 MB
+2026-10-26 09:45:24 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:03:28 | RAM 17204 MB
+2026-10-26 09:46:24 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:04:28 | RAM 17204 MB
+2026-10-26 09:47:25 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:05:28 | RAM 17204 MB
+2026-10-26 09:48:25 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:06:28 | RAM 17204 MB
+2026-10-26 09:49:25 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:07:28 | RAM 17204 MB
+2026-10-26 09:50:25 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:08:28 | RAM 17204 MB
+2026-10-26 09:51:25 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:09:28 | RAM 17204 MB
+2026-10-26 09:52:25 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:10:28 | RAM 17204 MB
+2026-10-26 09:53:25 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:11:28 | RAM 17204 MB
+2026-10-26 09:54:25 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:12:28 | RAM 17204 MB
+2026-10-26 09:55:25 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:13:28 | RAM 17204 MB
+2026-10-26 09:56:25 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:14:29 | RAM 17204 MB
+2026-10-26 09:57:25 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:15:29 | RAM 17204 MB
+2026-10-26 09:58:25 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:16:29 | RAM 17204 MB
+2026-10-26 09:59:25 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:17:29 | RAM 17204 MB
+2026-10-26 10:00:25 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:18:29 | RAM 17204 MB
+2026-10-26 10:01:25 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:19:29 | RAM 17204 MB
+2026-10-26 10:02:25 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:20:29 | RAM 17204 MB
+2026-10-26 10:03:25 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:21:29 | RAM 17204 MB
+2026-10-26 10:04:25 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:22:29 | RAM 17204 MB
+2026-10-26 10:05:26 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:23:29 | RAM 17204 MB
+2026-10-26 10:06:26 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:24:29 | RAM 16694 MB
+2026-10-26 10:07:26 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:25:29 | RAM 17204 MB
+2026-10-26 10:08:26 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:26:29 | RAM 17204 MB
+2026-10-26 10:09:26 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:27:29 | RAM 17204 MB
+2026-10-26 10:10:26 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:28:29 | RAM 17204 MB
+2026-10-26 10:11:26 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:29:29 | RAM 17204 MB
+Timeout (0:30:00)!
+Thread 0x00007c663b7ff640 (most recent call first):
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 113 in latido
+  File "/miniconda3/lib/python3.9/threading.py", line 917 in run
+  File "/miniconda3/lib/python3.9/threading.py", line 980 in _bootstrap_inner
+  File "/miniconda3/lib/python3.9/threading.py", line 937 in _bootstrap
+
+Thread 0x00007c69dc074740 (most recent call first):
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 406 in _update_coordinate_descent
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 508 in _fit_coordinate_descent
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1736 in _fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1666 in fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/base.py", line 1474 in wrapper
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/_set_output.py", line 295 in wrapped
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1310 in fit
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 329 in get_factorization
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 424 in transforms2
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 166 in <module>
+2026-10-26 10:12:26 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:30:29 | RAM 17204 MB
+2026-10-26 10:13:26 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:31:29 | RAM 17204 MB
+2026-10-26 10:14:26 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:32:30 | RAM 17204 MB
+2026-10-26 10:15:26 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:33:30 | RAM 17204 MB
+2026-10-26 10:16:26 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:34:30 | RAM 16767 MB
+2026-10-26 10:17:26 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:35:30 | RAM 17204 MB
+2026-10-26 10:18:26 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:36:30 | RAM 17204 MB
+2026-10-26 10:19:26 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:37:30 | RAM 17204 MB
+2026-10-26 10:20:26 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:38:30 | RAM 17204 MB
+2026-10-26 10:21:26 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:39:30 | RAM 17204 MB
+2026-10-26 10:22:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:40:30 | RAM 17204 MB
+2026-10-26 10:23:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:41:30 | RAM 17204 MB
+2026-10-26 10:24:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:42:30 | RAM 17204 MB
+2026-10-26 10:25:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:43:30 | RAM 17204 MB
+2026-10-26 10:26:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:44:30 | RAM 16694 MB
+2026-10-26 10:27:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:45:30 | RAM 17204 MB
+2026-10-26 10:28:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:46:30 | RAM 17204 MB
+2026-10-26 10:29:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:47:30 | RAM 17204 MB
+2026-10-26 10:30:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:48:30 | RAM 17204 MB
+2026-10-26 10:31:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:49:30 | RAM 17204 MB
+2026-10-26 10:32:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:50:30 | RAM 17146 MB
+2026-10-26 10:33:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:51:31 | RAM 17204 MB
+2026-10-26 10:34:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:52:31 | RAM 17204 MB
+2026-10-26 10:35:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:53:31 | RAM 17204 MB
+2026-10-26 10:36:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:54:31 | RAM 17204 MB
+2026-10-26 10:37:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:55:31 | RAM 17204 MB
+2026-10-26 10:38:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:56:31 | RAM 17204 MB
+2026-10-26 10:39:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:57:31 | RAM 17204 MB
+2026-10-26 10:40:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:58:31 | RAM 17204 MB
+2026-10-26 10:41:27 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 02:59:31 | RAM 17204 MB
+Timeout (0:30:00)!
+Thread 0x00007c663b7ff640 (most recent call first):
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 113 in latido
+  File "/miniconda3/lib/python3.9/threading.py", line 917 in run
+  File "/miniconda3/lib/python3.9/threading.py", line 980 in _bootstrap_inner
+  File "/miniconda3/lib/python3.9/threading.py", line 937 in _bootstrap
+
+Thread 0x00007c69dc074740 (most recent call first):
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 406 in _update_coordinate_descent
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 508 in _fit_coordinate_descent
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1736 in _fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1666 in fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/base.py", line 1474 in wrapper
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/_set_output.py", line 295 in wrapped
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1310 in fit
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 329 in get_factorization
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 424 in transforms2
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 166 in <module>
+2026-10-26 10:42:28 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:00:31 | RAM 17204 MB
+2026-10-26 10:43:28 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:01:31 | RAM 17204 MB
+2026-10-26 10:44:28 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:02:31 | RAM 17204 MB
+2026-10-26 10:45:28 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:03:31 | RAM 17204 MB
+2026-10-26 10:46:28 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:04:31 | RAM 17204 MB
+2026-10-26 10:47:28 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:05:31 | RAM 17204 MB
+2026-10-26 10:48:28 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:06:31 | RAM 17204 MB
+2026-10-26 10:49:28 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:07:31 | RAM 17204 MB
+2026-10-26 10:50:28 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:08:32 | RAM 17204 MB
+2026-10-26 10:51:28 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:09:32 | RAM 17204 MB
+2026-10-26 10:52:28 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:10:32 | RAM 17204 MB
+2026-10-26 10:53:28 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:11:32 | RAM 17204 MB
+2026-10-26 10:54:28 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:12:32 | RAM 17204 MB
+2026-10-26 10:55:28 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:13:32 | RAM 17204 MB
+2026-10-26 10:56:28 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:14:32 | RAM 17204 MB
+2026-10-26 10:57:28 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:15:32 | RAM 17204 MB
+2026-10-26 10:58:29 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:16:32 | RAM 17204 MB
+2026-10-26 10:59:29 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:17:32 | RAM 17204 MB
+2026-10-26 11:00:29 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:18:32 | RAM 17204 MB
+2026-10-26 11:01:29 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:19:32 | RAM 17204 MB
+2026-10-26 11:02:29 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:20:32 | RAM 17204 MB
+2026-10-26 11:03:29 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:21:32 | RAM 17204 MB
+2026-10-26 11:04:29 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:22:32 | RAM 17204 MB
+2026-10-26 11:05:29 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:23:32 | RAM 16694 MB
+2026-10-26 11:06:29 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:24:33 | RAM 17204 MB
+2026-10-26 11:07:29 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:25:33 | RAM 16694 MB
+2026-10-26 11:08:29 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:26:33 | RAM 17204 MB
+2026-10-26 11:09:29 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:27:33 | RAM 17204 MB
+2026-10-26 11:10:29 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:28:33 | RAM 17204 MB
+2026-10-26 11:11:29 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:29:33 | RAM 17188 MB
+Timeout (0:30:00)!
+Thread 0x00007c663b7ff640 (most recent call first):
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 113 in latido
+  File "/miniconda3/lib/python3.9/threading.py", line 917 in run
+  File "/miniconda3/lib/python3.9/threading.py", line 980 in _bootstrap_inner
+  File "/miniconda3/lib/python3.9/threading.py", line 937 in _bootstrap
+
+Thread 0x00007c69dc074740 (most recent call first):
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 406 in _update_coordinate_descent
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 508 in _fit_coordinate_descent
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1736 in _fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1666 in fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/base.py", line 1474 in wrapper
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/_set_output.py", line 295 in wrapped
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1310 in fit
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 329 in get_factorization
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 424 in transforms2
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 166 in <module>
+2026-10-26 11:12:29 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:30:33 | RAM 17204 MB
+2026-10-26 11:13:29 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:31:33 | RAM 16949 MB
+2026-10-26 11:14:30 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:32:33 | RAM 17204 MB
+2026-10-26 11:15:30 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:33:33 | RAM 17204 MB
+2026-10-26 11:16:30 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:34:33 | RAM 17204 MB
+2026-10-26 11:17:30 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:35:33 | RAM 17204 MB
+2026-10-26 11:18:30 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:36:33 | RAM 17204 MB
+2026-10-26 11:19:30 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:37:33 | RAM 16694 MB
+2026-10-26 11:20:30 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:38:33 | RAM 17204 MB
+2026-10-26 11:21:30 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:39:33 | RAM 16694 MB
+2026-10-26 11:22:30 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:40:33 | RAM 17204 MB
+2026-10-26 11:23:30 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:41:34 | RAM 17156 MB
+2026-10-26 11:24:30 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:42:34 | RAM 17204 MB
+2026-10-26 11:25:30 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:43:34 | RAM 16694 MB
+2026-10-26 11:26:30 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:44:34 | RAM 17204 MB
+2026-10-26 11:27:30 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:45:34 | RAM 17204 MB
+2026-10-26 11:28:30 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:46:34 | RAM 17204 MB
+2026-10-26 11:29:30 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:47:34 | RAM 17057 MB
+2026-10-26 11:30:30 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:48:34 | RAM 17204 MB
+2026-10-26 11:31:31 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:49:34 | RAM 17204 MB
+2026-10-26 11:32:31 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:50:34 | RAM 17204 MB
+2026-10-26 11:33:31 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:51:34 | RAM 17204 MB
+2026-10-26 11:34:31 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:52:34 | RAM 17204 MB
+2026-10-26 11:35:31 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:53:34 | RAM 17204 MB
+2026-10-26 11:36:31 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:54:34 | RAM 17204 MB
+2026-10-26 11:37:31 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:55:34 | RAM 17204 MB
+2026-10-26 11:38:31 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:56:34 | RAM 17204 MB
+2026-10-26 11:39:31 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:57:34 | RAM 17191 MB
+2026-10-26 11:40:31 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:58:34 | RAM 17204 MB
+2026-10-26 11:41:31 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 03:59:35 | RAM 16853 MB
+Timeout (0:30:00)!
+Thread 0x00007c663b7ff640 (most recent call first):
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 113 in latido
+  File "/miniconda3/lib/python3.9/threading.py", line 917 in run
+  File "/miniconda3/lib/python3.9/threading.py", line 980 in _bootstrap_inner
+  File "/miniconda3/lib/python3.9/threading.py", line 937 in _bootstrap
+
+Thread 0x00007c69dc074740 (most recent call first):
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 406 in _update_coordinate_descent
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 508 in _fit_coordinate_descent
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1736 in _fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1666 in fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/base.py", line 1474 in wrapper
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/_set_output.py", line 295 in wrapped
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1310 in fit
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 329 in get_factorization
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 424 in transforms2
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 166 in <module>
+2026-10-26 11:42:31 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:00:35 | RAM 17204 MB
+2026-10-26 11:43:31 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:01:35 | RAM 17204 MB
+2026-10-26 11:44:31 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:02:35 | RAM 17204 MB
+2026-10-26 11:45:31 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:03:35 | RAM 17204 MB
+2026-10-26 11:46:31 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:04:35 | RAM 17204 MB
+2026-10-26 11:47:31 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:05:35 | RAM 17204 MB
+2026-10-26 11:48:31 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:06:35 | RAM 17204 MB
+2026-10-26 11:49:32 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:07:35 | RAM 16982 MB
+2026-10-26 11:50:32 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:08:35 | RAM 17204 MB
+2026-10-26 11:51:32 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:09:35 | RAM 17204 MB
+2026-10-26 11:52:32 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:10:35 | RAM 17204 MB
+2026-10-26 11:53:32 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:11:35 | RAM 17204 MB
+2026-10-26 11:54:32 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:12:35 | RAM 17204 MB
+2026-10-26 11:55:32 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:13:35 | RAM 17204 MB
+2026-10-26 11:56:32 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:14:35 | RAM 17204 MB
+2026-10-26 11:57:32 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:15:36 | RAM 17155 MB
+2026-10-26 11:58:32 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:16:36 | RAM 17204 MB
+2026-10-26 11:59:32 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:17:36 | RAM 16694 MB
+2026-10-26 12:00:32 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:18:36 | RAM 17204 MB
+2026-10-26 12:01:32 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:19:36 | RAM 17163 MB
+2026-10-26 12:02:32 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:20:36 | RAM 17204 MB
+2026-10-26 12:03:32 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:21:36 | RAM 17111 MB
+2026-10-26 12:04:32 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:22:36 | RAM 17204 MB
+2026-10-26 12:05:33 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:23:36 | RAM 17204 MB
+2026-10-26 12:06:33 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:24:36 | RAM 17204 MB
+2026-10-26 12:07:33 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:25:36 | RAM 17204 MB
+2026-10-26 12:08:33 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:26:36 | RAM 17204 MB
+2026-10-26 12:09:33 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:27:36 | RAM 17117 MB
+2026-10-26 12:10:33 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:28:36 | RAM 17204 MB
+2026-10-26 12:11:33 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:29:36 | RAM 16694 MB
+Timeout (0:30:00)!
+Thread 0x00007c663b7ff640 (most recent call first):
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 113 in latido
+  File "/miniconda3/lib/python3.9/threading.py", line 917 in run
+  File "/miniconda3/lib/python3.9/threading.py", line 980 in _bootstrap_inner
+  File "/miniconda3/lib/python3.9/threading.py", line 937 in _bootstrap
+
+Thread 0x00007c69dc074740 (most recent call first):
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 406 in _update_coordinate_descent
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 508 in _fit_coordinate_descent
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1736 in _fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1666 in fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/base.py", line 1474 in wrapper
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/_set_output.py", line 295 in wrapped
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1310 in fit
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 329 in get_factorization
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 424 in transforms2
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 166 in <module>
+2026-10-26 12:12:33 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:30:36 | RAM 17204 MB
+2026-10-26 12:13:33 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:31:37 | RAM 17204 MB
+2026-10-26 12:14:33 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:32:37 | RAM 17204 MB
+2026-10-26 12:15:33 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:33:37 | RAM 17204 MB
+2026-10-26 12:16:33 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:34:37 | RAM 17204 MB
+2026-10-26 12:17:33 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:35:37 | RAM 17204 MB
+2026-10-26 12:18:33 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:36:37 | RAM 17204 MB
+2026-10-26 12:19:33 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:37:37 | RAM 17204 MB
+2026-10-26 12:20:33 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:38:37 | RAM 17204 MB
+2026-10-26 12:21:34 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:39:37 | RAM 17204 MB
+2026-10-26 12:22:34 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:40:37 | RAM 17204 MB
+2026-10-26 12:23:34 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:41:37 | RAM 17204 MB
+2026-10-26 12:24:34 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:42:37 | RAM 17204 MB
+2026-10-26 12:25:34 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:43:37 | RAM 17204 MB
+2026-10-26 12:26:34 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:44:37 | RAM 17161 MB
+2026-10-26 12:27:34 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:45:37 | RAM 17204 MB
+2026-10-26 12:28:34 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:46:37 | RAM 16694 MB
+2026-10-26 12:29:34 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:47:38 | RAM 17204 MB
+2026-10-26 12:30:34 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:48:38 | RAM 17204 MB
+2026-10-26 12:31:34 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:49:38 | RAM 17204 MB
+2026-10-26 12:32:34 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:50:38 | RAM 16694 MB
+2026-10-26 12:33:34 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:51:38 | RAM 17204 MB
+2026-10-26 12:34:34 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:52:38 | RAM 17204 MB
+2026-10-26 12:35:34 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:53:38 | RAM 17204 MB
+2026-10-26 12:36:35 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:54:38 | RAM 17204 MB
+2026-10-26 12:37:35 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:55:38 | RAM 17204 MB
+2026-10-26 12:38:35 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:56:38 | RAM 17204 MB
+2026-10-26 12:39:35 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:57:38 | RAM 17204 MB
+2026-10-26 12:40:35 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:58:38 | RAM 17204 MB
+2026-10-26 12:41:35 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 04:59:38 | RAM 17204 MB
+Timeout (0:30:00)!
+Thread 0x00007c663b7ff640 (most recent call first):
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 113 in latido
+  File "/miniconda3/lib/python3.9/threading.py", line 917 in run
+  File "/miniconda3/lib/python3.9/threading.py", line 980 in _bootstrap_inner
+  File "/miniconda3/lib/python3.9/threading.py", line 937 in _bootstrap
+
+Thread 0x00007c69dc074740 (most recent call first):
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 406 in _update_coordinate_descent
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 508 in _fit_coordinate_descent
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1736 in _fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1666 in fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/base.py", line 1474 in wrapper
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/_set_output.py", line 295 in wrapped
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1310 in fit
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 329 in get_factorization
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 424 in transforms2
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 166 in <module>
+2026-10-26 12:42:35 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:00:38 | RAM 17204 MB
+2026-10-26 12:43:35 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:01:38 | RAM 16694 MB
+2026-10-26 12:44:35 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:02:38 | RAM 17204 MB
+2026-10-26 12:45:35 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:03:39 | RAM 17204 MB
+2026-10-26 12:46:35 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:04:39 | RAM 17204 MB
+2026-10-26 12:47:35 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:05:39 | RAM 17204 MB
+2026-10-26 12:48:35 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:06:39 | RAM 17204 MB
+2026-10-26 12:49:35 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:07:39 | RAM 17204 MB
+2026-10-26 12:50:35 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:08:39 | RAM 17204 MB
+2026-10-26 12:51:35 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:09:39 | RAM 17204 MB
+2026-10-26 12:52:35 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:10:39 | RAM 17204 MB
+2026-10-26 12:53:36 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:11:39 | RAM 17204 MB
+2026-10-26 12:54:36 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:12:39 | RAM 17204 MB
+2026-10-26 12:55:36 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:13:39 | RAM 17204 MB
+2026-10-26 12:56:36 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:14:39 | RAM 17204 MB
+2026-10-26 12:57:36 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:15:39 | RAM 17204 MB
+2026-10-26 12:58:36 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:16:39 | RAM 17204 MB
+2026-10-26 12:59:36 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:17:39 | RAM 17204 MB
+2026-10-26 13:00:36 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:18:39 | RAM 17204 MB
+2026-10-26 13:01:36 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:19:40 | RAM 17204 MB
+2026-10-26 13:02:36 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:20:40 | RAM 17204 MB
+2026-10-26 13:03:36 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:21:40 | RAM 17204 MB
+2026-10-26 13:04:36 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:22:40 | RAM 16694 MB
+2026-10-26 13:05:36 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:23:40 | RAM 17204 MB
+2026-10-26 13:06:36 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:24:40 | RAM 17204 MB
+2026-10-26 13:07:36 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:25:40 | RAM 17204 MB
+2026-10-26 13:08:36 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:26:40 | RAM 17204 MB
+2026-10-26 13:09:37 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:27:40 | RAM 17204 MB
+2026-10-26 13:10:37 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:28:40 | RAM 17204 MB
+2026-10-26 13:11:37 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:29:40 | RAM 17204 MB
+Timeout (0:30:00)!
+Thread 0x00007c663b7ff640 (most recent call first):
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 113 in latido
+  File "/miniconda3/lib/python3.9/threading.py", line 917 in run
+  File "/miniconda3/lib/python3.9/threading.py", line 980 in _bootstrap_inner
+  File "/miniconda3/lib/python3.9/threading.py", line 937 in _bootstrap
+
+Thread 0x00007c69dc074740 (most recent call first):
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 406 in _update_coordinate_descent
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 508 in _fit_coordinate_descent
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1736 in _fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1666 in fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/base.py", line 1474 in wrapper
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/_set_output.py", line 295 in wrapped
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_nmf.py", line 1310 in fit
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 329 in get_factorization
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 424 in transforms2
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 166 in <module>
+2026-10-26 13:12:37 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:30:40 | RAM 17204 MB
+2026-10-26 13:13:37 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:31:40 | RAM 17204 MB
+2026-10-26 13:14:37 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:32:40 | RAM 17204 MB
+2026-10-26 13:15:37 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:33:40 | RAM 17204 MB
+2026-10-26 13:16:37 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:34:40 | RAM 17204 MB
+2026-10-26 13:17:37 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:35:40 | RAM 17204 MB
+2026-10-26 13:18:37 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:36:41 | RAM 16810 MB
+2026-10-26 13:19:37 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:37:41 | RAM 17204 MB
+2026-10-26 13:20:37 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:38:41 | RAM 17204 MB
+2026-10-26 13:21:37 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:39:41 | RAM 17204 MB
+terminó nmf
+amr inicia
+2026-10-26 13:22:37 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:40:41 | RAM 16708 MB
+2026-10-26 13:23:37 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:41:41 | RAM 16708 MB
+2026-10-26 13:24:37 [PID 2852596] [latido] vivo | paso: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) | transcurrido 05:42:41 | RAM 16708 MB
+2026-10-26 13:25:05 [PID 2852596] <<< TERMINA: transforms2 (TF-IDF + SVD + NMF, n_comp=100; tfidf nuevo, svd/nmf nuevos) en 20443.9 s | RAM 5248 MB
+2026-10-26 13:25:05 [PID 2852596] >>> INICIA: get_y_ordinal | RAM 5248 MB
+2026-10-26 13:25:05 [PID 2852596]     Y: (596,) | clases: {'susceptible': 272, 'resistant': 262, 'intermediate': 62}
+2026-10-26 13:25:05 [PID 2852596] <<< TERMINA: get_y_ordinal en 0.0 s | RAM 5251 MB
+2026-10-26 13:25:05 [PID 2852596] >>> INICIA: partición 80/20 (lsa) | RAM 5251 MB
+2026-10-26 13:25:05 [PID 2852596]     train: (476, 100) | test: (120, 100)
+2026-10-26 13:25:05 [PID 2852596] <<< TERMINA: partición 80/20 (lsa) en 0.0 s | RAM 5253 MB
+2026-10-26 13:25:05 [PID 2852596] >>> INICIA: entrenamiento (lsa) | RAM 5253 MB
+Entrenando RandomForest...
+    RandomForest: score CV (accuracy) = 0.8613 | {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 200}
+Entrenando KNN...
+    KNN: score CV (accuracy) = 0.8550 | {'n_neighbors': 5, 'weights': 'distance'}
+Entrenando LogisticRegression...
+    LogisticRegression: score CV (accuracy) = 0.8445 | {'C': 10, 'solver': 'lbfgs'}
+Entrenando SVC...
+    SVC: score CV (accuracy) = 0.8571 | {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Entrenando LASSO...
+    LASSO: score CV (accuracy) = 0.8550 | {'C': 10, 'solver': 'liblinear'}
+2026-10-26 13:25:29 [PID 2852596] <<< TERMINA: entrenamiento (lsa) en 24.0 s | RAM 5262 MB
+2026-10-26 13:25:29 [PID 2852596] >>> INICIA: evaluación (lsa) | RAM 5262 MB
+===== KNN_meropenem_Acinetobacter_lsa =====
+              precision    recall  f1-score   support
+
+intermediate       0.70      0.58      0.64        12
+   resistant       0.82      0.85      0.83        53
+ susceptible       0.84      0.84      0.84        55
+
+    accuracy                           0.82       120
+   macro avg       0.78      0.76      0.77       120
+weighted avg       0.81      0.82      0.82       120
+
+===== LASSO_meropenem_Acinetobacter_lsa =====
+              precision    recall  f1-score   support
+
+intermediate       0.57      0.67      0.62        12
+   resistant       0.82      0.87      0.84        53
+ susceptible       0.84      0.76      0.80        55
+
+    accuracy                           0.80       120
+   macro avg       0.74      0.77      0.75       120
+weighted avg       0.80      0.80      0.80       120
+
+===== LogisticRegression_meropenem_Acinetobacter_lsa =====
+              precision    recall  f1-score   support
+
+intermediate       0.67      0.67      0.67        12
+   resistant       0.81      0.87      0.84        53
+ susceptible       0.84      0.78      0.81        55
+
+    accuracy                           0.81       120
+   macro avg       0.77      0.77      0.77       120
+weighted avg       0.81      0.81      0.81       120
+
+===== RandomForest_meropenem_Acinetobacter_lsa =====
+              precision    recall  f1-score   support
+
+intermediate       0.67      0.50      0.57        12
+   resistant       0.85      0.89      0.87        53
+ susceptible       0.84      0.85      0.85        55
+
+    accuracy                           0.83       120
+   macro avg       0.79      0.75      0.76       120
+weighted avg       0.83      0.83      0.83       120
+
+===== SVC_meropenem_Acinetobacter_lsa =====
+              precision    recall  f1-score   support
+
+intermediate       0.58      0.58      0.58        12
+   resistant       0.84      0.87      0.85        53
+ susceptible       0.85      0.82      0.83        55
+
+    accuracy                           0.82       120
+   macro avg       0.76      0.76      0.76       120
+weighted avg       0.82      0.82      0.82       120
+
+Scores guardados en 'resultados_fenotipo/meropenem_Acinetobacter/scores_meropenem_Acinetobacter_lsa.txt'.
+2026-10-26 13:25:31 [PID 2852596]     métricas en test (lsa):
+                                        Modelo Representación  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_meropenem_Acinetobacter_lsa            lsa  0.816667       0.815025    0.768687              0.814697           0.816667
+             LASSO_meropenem_Acinetobacter_lsa            lsa  0.800000       0.800988    0.753140              0.804940           0.800000
+LogisticRegression_meropenem_Acinetobacter_lsa            lsa  0.808333       0.807916    0.771450              0.809537           0.808333
+      RandomForest_meropenem_Acinetobacter_lsa            lsa  0.833333       0.829695    0.762882              0.828764           0.833333
+               SVC_meropenem_Acinetobacter_lsa            lsa  0.816667       0.816512    0.756173              0.816878           0.816667
+2026-10-26 13:25:31 [PID 2852596] <<< TERMINA: evaluación (lsa) en 2.1 s | RAM 5283 MB
+2026-10-26 13:25:31 [PID 2852596] >>> INICIA: partición 80/20 (nmf) | RAM 5283 MB
+2026-10-26 13:25:31 [PID 2852596]     train: (476, 100) | test: (120, 100)
+2026-10-26 13:25:31 [PID 2852596] <<< TERMINA: partición 80/20 (nmf) en 0.0 s | RAM 5283 MB
+2026-10-26 13:25:31 [PID 2852596] >>> INICIA: entrenamiento (nmf) | RAM 5283 MB
+Entrenando RandomForest...
+    RandomForest: score CV (accuracy) = 0.7793 | {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 50}
+Entrenando KNN...
+    KNN: score CV (accuracy) = 0.8634 | {'n_neighbors': 7, 'weights': 'distance'}
+Entrenando LogisticRegression...
+    LogisticRegression: score CV (accuracy) = 0.8319 | {'C': 10, 'solver': 'lbfgs'}
+Entrenando SVC...
+    SVC: score CV (accuracy) = 0.8403 | {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Entrenando LASSO...
+/miniconda3/lib/python3.9/site-packages/sklearn/linear_model/_sag.py:350: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+    LASSO: score CV (accuracy) = 0.8382 | {'C': 100, 'solver': 'saga'}
+2026-10-26 13:25:35 [PID 2852596] <<< TERMINA: entrenamiento (nmf) en 4.0 s | RAM 5284 MB
+2026-10-26 13:25:35 [PID 2852596] >>> INICIA: evaluación (nmf) | RAM 5284 MB
+===== KNN_meropenem_Acinetobacter_nmf =====
+              precision    recall  f1-score   support
+
+intermediate       0.67      0.67      0.67        12
+   resistant       0.81      0.83      0.82        53
+ susceptible       0.80      0.78      0.79        55
+
+    accuracy                           0.79       120
+   macro avg       0.76      0.76      0.76       120
+weighted avg       0.79      0.79      0.79       120
+
+===== LASSO_meropenem_Acinetobacter_nmf =====
+              precision    recall  f1-score   support
+
+intermediate       0.67      0.67      0.67        12
+   resistant       0.81      0.83      0.82        53
+ susceptible       0.81      0.80      0.81        55
+
+    accuracy                           0.80       120
+   macro avg       0.77      0.77      0.77       120
+weighted avg       0.80      0.80      0.80       120
+
+===== LogisticRegression_meropenem_Acinetobacter_nmf =====
+              precision    recall  f1-score   support
+
+intermediate       0.71      0.42      0.53        12
+   resistant       0.80      0.83      0.81        53
+ susceptible       0.78      0.82      0.80        55
+
+    accuracy                           0.78       120
+   macro avg       0.76      0.69      0.71       120
+weighted avg       0.78      0.78      0.78       120
+
+===== RandomForest_meropenem_Acinetobacter_nmf =====
+              precision    recall  f1-score   support
+
+intermediate       0.67      0.33      0.44        12
+   resistant       0.69      0.75      0.72        53
+ susceptible       0.71      0.73      0.72        55
+
+    accuracy                           0.70       120
+   macro avg       0.69      0.61      0.63       120
+weighted avg       0.70      0.70      0.69       120
+
+===== SVC_meropenem_Acinetobacter_nmf =====
+              precision    recall  f1-score   support
+
+intermediate       0.67      0.67      0.67        12
+   resistant       0.83      0.83      0.83        53
+ susceptible       0.80      0.80      0.80        55
+
+    accuracy                           0.80       120
+   macro avg       0.77      0.77      0.77       120
+weighted avg       0.80      0.80      0.80       120
+
+Scores guardados en 'resultados_fenotipo/meropenem_Acinetobacter/scores_meropenem_Acinetobacter_nmf.txt'.
+2026-10-26 13:25:36 [PID 2852596]     métricas en test (nmf):
+                                        Modelo Representación  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_meropenem_Acinetobacter_nmf            nmf  0.791667       0.791527    0.759362              0.791512           0.791667
+             LASSO_meropenem_Acinetobacter_nmf            nmf  0.800000       0.799937    0.765479              0.800000           0.800000
+LogisticRegression_meropenem_Acinetobacter_nmf            nmf  0.783333       0.777552    0.712530              0.780365           0.783333
+      RandomForest_meropenem_Acinetobacter_nmf            nmf  0.700000       0.693093    0.628629              0.698645           0.700000
+               SVC_meropenem_Acinetobacter_nmf            nmf  0.800000       0.800000    0.765618              0.800000           0.800000
+2026-10-26 13:25:36 [PID 2852596] <<< TERMINA: evaluación (nmf) en 0.9 s | RAM 5294 MB
+2026-10-26 13:25:36 [PID 2852596] Resumen (ordenado por F1 macro):
+                                        Modelo Representación  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+LogisticRegression_meropenem_Acinetobacter_lsa            lsa  0.808333       0.807916    0.771450              0.809537           0.808333
+               KNN_meropenem_Acinetobacter_lsa            lsa  0.816667       0.815025    0.768687              0.814697           0.816667
+               SVC_meropenem_Acinetobacter_nmf            nmf  0.800000       0.800000    0.765618              0.800000           0.800000
+             LASSO_meropenem_Acinetobacter_nmf            nmf  0.800000       0.799937    0.765479              0.800000           0.800000
+      RandomForest_meropenem_Acinetobacter_lsa            lsa  0.833333       0.829695    0.762882              0.828764           0.833333
+               KNN_meropenem_Acinetobacter_nmf            nmf  0.791667       0.791527    0.759362              0.791512           0.791667
+               SVC_meropenem_Acinetobacter_lsa            lsa  0.816667       0.816512    0.756173              0.816878           0.816667
+             LASSO_meropenem_Acinetobacter_lsa            lsa  0.800000       0.800988    0.753140              0.804940           0.800000
+LogisticRegression_meropenem_Acinetobacter_nmf            nmf  0.783333       0.777552    0.712530              0.780365           0.783333
+      RandomForest_meropenem_Acinetobacter_nmf            nmf  0.700000       0.693093    0.628629              0.698645           0.700000
+2026-10-26 13:25:36 [PID 2852596] Resultados en /home/jupyter-franciscosantiago/resultados_fenotipo/meropenem_Acinetobacter
+2026-10-26 13:25:36 [PID 2852596] === SCRIPT COMPLETADO OK en 05:43:40 ===
+2026-11-28 12:45:44 [PID 3904371] Script iniciado: antibiótico=meropenem | género=Acinetobacter | n_comp=100 | NMF=False | folds=5 | scoring=f1_macro | n_jobs=32 | etiqueta=meropenem_Acinetobacter
+2026-11-28 12:45:44 [PID 3904371] Log en /home/jupyter-franciscosantiago/resultados_fenotipo/meropenem_Acinetobacter/ejecucion.log
+2026-11-28 12:45:44 [PID 3904371] >>> INICIA: get_data2 (carga de datos) | RAM 169 MB
+2026-11-28 12:45:44 [PID 3904371]     metadata: (29438, 11) | counts: (29438, 7023103)
+2026-11-28 12:45:44 [PID 3904371] <<< TERMINA: get_data2 (carga de datos) en 0.1 s | RAM 182 MB
+2026-11-28 12:45:44 [PID 3904371] >>> INICIA: sparse_fileter (meropenem_Acinetobacter) | RAM 182 MB
+2026-11-28 12:46:17 [PID 3904371]     metadata filtrada: (596, 12) | counts filtrados: (596, 7023103)
+2026-11-28 12:46:17 [PID 3904371] <<< TERMINA: sparse_fileter (meropenem_Acinetobacter) en 33.1 s | RAM 244 MB
+2026-11-28 12:46:17 [PID 3904371] >>> INICIA: get_y_ordinal | RAM 244 MB
+2026-11-28 12:46:17 [PID 3904371]     Y: (596,) | clases: {'resistant': 324, 'susceptible': 272}
+2026-11-28 12:46:17 [PID 3904371] <<< TERMINA: get_y_ordinal en 0.0 s | RAM 244 MB
+2026-11-28 12:46:17 [PID 3904371] >>> INICIA: partición 80/20 sobre los conteos | RAM 244 MB
+2026-11-28 12:46:17 [PID 3904371]     train: (476, 7023103) {'resistant': 259, 'susceptible': 217} | test: (120, 7023103) {'resistant': 65, 'susceptible': 55}
+2026-11-28 12:46:17 [PID 3904371] <<< TERMINA: partición 80/20 sobre los conteos en 0.0 s | RAM 242 MB
+2026-11-28 12:46:17 [PID 3904371]     folds: [96, 95, 95, 95, 95] muestras de validación por fold
+2026-11-28 12:46:17 [PID 3904371] >>> INICIA: representación por fold (5 folds, SVD, n_comp=100) | RAM 242 MB
+fold 1: ajustando TF-IDF + SVD con 380 muestras
+2026-11-28 12:46:44 [PID 3904371] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:01:00 | RAM 1016 MB
+fold 2: ajustando TF-IDF + SVD con 381 muestras
+2026-11-28 12:47:44 [PID 3904371] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:02:00 | RAM 1369 MB
+fold 3: ajustando TF-IDF + SVD con 381 muestras
+2026-11-28 12:48:44 [PID 3904371] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:03:00 | RAM 999 MB
+fold 4: ajustando TF-IDF + SVD con 381 muestras
+2026-11-28 12:49:44 [PID 3904371] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:04:00 | RAM 1834 MB
+fold 5: ajustando TF-IDF + SVD con 381 muestras
+2026-11-28 12:50:44 [PID 3904371] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:05:00 | RAM 1613 MB
+2026-11-28 12:50:50 [PID 3904371] <<< TERMINA: representación por fold (5 folds, SVD, n_comp=100) en 273.1 s | RAM 735 MB
+2026-11-28 12:50:50 [PID 3904371] >>> INICIA: transforms2 con todo train (TF-IDF+SVD nuevos) | RAM 735 MB
+columnas conservadas: 434229 de 7023103
+tfidf hecho
+inicia svd
+2026-11-28 12:51:44 [PID 3904371] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:06:00 | RAM 1629 MB
+terminó svd
+amr inicia
+2026-11-28 12:51:55 [PID 3904371] <<< TERMINA: transforms2 con todo train (TF-IDF+SVD nuevos) en 64.2 s | RAM 744 MB
+2026-11-28 12:51:55 [PID 3904371] >>> INICIA: transforms_test2 (test, solo transform) | RAM 744 MB
+2026-11-28 12:51:56 [PID 3904371] <<< TERMINA: transforms_test2 (test, solo transform) en 1.4 s | RAM 785 MB
+2026-11-28 12:51:56 [PID 3904371] >>> INICIA: entrenamiento (lsa) | RAM 785 MB
+Entrenando RandomForest...
+    RandomForest: score CV (f1_macro) = 0.9108 ± 0.0143 | {'max_depth': None, 'min_samples_split': 5, 'n_estimators': 200}
+Entrenando KNN...
+    KNN: score CV (f1_macro) = 0.8718 ± 0.0200 | {'n_neighbors': 5, 'weights': 'distance'}
+Entrenando LogisticRegression...
+    LogisticRegression: score CV (f1_macro) = 0.8815 ± 0.0147 | {'C': 10, 'solver': 'liblinear'}
+Entrenando SVC...
+    SVC: score CV (f1_macro) = 0.8859 ± 0.0198 | {'C': 10, 'gamma': 'scale', 'kernel': 'linear'}
+Entrenando LASSO...
+    LASSO: score CV (f1_macro) = 0.8986 ± 0.0137 | {'C': 10, 'solver': 'liblinear'}
+2026-11-28 12:52:04 [PID 3904371] <<< TERMINA: entrenamiento (lsa) en 8.5 s | RAM 788 MB
+2026-11-28 12:52:04 [PID 3904371] >>> INICIA: evaluación en test (lsa) | RAM 788 MB
+===== KNN_meropenem_Acinetobacter_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.82      0.92      0.87        65
+ susceptible       0.89      0.76      0.82        55
+
+    accuracy                           0.85       120
+   macro avg       0.86      0.84      0.85       120
+weighted avg       0.85      0.85      0.85       120
+
+===== LASSO_meropenem_Acinetobacter_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.88      0.88      0.88        65
+ susceptible       0.85      0.85      0.85        55
+
+    accuracy                           0.87       120
+   macro avg       0.87      0.87      0.87       120
+weighted avg       0.87      0.87      0.87       120
+
+===== LogisticRegression_meropenem_Acinetobacter_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.89      0.88      0.88        65
+ susceptible       0.86      0.87      0.86        55
+
+    accuracy                           0.88       120
+   macro avg       0.87      0.87      0.87       120
+weighted avg       0.88      0.88      0.88       120
+
+===== RandomForest_meropenem_Acinetobacter_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.88      0.86      0.87        65
+ susceptible       0.84      0.85      0.85        55
+
+    accuracy                           0.86       120
+   macro avg       0.86      0.86      0.86       120
+weighted avg       0.86      0.86      0.86       120
+
+===== SVC_meropenem_Acinetobacter_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.87      0.85      0.86        65
+ susceptible       0.82      0.85      0.84        55
+
+    accuracy                           0.85       120
+   macro avg       0.85      0.85      0.85       120
+weighted avg       0.85      0.85      0.85       120
+
+Scores guardados en 'resultados_fenotipo/meropenem_Acinetobacter/scores_meropenem_Acinetobacter_lsa.txt'.
+2026-11-28 12:52:06 [PID 3904371]     CV y test (lsa):
+                                        Modelo Representación  CV mean   CV std  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+      RandomForest_meropenem_Acinetobacter_lsa            lsa 0.910844 0.014296  0.858333       0.858422    0.857532              0.858631           0.858333
+               KNN_meropenem_Acinetobacter_lsa            lsa 0.871789 0.020046  0.850000       0.848465    0.846547              0.854780           0.850000
+LogisticRegression_meropenem_Acinetobacter_lsa            lsa 0.881536 0.014734  0.875000       0.875079    0.874293              0.875279           0.875000
+               SVC_meropenem_Acinetobacter_lsa            lsa 0.885893 0.019766  0.850000       0.850167    0.849330              0.850808           0.850000
+             LASSO_meropenem_Acinetobacter_lsa            lsa 0.898565 0.013737  0.866667       0.866667    0.865734              0.866667           0.866667
+2026-11-28 12:52:06 [PID 3904371] <<< TERMINA: evaluación en test (lsa) en 1.2 s | RAM 792 MB
+2026-11-28 12:52:06 [PID 3904371] Resumen (ordenado por CV f1_macro):
+                                        Modelo Representación  CV mean   CV std  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+      RandomForest_meropenem_Acinetobacter_lsa            lsa 0.910844 0.014296  0.858333       0.858422    0.857532              0.858631           0.858333
+             LASSO_meropenem_Acinetobacter_lsa            lsa 0.898565 0.013737  0.866667       0.866667    0.865734              0.866667           0.866667
+               SVC_meropenem_Acinetobacter_lsa            lsa 0.885893 0.019766  0.850000       0.850167    0.849330              0.850808           0.850000
+LogisticRegression_meropenem_Acinetobacter_lsa            lsa 0.881536 0.014734  0.875000       0.875079    0.874293              0.875279           0.875000
+               KNN_meropenem_Acinetobacter_lsa            lsa 0.871789 0.020046  0.850000       0.848465    0.846547              0.854780           0.850000
+2026-11-28 12:52:06 [PID 3904371] Resultados en /home/jupyter-franciscosantiago/resultados_fenotipo/meropenem_Acinetobacter
+2026-11-28 12:52:06 [PID 3904371] === SCRIPT COMPLETADO OK en 00:06:21 ===

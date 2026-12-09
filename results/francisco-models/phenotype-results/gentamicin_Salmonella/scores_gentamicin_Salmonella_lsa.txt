@@ -1,0 +1,6 @@
+                                      Modelo  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_gentamicin_Salmonella_lsa  0.884615       0.882145    0.864771              0.884380           0.884615
+             LASSO_gentamicin_Salmonella_lsa  0.903077       0.902157    0.888787              0.902326           0.903077
+LogisticRegression_gentamicin_Salmonella_lsa  0.903077       0.901603    0.887629              0.902740           0.903077
+      RandomForest_gentamicin_Salmonella_lsa  0.896923       0.893470    0.876744              0.900563           0.896923
+               SVC_gentamicin_Salmonella_lsa  0.923077       0.922186    0.911397              0.922922           0.923077

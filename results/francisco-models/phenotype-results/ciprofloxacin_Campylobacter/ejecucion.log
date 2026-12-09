@@ -1,0 +1,116 @@
+2026-11-28 13:33:50 [PID 3920060] Script iniciado: antibiótico=ciprofloxacin | género=Campylobacter | n_comp=100 | NMF=False | folds=5 | scoring=f1_macro | n_jobs=32 | etiqueta=ciprofloxacin_Campylobacter
+2026-11-28 13:33:50 [PID 3920060] Log en /home/jupyter-franciscosantiago/resultados_fenotipo/ciprofloxacin_Campylobacter/ejecucion.log
+2026-11-28 13:33:50 [PID 3920060] >>> INICIA: get_data2 (carga de datos) | RAM 169 MB
+2026-11-28 13:33:50 [PID 3920060]     metadata: (29438, 11) | counts: (29438, 7023103)
+2026-11-28 13:33:50 [PID 3920060] <<< TERMINA: get_data2 (carga de datos) en 0.1 s | RAM 182 MB
+2026-11-28 13:33:50 [PID 3920060] >>> INICIA: sparse_fileter (ciprofloxacin_Campylobacter) | RAM 182 MB
+2026-11-28 13:34:22 [PID 3920060]     metadata filtrada: (894, 12) | counts filtrados: (894, 7023103)
+2026-11-28 13:34:22 [PID 3920060] <<< TERMINA: sparse_fileter (ciprofloxacin_Campylobacter) en 32.8 s | RAM 234 MB
+2026-11-28 13:34:22 [PID 3920060] >>> INICIA: get_y_ordinal | RAM 234 MB
+2026-11-28 13:34:22 [PID 3920060]     Y: (894,) | clases: {'susceptible': 476, 'resistant': 418}
+2026-11-28 13:34:22 [PID 3920060] <<< TERMINA: get_y_ordinal en 0.0 s | RAM 234 MB
+2026-11-28 13:34:22 [PID 3920060] >>> INICIA: partición 80/20 sobre los conteos | RAM 234 MB
+2026-11-28 13:34:23 [PID 3920060]     train: (715, 7023103) {'susceptible': 381, 'resistant': 334} | test: (179, 7023103) {'susceptible': 95, 'resistant': 84}
+2026-11-28 13:34:23 [PID 3920060] <<< TERMINA: partición 80/20 sobre los conteos en 0.0 s | RAM 233 MB
+2026-11-28 13:34:23 [PID 3920060]     folds: [143, 143, 143, 143, 143] muestras de validación por fold
+2026-11-28 13:34:23 [PID 3920060] >>> INICIA: representación por fold (5 folds, SVD, n_comp=100) | RAM 233 MB
+fold 1: ajustando TF-IDF + SVD con 572 muestras
+2026-11-28 13:34:50 [PID 3920060] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:01:00 | RAM 641 MB
+fold 2: ajustando TF-IDF + SVD con 572 muestras
+fold 3: ajustando TF-IDF + SVD con 572 muestras
+2026-11-28 13:35:50 [PID 3920060] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:02:00 | RAM 706 MB
+fold 4: ajustando TF-IDF + SVD con 572 muestras
+fold 5: ajustando TF-IDF + SVD con 572 muestras
+2026-11-28 13:36:50 [PID 3920060] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:03:00 | RAM 701 MB
+2026-11-28 13:36:59 [PID 3920060] <<< TERMINA: representación por fold (5 folds, SVD, n_comp=100) en 156.3 s | RAM 406 MB
+2026-11-28 13:36:59 [PID 3920060] >>> INICIA: transforms2 con todo train (TF-IDF+SVD nuevos) | RAM 406 MB
+columnas conservadas: 161869 de 7023103
+tfidf hecho
+inicia svd
+terminó svd
+amr inicia
+2026-11-28 13:37:39 [PID 3920060] <<< TERMINA: transforms2 con todo train (TF-IDF+SVD nuevos) en 39.8 s | RAM 397 MB
+2026-11-28 13:37:39 [PID 3920060] >>> INICIA: transforms_test2 (test, solo transform) | RAM 397 MB
+2026-11-28 13:37:39 [PID 3920060] <<< TERMINA: transforms_test2 (test, solo transform) en 0.9 s | RAM 412 MB
+2026-11-28 13:37:39 [PID 3920060] >>> INICIA: entrenamiento (lsa) | RAM 412 MB
+Entrenando RandomForest...
+    RandomForest: score CV (f1_macro) = 0.8077 ± 0.0423 | {'max_depth': 10, 'min_samples_split': 5, 'n_estimators': 50}
+Entrenando KNN...
+    KNN: score CV (f1_macro) = 0.8267 ± 0.0354 | {'n_neighbors': 3, 'weights': 'distance'}
+Entrenando LogisticRegression...
+    LogisticRegression: score CV (f1_macro) = 0.7961 ± 0.0349 | {'C': 1, 'solver': 'liblinear'}
+Entrenando SVC...
+    SVC: score CV (f1_macro) = 0.8259 ± 0.0352 | {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Entrenando LASSO...
+    LASSO: score CV (f1_macro) = 0.8181 ± 0.0318 | {'C': 100, 'solver': 'liblinear'}
+2026-11-28 13:37:49 [PID 3920060] <<< TERMINA: entrenamiento (lsa) en 9.6 s | RAM 415 MB
+2026-11-28 13:37:49 [PID 3920060] >>> INICIA: evaluación en test (lsa) | RAM 415 MB
+===== KNN_ciprofloxacin_Campylobacter_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.79      0.80      0.79        84
+ susceptible       0.82      0.81      0.81        95
+
+    accuracy                           0.80       179
+   macro avg       0.80      0.80      0.80       179
+weighted avg       0.80      0.80      0.80       179
+
+===== LASSO_ciprofloxacin_Campylobacter_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.78      0.73      0.75        84
+ susceptible       0.77      0.82      0.80        95
+
+    accuracy                           0.78       179
+   macro avg       0.78      0.77      0.77       179
+weighted avg       0.78      0.78      0.78       179
+
+===== LogisticRegression_ciprofloxacin_Campylobacter_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.75      0.79      0.77        84
+ susceptible       0.80      0.77      0.78        95
+
+    accuracy                           0.78       179
+   macro avg       0.78      0.78      0.78       179
+weighted avg       0.78      0.78      0.78       179
+
+2026-11-28 13:37:50 [PID 3920060] [latido] vivo | paso: evaluación en test (lsa) | transcurrido 00:04:00 | RAM 419 MB
+===== RandomForest_ciprofloxacin_Campylobacter_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.80      0.77      0.79        84
+ susceptible       0.81      0.83      0.82        95
+
+    accuracy                           0.80       179
+   macro avg       0.80      0.80      0.80       179
+weighted avg       0.80      0.80      0.80       179
+
+===== SVC_ciprofloxacin_Campylobacter_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.84      0.75      0.79        84
+ susceptible       0.80      0.87      0.83        95
+
+    accuracy                           0.82       179
+   macro avg       0.82      0.81      0.81       179
+weighted avg       0.82      0.82      0.81       179
+
+Scores guardados en 'resultados_fenotipo/ciprofloxacin_Campylobacter/scores_ciprofloxacin_Campylobacter_lsa.txt'.
+2026-11-28 13:37:50 [PID 3920060]     CV y test (lsa):
+                                            Modelo Representación  CV mean   CV std  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+      RandomForest_ciprofloxacin_Campylobacter_lsa            lsa 0.807714 0.042332  0.804469       0.804211    0.803266              0.804408           0.804469
+               KNN_ciprofloxacin_Campylobacter_lsa            lsa 0.826740 0.035369  0.804469       0.804530    0.803857              0.804642           0.804469
+LogisticRegression_ciprofloxacin_Campylobacter_lsa            lsa 0.796129 0.034906  0.776536       0.776732    0.776194              0.777703           0.776536
+               SVC_ciprofloxacin_Campylobacter_lsa            lsa 0.825857 0.035246  0.815642       0.814594    0.813312              0.817750           0.815642
+             LASSO_ciprofloxacin_Campylobacter_lsa            lsa 0.818088 0.031755  0.776536       0.775818    0.774502              0.776864           0.776536
+2026-11-28 13:37:50 [PID 3920060] <<< TERMINA: evaluación en test (lsa) en 1.4 s | RAM 420 MB
+2026-11-28 13:37:50 [PID 3920060] Resumen (ordenado por CV f1_macro):
+                                            Modelo Representación  CV mean   CV std  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_ciprofloxacin_Campylobacter_lsa            lsa 0.826740 0.035369  0.804469       0.804530    0.803857              0.804642           0.804469
+               SVC_ciprofloxacin_Campylobacter_lsa            lsa 0.825857 0.035246  0.815642       0.814594    0.813312              0.817750           0.815642
+             LASSO_ciprofloxacin_Campylobacter_lsa            lsa 0.818088 0.031755  0.776536       0.775818    0.774502              0.776864           0.776536
+      RandomForest_ciprofloxacin_Campylobacter_lsa            lsa 0.807714 0.042332  0.804469       0.804211    0.803266              0.804408           0.804469
+LogisticRegression_ciprofloxacin_Campylobacter_lsa            lsa 0.796129 0.034906  0.776536       0.776732    0.776194              0.777703           0.776536
+2026-11-28 13:37:50 [PID 3920060] Resultados en /home/jupyter-franciscosantiago/resultados_fenotipo/ciprofloxacin_Campylobacter
+2026-11-28 13:37:50 [PID 3920060] === SCRIPT COMPLETADO OK en 00:04:00 ===

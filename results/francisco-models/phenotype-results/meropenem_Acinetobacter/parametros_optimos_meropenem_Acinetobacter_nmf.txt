@@ -1,0 +1,20 @@
+Modelo: RandomForest_meropenem_Acinetobacter_nmf
+Mejores parámetros: {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 50}
+Mejor score (CV, accuracy): 0.7793
+----------------------------------------
+Modelo: KNN_meropenem_Acinetobacter_nmf
+Mejores parámetros: {'n_neighbors': 7, 'weights': 'distance'}
+Mejor score (CV, accuracy): 0.8634
+----------------------------------------
+Modelo: LogisticRegression_meropenem_Acinetobacter_nmf
+Mejores parámetros: {'C': 10, 'solver': 'lbfgs'}
+Mejor score (CV, accuracy): 0.8319
+----------------------------------------
+Modelo: SVC_meropenem_Acinetobacter_nmf
+Mejores parámetros: {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Mejor score (CV, accuracy): 0.8403
+----------------------------------------
+Modelo: LASSO_meropenem_Acinetobacter_nmf
+Mejores parámetros: {'C': 100, 'solver': 'saga'}
+Mejor score (CV, accuracy): 0.8382
+----------------------------------------

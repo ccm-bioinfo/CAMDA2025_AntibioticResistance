@@ -1,0 +1,6 @@
+                                      Modelo  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_gentamicin_Klebsiella_lsa  0.745363       0.745500    0.745290              0.747169           0.745363
+             LASSO_gentamicin_Klebsiella_lsa  0.725126       0.724698    0.723741              0.724969           0.725126
+LogisticRegression_gentamicin_Klebsiella_lsa  0.728499       0.727790    0.726709              0.728588           0.728499
+      RandomForest_gentamicin_Klebsiella_lsa  0.774030       0.773990    0.773411              0.773968           0.774030
+               SVC_gentamicin_Klebsiella_lsa  0.774030       0.774030    0.773489              0.774030           0.774030

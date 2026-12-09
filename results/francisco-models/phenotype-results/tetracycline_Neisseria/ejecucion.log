@@ -1,0 +1,113 @@
+2026-11-28 13:39:15 [PID 3924986] Script iniciado: antibiótico=tetracycline | género=Neisseria | n_comp=100 | NMF=False | folds=5 | scoring=f1_macro | n_jobs=32 | etiqueta=tetracycline_Neisseria
+2026-11-28 13:39:15 [PID 3924986] Log en /home/jupyter-franciscosantiago/resultados_fenotipo/tetracycline_Neisseria/ejecucion.log
+2026-11-28 13:39:15 [PID 3924986] >>> INICIA: get_data2 (carga de datos) | RAM 168 MB
+2026-11-28 13:39:15 [PID 3924986]     metadata: (29438, 11) | counts: (29438, 7023103)
+2026-11-28 13:39:15 [PID 3924986] <<< TERMINA: get_data2 (carga de datos) en 0.1 s | RAM 181 MB
+2026-11-28 13:39:15 [PID 3924986] >>> INICIA: sparse_fileter (tetracycline_Neisseria) | RAM 181 MB
+2026-11-28 13:39:48 [PID 3924986]     metadata filtrada: (1282, 12) | counts filtrados: (1282, 7023103)
+2026-11-28 13:39:48 [PID 3924986] <<< TERMINA: sparse_fileter (tetracycline_Neisseria) en 32.7 s | RAM 216 MB
+2026-11-28 13:39:48 [PID 3924986] >>> INICIA: get_y_ordinal | RAM 216 MB
+2026-11-28 13:39:48 [PID 3924986]     Y: (1282,) | clases: {'resistant': 1095, 'susceptible': 187}
+2026-11-28 13:39:48 [PID 3924986] <<< TERMINA: get_y_ordinal en 0.0 s | RAM 216 MB
+2026-11-28 13:39:48 [PID 3924986] >>> INICIA: partición 80/20 sobre los conteos | RAM 216 MB
+2026-11-28 13:39:48 [PID 3924986]     train: (1025, 7023103) {'resistant': 875, 'susceptible': 150} | test: (257, 7023103) {'resistant': 220, 'susceptible': 37}
+2026-11-28 13:39:48 [PID 3924986] <<< TERMINA: partición 80/20 sobre los conteos en 0.0 s | RAM 215 MB
+2026-11-28 13:39:48 [PID 3924986]     folds: [205, 205, 205, 205, 205] muestras de validación por fold
+2026-11-28 13:39:48 [PID 3924986] >>> INICIA: representación por fold (5 folds, SVD, n_comp=100) | RAM 215 MB
+fold 1: ajustando TF-IDF + SVD con 820 muestras
+fold 2: ajustando TF-IDF + SVD con 820 muestras
+fold 3: ajustando TF-IDF + SVD con 820 muestras
+2026-11-28 13:40:15 [PID 3924986] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:01:00 | RAM 505 MB
+fold 4: ajustando TF-IDF + SVD con 820 muestras
+fold 5: ajustando TF-IDF + SVD con 820 muestras
+2026-11-28 13:40:35 [PID 3924986] <<< TERMINA: representación por fold (5 folds, SVD, n_comp=100) en 47.6 s | RAM 394 MB
+2026-11-28 13:40:35 [PID 3924986] >>> INICIA: transforms2 con todo train (TF-IDF+SVD nuevos) | RAM 394 MB
+columnas conservadas: 73307 de 7023103
+tfidf hecho
+inicia svd
+terminó svd
+amr inicia
+2026-11-28 13:40:48 [PID 3924986] <<< TERMINA: transforms2 con todo train (TF-IDF+SVD nuevos) en 12.4 s | RAM 379 MB
+2026-11-28 13:40:48 [PID 3924986] >>> INICIA: transforms_test2 (test, solo transform) | RAM 379 MB
+2026-11-28 13:40:48 [PID 3924986] <<< TERMINA: transforms_test2 (test, solo transform) en 0.3 s | RAM 373 MB
+2026-11-28 13:40:48 [PID 3924986] >>> INICIA: entrenamiento (lsa) | RAM 373 MB
+Entrenando RandomForest...
+    RandomForest: score CV (f1_macro) = 0.8983 ± 0.0251 | {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 100}
+Entrenando KNN...
+    KNN: score CV (f1_macro) = 0.9160 ± 0.0266 | {'n_neighbors': 3, 'weights': 'uniform'}
+Entrenando LogisticRegression...
+    LogisticRegression: score CV (f1_macro) = 0.9080 ± 0.0301 | {'C': 10, 'solver': 'liblinear'}
+Entrenando SVC...
+    SVC: score CV (f1_macro) = 0.9271 ± 0.0215 | {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Entrenando LASSO...
+    LASSO: score CV (f1_macro) = 0.9114 ± 0.0253 | {'C': 10, 'solver': 'liblinear'}
+2026-11-28 13:41:00 [PID 3924986] <<< TERMINA: entrenamiento (lsa) en 12.2 s | RAM 378 MB
+2026-11-28 13:41:00 [PID 3924986] >>> INICIA: evaluación en test (lsa) | RAM 378 MB
+===== KNN_tetracycline_Neisseria_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.97      0.98      0.98       220
+ susceptible       0.89      0.84      0.86        37
+
+    accuracy                           0.96       257
+   macro avg       0.93      0.91      0.92       257
+weighted avg       0.96      0.96      0.96       257
+
+===== LASSO_tetracycline_Neisseria_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.98      0.98      0.98       220
+ susceptible       0.89      0.89      0.89        37
+
+    accuracy                           0.97       257
+   macro avg       0.94      0.94      0.94       257
+weighted avg       0.97      0.97      0.97       257
+
+===== LogisticRegression_tetracycline_Neisseria_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.98      0.98      0.98       220
+ susceptible       0.89      0.89      0.89        37
+
+    accuracy                           0.97       257
+   macro avg       0.94      0.94      0.94       257
+weighted avg       0.97      0.97      0.97       257
+
+===== RandomForest_tetracycline_Neisseria_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.96      0.98      0.97       220
+ susceptible       0.87      0.73      0.79        37
+
+    accuracy                           0.95       257
+   macro avg       0.91      0.86      0.88       257
+weighted avg       0.94      0.95      0.94       257
+
+===== SVC_tetracycline_Neisseria_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.98      0.97      0.98       220
+ susceptible       0.85      0.89      0.87        37
+
+    accuracy                           0.96       257
+   macro avg       0.91      0.93      0.92       257
+weighted avg       0.96      0.96      0.96       257
+
+Scores guardados en 'resultados_fenotipo/tetracycline_Neisseria/scores_tetracycline_Neisseria_lsa.txt'.
+2026-11-28 13:41:02 [PID 3924986]     CV y test (lsa):
+                                       Modelo Representación  CV mean   CV std  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+      RandomForest_tetracycline_Neisseria_lsa            lsa 0.898349 0.025098  0.945525       0.943488    0.881364              0.943546           0.945525
+               KNN_tetracycline_Neisseria_lsa            lsa 0.915963 0.026645  0.961089       0.960637    0.919243              0.960410           0.961089
+LogisticRegression_tetracycline_Neisseria_lsa            lsa 0.907961 0.030104  0.968872       0.968872    0.936855              0.968872           0.968872
+               SVC_tetracycline_Neisseria_lsa            lsa 0.927110 0.021462  0.961089       0.961513    0.922795              0.962144           0.961089
+             LASSO_tetracycline_Neisseria_lsa            lsa 0.911413 0.025318  0.968872       0.968872    0.936855              0.968872           0.968872
+2026-11-28 13:41:02 [PID 3924986] <<< TERMINA: evaluación en test (lsa) en 1.2 s | RAM 383 MB
+2026-11-28 13:41:02 [PID 3924986] Resumen (ordenado por CV f1_macro):
+                                       Modelo Representación  CV mean   CV std  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               SVC_tetracycline_Neisseria_lsa            lsa 0.927110 0.021462  0.961089       0.961513    0.922795              0.962144           0.961089
+               KNN_tetracycline_Neisseria_lsa            lsa 0.915963 0.026645  0.961089       0.960637    0.919243              0.960410           0.961089
+             LASSO_tetracycline_Neisseria_lsa            lsa 0.911413 0.025318  0.968872       0.968872    0.936855              0.968872           0.968872
+LogisticRegression_tetracycline_Neisseria_lsa            lsa 0.907961 0.030104  0.968872       0.968872    0.936855              0.968872           0.968872
+      RandomForest_tetracycline_Neisseria_lsa            lsa 0.898349 0.025098  0.945525       0.943488    0.881364              0.943546           0.945525
+2026-11-28 13:41:02 [PID 3924986] Resultados en /home/jupyter-franciscosantiago/resultados_fenotipo/tetracycline_Neisseria
+2026-11-28 13:41:02 [PID 3924986] === SCRIPT COMPLETADO OK en 00:01:46 ===

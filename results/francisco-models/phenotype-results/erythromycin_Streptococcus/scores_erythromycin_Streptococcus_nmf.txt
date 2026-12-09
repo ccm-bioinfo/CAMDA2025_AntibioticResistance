@@ -1,0 +1,6 @@
+                                           Modelo  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_erythromycin_Streptococcus_nmf  0.827815       0.825613    0.794235              0.824717           0.827815
+             LASSO_erythromycin_Streptococcus_nmf  0.867550       0.867550    0.845540              0.867550           0.867550
+LogisticRegression_erythromycin_Streptococcus_nmf  0.814570       0.804191    0.761937              0.811403           0.814570
+      RandomForest_erythromycin_Streptococcus_nmf  0.834437       0.827624    0.792320              0.831675           0.834437
+               SVC_erythromycin_Streptococcus_nmf  0.854305       0.852441    0.825891              0.851949           0.854305

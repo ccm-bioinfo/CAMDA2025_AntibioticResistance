@@ -1,0 +1,112 @@
+2026-11-28 12:33:21 [PID 3898428] Script iniciado: antibiótico=ciprofloxacin | género=Neisseria | n_comp=100 | NMF=False | folds=5 | scoring=f1_macro | n_jobs=32 | etiqueta=ciprofloxacin_Neisseria
+2026-11-28 12:33:21 [PID 3898428] Log en /home/jupyter-franciscosantiago/resultados_fenotipo/ciprofloxacin_Neisseria/ejecucion.log
+2026-11-28 12:33:21 [PID 3898428] >>> INICIA: get_data2 (carga de datos) | RAM 169 MB
+2026-11-28 12:33:21 [PID 3898428]     metadata: (29438, 11) | counts: (29438, 7023103)
+2026-11-28 12:33:21 [PID 3898428] <<< TERMINA: get_data2 (carga de datos) en 0.1 s | RAM 182 MB
+2026-11-28 12:33:21 [PID 3898428] >>> INICIA: sparse_fileter (ciprofloxacin_Neisseria) | RAM 182 MB
+2026-11-28 12:33:54 [PID 3898428]     metadata filtrada: (234, 12) | counts filtrados: (234, 7023103)
+2026-11-28 12:33:54 [PID 3898428] <<< TERMINA: sparse_fileter (ciprofloxacin_Neisseria) en 32.7 s | RAM 187 MB
+2026-11-28 12:33:54 [PID 3898428] >>> INICIA: get_y_ordinal | RAM 187 MB
+2026-11-28 12:33:54 [PID 3898428]     Y: (234,) | clases: {'resistant': 171, 'susceptible': 63}
+2026-11-28 12:33:54 [PID 3898428] <<< TERMINA: get_y_ordinal en 0.0 s | RAM 187 MB
+2026-11-28 12:33:54 [PID 3898428] >>> INICIA: partición 80/20 sobre los conteos | RAM 187 MB
+2026-11-28 12:33:54 [PID 3898428]     train: (187, 7023103) {'resistant': 137, 'susceptible': 50} | test: (47, 7023103) {'resistant': 34, 'susceptible': 13}
+2026-11-28 12:33:54 [PID 3898428] <<< TERMINA: partición 80/20 sobre los conteos en 0.0 s | RAM 187 MB
+2026-11-28 12:33:54 [PID 3898428]     folds: [38, 38, 37, 37, 37] muestras de validación por fold
+2026-11-28 12:33:54 [PID 3898428] >>> INICIA: representación por fold (5 folds, SVD, n_comp=100) | RAM 187 MB
+fold 1: ajustando TF-IDF + SVD con 149 muestras
+fold 2: ajustando TF-IDF + SVD con 149 muestras
+fold 3: ajustando TF-IDF + SVD con 150 muestras
+fold 4: ajustando TF-IDF + SVD con 150 muestras
+fold 5: ajustando TF-IDF + SVD con 150 muestras
+2026-11-28 12:34:07 [PID 3898428] <<< TERMINA: representación por fold (5 folds, SVD, n_comp=100) en 12.7 s | RAM 240 MB
+2026-11-28 12:34:07 [PID 3898428] >>> INICIA: transforms2 con todo train (TF-IDF+SVD nuevos) | RAM 240 MB
+columnas conservadas: 36586 de 7023103
+tfidf hecho
+inicia svd
+terminó svd
+amr inicia
+2026-11-28 12:34:09 [PID 3898428] <<< TERMINA: transforms2 con todo train (TF-IDF+SVD nuevos) en 2.6 s | RAM 247 MB
+2026-11-28 12:34:09 [PID 3898428] >>> INICIA: transforms_test2 (test, solo transform) | RAM 247 MB
+2026-11-28 12:34:09 [PID 3898428] <<< TERMINA: transforms_test2 (test, solo transform) en 0.1 s | RAM 284 MB
+2026-11-28 12:34:09 [PID 3898428] >>> INICIA: entrenamiento (lsa) | RAM 284 MB
+Entrenando RandomForest...
+    RandomForest: score CV (f1_macro) = 0.8843 ± 0.0384 | {'max_depth': None, 'min_samples_split': 5, 'n_estimators': 100}
+Entrenando KNN...
+    KNN: score CV (f1_macro) = 0.9343 ± 0.0296 | {'n_neighbors': 7, 'weights': 'uniform'}
+Entrenando LogisticRegression...
+    LogisticRegression: score CV (f1_macro) = 0.9713 ± 0.0273 | {'C': 10, 'solver': 'liblinear'}
+Entrenando SVC...
+    SVC: score CV (f1_macro) = 0.9930 ± 0.0140 | {'C': 10, 'gamma': 'scale', 'kernel': 'linear'}
+Entrenando LASSO...
+    LASSO: score CV (f1_macro) = 0.9860 ± 0.0172 | {'C': 10, 'solver': 'liblinear'}
+2026-11-28 12:34:15 [PID 3898428] <<< TERMINA: entrenamiento (lsa) en 5.9 s | RAM 286 MB
+2026-11-28 12:34:15 [PID 3898428] >>> INICIA: evaluación en test (lsa) | RAM 286 MB
+===== KNN_ciprofloxacin_Neisseria_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.89      1.00      0.94        34
+ susceptible       1.00      0.69      0.82        13
+
+    accuracy                           0.91        47
+   macro avg       0.95      0.85      0.88        47
+weighted avg       0.92      0.91      0.91        47
+
+===== LASSO_ciprofloxacin_Neisseria_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.97      0.94      0.96        34
+ susceptible       0.86      0.92      0.89        13
+
+    accuracy                           0.94        47
+   macro avg       0.91      0.93      0.92        47
+weighted avg       0.94      0.94      0.94        47
+
+===== LogisticRegression_ciprofloxacin_Neisseria_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.97      0.97      0.97        34
+ susceptible       0.92      0.92      0.92        13
+
+    accuracy                           0.96        47
+   macro avg       0.95      0.95      0.95        47
+weighted avg       0.96      0.96      0.96        47
+
+===== RandomForest_ciprofloxacin_Neisseria_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.89      0.97      0.93        34
+ susceptible       0.90      0.69      0.78        13
+
+    accuracy                           0.89        47
+   macro avg       0.90      0.83      0.86        47
+weighted avg       0.89      0.89      0.89        47
+
+===== SVC_ciprofloxacin_Neisseria_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       1.00      0.97      0.99        34
+ susceptible       0.93      1.00      0.96        13
+
+    accuracy                           0.98        47
+   macro avg       0.96      0.99      0.97        47
+weighted avg       0.98      0.98      0.98        47
+
+Scores guardados en 'resultados_fenotipo/ciprofloxacin_Neisseria/scores_ciprofloxacin_Neisseria_lsa.txt'.
+2026-11-28 12:34:16 [PID 3898428]     CV y test (lsa):
+                                        Modelo Representación  CV mean   CV std  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+      RandomForest_ciprofloxacin_Neisseria_lsa            lsa 0.884285 0.038379  0.893617       0.888927    0.856093              0.894135           0.893617
+               KNN_ciprofloxacin_Neisseria_lsa            lsa 0.934296 0.029601  0.914894       0.909521    0.881313              0.923852           0.914894
+LogisticRegression_ciprofloxacin_Neisseria_lsa            lsa 0.971282 0.027306  0.957447       0.957447    0.946833              0.957447           0.957447
+               SVC_ciprofloxacin_Neisseria_lsa            lsa 0.992982 0.014035  0.978723       0.978959    0.974019              0.980243           0.978723
+             LASSO_ciprofloxacin_Neisseria_lsa            lsa 0.985965 0.017189  0.936170       0.936876    0.922056              0.938565           0.936170
+2026-11-28 12:34:16 [PID 3898428] <<< TERMINA: evaluación en test (lsa) en 1.2 s | RAM 291 MB
+2026-11-28 12:34:16 [PID 3898428] Resumen (ordenado por CV f1_macro):
+                                        Modelo Representación  CV mean   CV std  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               SVC_ciprofloxacin_Neisseria_lsa            lsa 0.992982 0.014035  0.978723       0.978959    0.974019              0.980243           0.978723
+             LASSO_ciprofloxacin_Neisseria_lsa            lsa 0.985965 0.017189  0.936170       0.936876    0.922056              0.938565           0.936170
+LogisticRegression_ciprofloxacin_Neisseria_lsa            lsa 0.971282 0.027306  0.957447       0.957447    0.946833              0.957447           0.957447
+               KNN_ciprofloxacin_Neisseria_lsa            lsa 0.934296 0.029601  0.914894       0.909521    0.881313              0.923852           0.914894
+      RandomForest_ciprofloxacin_Neisseria_lsa            lsa 0.884285 0.038379  0.893617       0.888927    0.856093              0.894135           0.893617
+2026-11-28 12:34:16 [PID 3898428] Resultados en /home/jupyter-franciscosantiago/resultados_fenotipo/ciprofloxacin_Neisseria
+2026-11-28 12:34:16 [PID 3898428] === SCRIPT COMPLETADO OK en 00:00:55 ===

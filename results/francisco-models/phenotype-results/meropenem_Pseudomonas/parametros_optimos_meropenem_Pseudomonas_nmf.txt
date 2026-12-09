@@ -1,0 +1,20 @@
+Modelo: RandomForest_meropenem_Pseudomonas_nmf
+Mejores parámetros: {'max_depth': None, 'min_samples_split': 10, 'n_estimators': 100}
+Mejor score (CV, accuracy): 0.6240
+----------------------------------------
+Modelo: KNN_meropenem_Pseudomonas_nmf
+Mejores parámetros: {'n_neighbors': 7, 'weights': 'uniform'}
+Mejor score (CV, accuracy): 0.6429
+----------------------------------------
+Modelo: LogisticRegression_meropenem_Pseudomonas_nmf
+Mejores parámetros: {'C': 10, 'solver': 'lbfgs'}
+Mejor score (CV, accuracy): 0.6323
+----------------------------------------
+Modelo: SVC_meropenem_Pseudomonas_nmf
+Mejores parámetros: {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Mejor score (CV, accuracy): 0.6428
+----------------------------------------
+Modelo: LASSO_meropenem_Pseudomonas_nmf
+Mejores parámetros: {'C': 10, 'solver': 'saga'}
+Mejor score (CV, accuracy): 0.6281
+----------------------------------------

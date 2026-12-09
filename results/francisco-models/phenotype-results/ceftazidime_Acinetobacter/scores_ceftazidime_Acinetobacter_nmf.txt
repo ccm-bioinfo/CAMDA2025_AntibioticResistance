@@ -1,0 +1,6 @@
+                                          Modelo  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_ceftazidime_Acinetobacter_nmf  0.859155       0.853454    0.739859              0.862430           0.859155
+             LASSO_ceftazidime_Acinetobacter_nmf  0.845070       0.834434    0.575862              0.827456           0.845070
+LogisticRegression_ceftazidime_Acinetobacter_nmf  0.816901       0.800858    0.548788              0.793319           0.816901
+      RandomForest_ceftazidime_Acinetobacter_nmf  0.704225       0.684831    0.466726              0.671262           0.704225
+               SVC_ceftazidime_Acinetobacter_nmf  0.830986       0.814905    0.560664              0.801863           0.830986

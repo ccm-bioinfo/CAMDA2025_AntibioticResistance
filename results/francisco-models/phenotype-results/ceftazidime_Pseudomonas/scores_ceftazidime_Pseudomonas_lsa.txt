@@ -1,0 +1,6 @@
+                                        Modelo  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_ceftazidime_Pseudomonas_lsa  0.620253       0.621350    0.619705              0.629613           0.620253
+             LASSO_ceftazidime_Pseudomonas_lsa  0.670886       0.669703    0.664379              0.669385           0.670886
+LogisticRegression_ceftazidime_Pseudomonas_lsa  0.677215       0.675696    0.670227              0.675545           0.677215
+      RandomForest_ceftazidime_Pseudomonas_lsa  0.651899       0.635710    0.624054              0.655166           0.651899
+               SVC_ceftazidime_Pseudomonas_lsa  0.645570       0.646371    0.642765              0.647997           0.645570

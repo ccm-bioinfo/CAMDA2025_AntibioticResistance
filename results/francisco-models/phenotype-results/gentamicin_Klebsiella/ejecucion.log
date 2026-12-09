@@ -1,0 +1,210 @@
+2026-11-28 15:43:39 [PID 3970596] Script iniciado: antibiótico=gentamicin | género=Klebsiella | n_comp=100 | NMF=False | folds=5 | scoring=f1_macro | n_jobs=32 | etiqueta=gentamicin_Klebsiella
+2026-11-28 15:43:39 [PID 3970596] Log en /home/jupyter-franciscosantiago/resultados_fenotipo/gentamicin_Klebsiella/ejecucion.log
+2026-11-28 15:43:39 [PID 3970596] >>> INICIA: get_data2 (carga de datos) | RAM 169 MB
+2026-11-28 15:43:39 [PID 3970596]     metadata: (29438, 11) | counts: (29438, 7023103)
+2026-11-28 15:43:39 [PID 3970596] <<< TERMINA: get_data2 (carga de datos) en 0.1 s | RAM 182 MB
+2026-11-28 15:43:39 [PID 3970596] >>> INICIA: sparse_fileter (gentamicin_Klebsiella) | RAM 182 MB
+2026-11-28 15:44:13 [PID 3970596]     metadata filtrada: (2964, 12) | counts filtrados: (2964, 7023103)
+2026-11-28 15:44:13 [PID 3970596] <<< TERMINA: sparse_fileter (gentamicin_Klebsiella) en 33.4 s | RAM 973 MB
+2026-11-28 15:44:13 [PID 3970596] >>> INICIA: get_y_ordinal | RAM 973 MB
+2026-11-28 15:44:13 [PID 3970596]     Y: (2964,) | clases: {'resistant': 1553, 'susceptible': 1411}
+2026-11-28 15:44:13 [PID 3970596] <<< TERMINA: get_y_ordinal en 0.0 s | RAM 973 MB
+2026-11-28 15:44:13 [PID 3970596] >>> INICIA: partición 80/20 sobre los conteos | RAM 973 MB
+2026-11-28 15:44:13 [PID 3970596]     train: (2371, 7023103) {'resistant': 1242, 'susceptible': 1129} | test: (593, 7023103) {'resistant': 311, 'susceptible': 282}
+2026-11-28 15:44:13 [PID 3970596] <<< TERMINA: partición 80/20 sobre los conteos en 0.6 s | RAM 974 MB
+2026-11-28 15:44:13 [PID 3970596]     folds: [475, 474, 474, 474, 474] muestras de validación por fold
+2026-11-28 15:44:13 [PID 3970596] >>> INICIA: representación por fold (5 folds, SVD, n_comp=100) | RAM 974 MB
+fold 1: ajustando TF-IDF + SVD con 1896 muestras
+2026-11-28 15:44:39 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:01:00 | RAM 3568 MB
+2026-11-28 15:45:39 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:02:00 | RAM 4945 MB
+2026-11-28 15:46:39 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:03:00 | RAM 4948 MB
+2026-11-28 15:47:40 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:04:00 | RAM 3718 MB
+2026-11-28 15:48:40 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:05:00 | RAM 3630 MB
+2026-11-28 15:49:40 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:06:00 | RAM 3232 MB
+2026-11-28 15:50:40 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:07:00 | RAM 4948 MB
+2026-11-28 15:51:40 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:08:00 | RAM 3680 MB
+2026-11-28 15:52:40 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:09:00 | RAM 4949 MB
+2026-11-28 15:53:40 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:10:00 | RAM 5444 MB
+fold 2: ajustando TF-IDF + SVD con 1897 muestras
+2026-11-28 15:54:40 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:11:00 | RAM 4149 MB
+2026-11-28 15:55:40 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:12:00 | RAM 5521 MB
+2026-11-28 15:56:40 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:13:00 | RAM 5524 MB
+2026-11-28 15:57:40 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:14:00 | RAM 4298 MB
+2026-11-28 15:58:40 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:15:00 | RAM 4210 MB
+2026-11-28 15:59:40 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:16:00 | RAM 5524 MB
+2026-11-28 16:00:40 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:17:01 | RAM 5524 MB
+2026-11-28 16:01:40 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:18:01 | RAM 5450 MB
+2026-11-28 16:02:40 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:19:01 | RAM 5413 MB
+2026-11-28 16:03:40 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:20:01 | RAM 5435 MB
+fold 3: ajustando TF-IDF + SVD con 1897 muestras
+2026-11-28 16:04:43 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:21:03 | RAM 4303 MB
+2026-11-28 16:05:43 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:22:03 | RAM 4270 MB
+2026-11-28 16:06:43 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:23:03 | RAM 4180 MB
+2026-11-28 16:07:43 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:24:03 | RAM 5529 MB
+2026-11-28 16:08:43 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:25:03 | RAM 5529 MB
+2026-11-28 16:09:43 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:26:03 | RAM 5142 MB
+2026-11-28 16:10:43 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:27:04 | RAM 4257 MB
+2026-11-28 16:11:43 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:28:04 | RAM 5529 MB
+2026-11-28 16:12:43 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:29:04 | RAM 5440 MB
+fold 4: ajustando TF-IDF + SVD con 1897 muestras
+Timeout (0:30:00)!
+Thread 0x000074e8815fe640 (most recent call first):
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 139 in latido
+  File "/miniconda3/lib/python3.9/threading.py", line 917 in run
+  File "/miniconda3/lib/python3.9/threading.py", line 980 in _bootstrap_inner
+  File "/miniconda3/lib/python3.9/threading.py", line 937 in _bootstrap
+
+Thread 0x000074e8e4c86740 (most recent call first):
+  File "/miniconda3/lib/python3.9/site-packages/scipy/sparse/_compressed.py", line 502 in _mul_multivector
+  File "/miniconda3/lib/python3.9/site-packages/scipy/sparse/_base.py", line 528 in _mul_dispatch
+  File "/miniconda3/lib/python3.9/site-packages/scipy/sparse/_base.py", line 623 in __matmul__
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/extmath.py", line 340 in randomized_range_finder
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/extmath.py", line 523 in randomized_svd
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/_param_validation.py", line 186 in wrapper
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_truncated_svd.py", line 246 in fit_transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/base.py", line 1474 in wrapper
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/_set_output.py", line 295 in wrapped
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_truncated_svd.py", line 209 in fit
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 425 in get_factorization
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 720 in cv_fold_representations
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 214 in <module>
+2026-11-28 16:13:43 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:30:04 | RAM 4142 MB
+2026-11-28 16:14:44 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:31:04 | RAM 5458 MB
+2026-11-28 16:15:44 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:32:04 | RAM 4265 MB
+2026-11-28 16:16:44 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:33:04 | RAM 4135 MB
+2026-11-28 16:17:44 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:34:04 | RAM 5461 MB
+2026-11-28 16:18:44 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:35:04 | RAM 5461 MB
+2026-11-28 16:19:45 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:36:05 | RAM 4273 MB
+2026-11-28 16:20:45 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:37:06 | RAM 4222 MB
+2026-11-28 16:21:45 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:38:06 | RAM 5461 MB
+2026-11-28 16:22:46 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:39:06 | RAM 5375 MB
+fold 5: ajustando TF-IDF + SVD con 1897 muestras
+2026-11-28 16:23:46 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:40:06 | RAM 4193 MB
+2026-11-28 16:24:46 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:41:06 | RAM 4046 MB
+2026-11-28 16:25:46 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:42:06 | RAM 5417 MB
+2026-11-28 16:26:46 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:43:06 | RAM 5417 MB
+2026-11-28 16:27:46 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:44:06 | RAM 4249 MB
+2026-11-28 16:28:46 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:45:06 | RAM 4188 MB
+2026-11-28 16:29:46 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:46:06 | RAM 3944 MB
+2026-11-28 16:30:46 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:47:06 | RAM 5417 MB
+2026-11-28 16:31:46 [PID 3970596] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:48:06 | RAM 5315 MB
+2026-11-28 16:32:28 [PID 3970596] <<< TERMINA: representación por fold (5 folds, SVD, n_comp=100) en 2894.9 s | RAM 1584 MB
+2026-11-28 16:32:28 [PID 3970596] >>> INICIA: transforms2 con todo train (TF-IDF+SVD nuevos) | RAM 1584 MB
+columnas conservadas: 1559365 de 7023103
+tfidf hecho
+inicia svd
+2026-11-28 16:32:46 [PID 3970596] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:49:06 | RAM 4764 MB
+2026-11-28 16:33:46 [PID 3970596] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:50:06 | RAM 6452 MB
+2026-11-28 16:34:46 [PID 3970596] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:51:06 | RAM 5085 MB
+2026-11-28 16:35:46 [PID 3970596] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:52:06 | RAM 6452 MB
+2026-11-28 16:36:46 [PID 3970596] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:53:07 | RAM 6452 MB
+2026-11-28 16:37:46 [PID 3970596] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:54:07 | RAM 5060 MB
+2026-11-28 16:38:46 [PID 3970596] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:55:07 | RAM 6452 MB
+2026-11-28 16:39:47 [PID 3970596] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:56:07 | RAM 5134 MB
+2026-11-28 16:40:47 [PID 3970596] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:57:07 | RAM 4527 MB
+2026-11-28 16:41:47 [PID 3970596] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:58:07 | RAM 7761 MB
+2026-11-28 16:42:47 [PID 3970596] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:59:07 | RAM 6358 MB
+terminó svd
+amr inicia
+Timeout (0:30:00)!
+Thread 0x000074e8815fe640 (most recent call first):
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 139 in latido
+  File "/miniconda3/lib/python3.9/threading.py", line 917 in run
+  File "/miniconda3/lib/python3.9/threading.py", line 980 in _bootstrap_inner
+  File "/miniconda3/lib/python3.9/threading.py", line 937 in _bootstrap
+
+Thread 0x000074e8e4c86740 (most recent call first):
+  File "/miniconda3/lib/python3.9/site-packages/scipy/sparse/_compressed.py", line 502 in _mul_multivector
+  File "/miniconda3/lib/python3.9/site-packages/scipy/sparse/_base.py", line 528 in _mul_dispatch
+  File "/miniconda3/lib/python3.9/site-packages/scipy/sparse/_base.py", line 623 in __matmul__
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/extmath.py", line 208 in safe_sparse_dot
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/decomposition/_truncated_svd.py", line 293 in transform
+  File "/miniconda3/lib/python3.9/site-packages/sklearn/utils/_set_output.py", line 295 in wrapped
+  File "/home/jupyter-franciscosantiago/new_camda_functions.py", line 580 in transforms2
+  File "/home/jupyter-franciscosantiago/Model_maker.py", line 225 in <module>
+2026-11-28 16:43:47 [PID 3970596] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 01:00:07 | RAM 6382 MB
+2026-11-28 16:44:05 [PID 3970596] <<< TERMINA: transforms2 con todo train (TF-IDF+SVD nuevos) en 696.9 s | RAM 1100 MB
+2026-11-28 16:44:05 [PID 3970596] >>> INICIA: transforms_test2 (test, solo transform) | RAM 1100 MB
+2026-11-28 16:44:19 [PID 3970596] <<< TERMINA: transforms_test2 (test, solo transform) en 14.3 s | RAM 1257 MB
+2026-11-28 16:44:19 [PID 3970596] >>> INICIA: entrenamiento (lsa) | RAM 1257 MB
+Entrenando RandomForest...
+    RandomForest: score CV (f1_macro) = 0.7580 ± 0.0057 | {'max_depth': 20, 'min_samples_split': 2, 'n_estimators': 50}
+Entrenando KNN...
+    KNN: score CV (f1_macro) = 0.7480 ± 0.0108 | {'n_neighbors': 7, 'weights': 'distance'}
+Entrenando LogisticRegression...
+    LogisticRegression: score CV (f1_macro) = 0.7308 ± 0.0094 | {'C': 10, 'solver': 'lbfgs'}
+Entrenando SVC...
+    SVC: score CV (f1_macro) = 0.7668 ± 0.0077 | {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Entrenando LASSO...
+    LASSO: score CV (f1_macro) = 0.7349 ± 0.0066 | {'C': 10, 'solver': 'saga'}
+2026-11-28 16:44:46 [PID 3970596] <<< TERMINA: entrenamiento (lsa) en 26.4 s | RAM 1262 MB
+2026-11-28 16:44:46 [PID 3970596] >>> INICIA: evaluación en test (lsa) | RAM 1262 MB
+===== KNN_gentamicin_Klebsiella_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.77      0.73      0.75       311
+ susceptible       0.72      0.77      0.74       282
+
+    accuracy                           0.75       593
+   macro avg       0.75      0.75      0.75       593
+weighted avg       0.75      0.75      0.75       593
+
+===== LASSO_gentamicin_Klebsiella_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.73      0.76      0.74       311
+ susceptible       0.72      0.69      0.70       282
+
+    accuracy                           0.73       593
+   macro avg       0.72      0.72      0.72       593
+weighted avg       0.72      0.73      0.72       593
+
+===== LogisticRegression_gentamicin_Klebsiella_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.73      0.77      0.75       311
+ susceptible       0.73      0.68      0.70       282
+
+    accuracy                           0.73       593
+   macro avg       0.73      0.73      0.73       593
+weighted avg       0.73      0.73      0.73       593
+
+===== RandomForest_gentamicin_Klebsiella_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.78      0.79      0.79       311
+ susceptible       0.76      0.76      0.76       282
+
+    accuracy                           0.77       593
+   macro avg       0.77      0.77      0.77       593
+weighted avg       0.77      0.77      0.77       593
+
+2026-11-28 16:44:47 [PID 3970596] [latido] vivo | paso: evaluación en test (lsa) | transcurrido 01:01:07 | RAM 1268 MB
+===== SVC_gentamicin_Klebsiella_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.78      0.78      0.78       311
+ susceptible       0.76      0.76      0.76       282
+
+    accuracy                           0.77       593
+   macro avg       0.77      0.77      0.77       593
+weighted avg       0.77      0.77      0.77       593
+
+Scores guardados en 'resultados_fenotipo/gentamicin_Klebsiella/scores_gentamicin_Klebsiella_lsa.txt'.
+2026-11-28 16:44:47 [PID 3970596]     CV y test (lsa):
+                                      Modelo Representación  CV mean   CV std  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+      RandomForest_gentamicin_Klebsiella_lsa            lsa 0.758008 0.005750  0.774030       0.773990    0.773411              0.773968           0.774030
+               KNN_gentamicin_Klebsiella_lsa            lsa 0.748016 0.010807  0.745363       0.745500    0.745290              0.747169           0.745363
+LogisticRegression_gentamicin_Klebsiella_lsa            lsa 0.730768 0.009363  0.728499       0.727790    0.726709              0.728588           0.728499
+               SVC_gentamicin_Klebsiella_lsa            lsa 0.766783 0.007673  0.774030       0.774030    0.773489              0.774030           0.774030
+             LASSO_gentamicin_Klebsiella_lsa            lsa 0.734907 0.006641  0.725126       0.724698    0.723741              0.724969           0.725126
+2026-11-28 16:44:47 [PID 3970596] <<< TERMINA: evaluación en test (lsa) en 1.5 s | RAM 1269 MB
+2026-11-28 16:44:47 [PID 3970596] Resumen (ordenado por CV f1_macro):
+                                      Modelo Representación  CV mean   CV std  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               SVC_gentamicin_Klebsiella_lsa            lsa 0.766783 0.007673  0.774030       0.774030    0.773489              0.774030           0.774030
+      RandomForest_gentamicin_Klebsiella_lsa            lsa 0.758008 0.005750  0.774030       0.773990    0.773411              0.773968           0.774030
+               KNN_gentamicin_Klebsiella_lsa            lsa 0.748016 0.010807  0.745363       0.745500    0.745290              0.747169           0.745363
+             LASSO_gentamicin_Klebsiella_lsa            lsa 0.734907 0.006641  0.725126       0.724698    0.723741              0.724969           0.725126
+LogisticRegression_gentamicin_Klebsiella_lsa            lsa 0.730768 0.009363  0.728499       0.727790    0.726709              0.728588           0.728499
+2026-11-28 16:44:47 [PID 3970596] Resultados en /home/jupyter-franciscosantiago/resultados_fenotipo/gentamicin_Klebsiella
+2026-11-28 16:44:47 [PID 3970596] === SCRIPT COMPLETADO OK en 01:01:07 ===

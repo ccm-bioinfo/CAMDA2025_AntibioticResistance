@@ -1,0 +1,20 @@
+Modelo: RandomForest_ciprofloxacin_Escherichia_lsa
+Mejores parámetros: {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 200}
+Mejor score (CV, f1_macro): 0.8707 ± 0.0190
+----------------------------------------
+Modelo: KNN_ciprofloxacin_Escherichia_lsa
+Mejores parámetros: {'n_neighbors': 3, 'weights': 'distance'}
+Mejor score (CV, f1_macro): 0.8699 ± 0.0164
+----------------------------------------
+Modelo: LogisticRegression_ciprofloxacin_Escherichia_lsa
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.8728 ± 0.0188
+----------------------------------------
+Modelo: SVC_ciprofloxacin_Escherichia_lsa
+Mejores parámetros: {'C': 10, 'gamma': 'scale', 'kernel': 'linear'}
+Mejor score (CV, f1_macro): 0.8895 ± 0.0255
+----------------------------------------
+Modelo: LASSO_ciprofloxacin_Escherichia_lsa
+Mejores parámetros: {'C': 100, 'solver': 'saga'}
+Mejor score (CV, f1_macro): 0.8942 ± 0.0197
+----------------------------------------

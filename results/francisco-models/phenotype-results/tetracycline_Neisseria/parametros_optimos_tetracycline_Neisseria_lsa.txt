@@ -1,0 +1,20 @@
+Modelo: RandomForest_tetracycline_Neisseria_lsa
+Mejores parámetros: {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 100}
+Mejor score (CV, f1_macro): 0.8983 ± 0.0251
+----------------------------------------
+Modelo: KNN_tetracycline_Neisseria_lsa
+Mejores parámetros: {'n_neighbors': 3, 'weights': 'uniform'}
+Mejor score (CV, f1_macro): 0.9160 ± 0.0266
+----------------------------------------
+Modelo: LogisticRegression_tetracycline_Neisseria_lsa
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.9080 ± 0.0301
+----------------------------------------
+Modelo: SVC_tetracycline_Neisseria_lsa
+Mejores parámetros: {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Mejor score (CV, f1_macro): 0.9271 ± 0.0215
+----------------------------------------
+Modelo: LASSO_tetracycline_Neisseria_lsa
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.9114 ± 0.0253
+----------------------------------------

@@ -1,0 +1,6 @@
+                                        Modelo  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_meropenem_Acinetobacter_nmf  0.791667       0.791527    0.759362              0.791512           0.791667
+             LASSO_meropenem_Acinetobacter_nmf  0.800000       0.799937    0.765479              0.800000           0.800000
+LogisticRegression_meropenem_Acinetobacter_nmf  0.783333       0.777552    0.712530              0.780365           0.783333
+      RandomForest_meropenem_Acinetobacter_nmf  0.700000       0.693093    0.628629              0.698645           0.700000
+               SVC_meropenem_Acinetobacter_nmf  0.800000       0.800000    0.765618              0.800000           0.800000

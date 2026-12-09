@@ -1,0 +1,8 @@
+              precision    recall  f1-score   support
+
+   resistant       0.70      0.74      0.72        88
+ susceptible       0.65      0.60      0.62        70
+
+    accuracy                           0.68       158
+   macro avg       0.67      0.67      0.67       158
+weighted avg       0.68      0.68      0.68       158

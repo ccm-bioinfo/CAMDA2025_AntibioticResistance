@@ -1,0 +1,6 @@
+                                      Modelo  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_meropenem_Escherichia_lsa  0.942308       0.939995    0.847507              0.939280           0.942308
+             LASSO_meropenem_Escherichia_lsa  0.903846       0.899992    0.745846              0.897381           0.903846
+LogisticRegression_meropenem_Escherichia_lsa  0.903846       0.899992    0.745846              0.897381           0.903846
+      RandomForest_meropenem_Escherichia_lsa  0.923077       0.905449    0.729167              0.929231           0.923077
+               SVC_meropenem_Escherichia_lsa  0.865385       0.876577    0.727341              0.894753           0.865385

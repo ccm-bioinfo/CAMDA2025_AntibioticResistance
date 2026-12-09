@@ -1,0 +1,20 @@
+Modelo: RandomForest_erythromycin_Staphylococcus_nmf
+Mejores parámetros: {'max_depth': None, 'min_samples_split': 10, 'n_estimators': 200}
+Mejor score (CV, accuracy): 0.7876 ± 0.0328
+----------------------------------------
+Modelo: KNN_erythromycin_Staphylococcus_nmf
+Mejores parámetros: {'n_neighbors': 7, 'weights': 'uniform'}
+Mejor score (CV, accuracy): 0.7541 ± 0.0184
+----------------------------------------
+Modelo: LogisticRegression_erythromycin_Staphylococcus_nmf
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, accuracy): 0.7683 ± 0.0180
+----------------------------------------
+Modelo: SVC_erythromycin_Staphylococcus_nmf
+Mejores parámetros: {'C': 1, 'gamma': 'scale', 'kernel': 'rbf'}
+Mejor score (CV, accuracy): 0.7815 ± 0.0142
+----------------------------------------
+Modelo: LASSO_erythromycin_Staphylococcus_nmf
+Mejores parámetros: {'C': 100, 'solver': 'liblinear'}
+Mejor score (CV, accuracy): 0.7825 ± 0.0244
+----------------------------------------

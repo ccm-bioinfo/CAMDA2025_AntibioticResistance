@@ -1,0 +1,6 @@
+                                          Modelo  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_ciprofloxacin_Escherichia_lsa  0.885542       0.885221    0.885037              0.888082           0.885542
+             LASSO_ciprofloxacin_Escherichia_lsa  0.879518       0.878403    0.878085              0.890224           0.879518
+LogisticRegression_ciprofloxacin_Escherichia_lsa  0.873494       0.872168    0.871815              0.885652           0.873494
+      RandomForest_ciprofloxacin_Escherichia_lsa  0.891566       0.890804    0.890549              0.899602           0.891566
+               SVC_ciprofloxacin_Escherichia_lsa  0.873494       0.872469    0.872153              0.882472           0.873494

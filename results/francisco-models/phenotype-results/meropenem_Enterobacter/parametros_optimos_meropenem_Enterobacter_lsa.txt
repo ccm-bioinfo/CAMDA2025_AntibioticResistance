@@ -1,0 +1,20 @@
+Modelo: RandomForest_meropenem_Enterobacter_lsa
+Mejores parámetros: {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 200}
+Mejor score (CV, f1_macro): 0.8145 ± 0.1099
+----------------------------------------
+Modelo: KNN_meropenem_Enterobacter_lsa
+Mejores parámetros: {'n_neighbors': 3, 'weights': 'distance'}
+Mejor score (CV, f1_macro): 0.7461 ± 0.1396
+----------------------------------------
+Modelo: LogisticRegression_meropenem_Enterobacter_lsa
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.7959 ± 0.0984
+----------------------------------------
+Modelo: SVC_meropenem_Enterobacter_lsa
+Mejores parámetros: {'C': 10, 'gamma': 'scale', 'kernel': 'linear'}
+Mejor score (CV, f1_macro): 0.8145 ± 0.1103
+----------------------------------------
+Modelo: LASSO_meropenem_Enterobacter_lsa
+Mejores parámetros: {'C': 10, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.8101 ± 0.1102
+----------------------------------------

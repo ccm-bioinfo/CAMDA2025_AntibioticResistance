@@ -1,0 +1,6 @@
+                                       Modelo  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_gentamicin_Escherichia_lsa  0.750951       0.746214    0.729851              0.747755           0.750951
+             LASSO_gentamicin_Escherichia_lsa  0.754753       0.752063    0.737459              0.751880           0.754753
+LogisticRegression_gentamicin_Escherichia_lsa  0.743346       0.738465    0.721603              0.739780           0.743346
+      RandomForest_gentamicin_Escherichia_lsa  0.779468       0.773742    0.758199              0.778879           0.779468
+               SVC_gentamicin_Escherichia_lsa  0.783270       0.779305    0.765179              0.781552           0.783270

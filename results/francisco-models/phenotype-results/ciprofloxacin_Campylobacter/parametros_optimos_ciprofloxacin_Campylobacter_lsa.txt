@@ -1,0 +1,20 @@
+Modelo: RandomForest_ciprofloxacin_Campylobacter_lsa
+Mejores parámetros: {'max_depth': 10, 'min_samples_split': 5, 'n_estimators': 50}
+Mejor score (CV, f1_macro): 0.8077 ± 0.0423
+----------------------------------------
+Modelo: KNN_ciprofloxacin_Campylobacter_lsa
+Mejores parámetros: {'n_neighbors': 3, 'weights': 'distance'}
+Mejor score (CV, f1_macro): 0.8267 ± 0.0354
+----------------------------------------
+Modelo: LogisticRegression_ciprofloxacin_Campylobacter_lsa
+Mejores parámetros: {'C': 1, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.7961 ± 0.0349
+----------------------------------------
+Modelo: SVC_ciprofloxacin_Campylobacter_lsa
+Mejores parámetros: {'C': 10, 'gamma': 'scale', 'kernel': 'rbf'}
+Mejor score (CV, f1_macro): 0.8259 ± 0.0352
+----------------------------------------
+Modelo: LASSO_ciprofloxacin_Campylobacter_lsa
+Mejores parámetros: {'C': 100, 'solver': 'liblinear'}
+Mejor score (CV, f1_macro): 0.8181 ± 0.0318
+----------------------------------------

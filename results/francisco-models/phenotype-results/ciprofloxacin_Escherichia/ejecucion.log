@@ -1,0 +1,132 @@
+2026-11-28 13:15:40 [PID 3916272] Script iniciado: antibiótico=ciprofloxacin | género=Escherichia | n_comp=100 | NMF=False | folds=5 | scoring=f1_macro | n_jobs=32 | etiqueta=ciprofloxacin_Escherichia
+2026-11-28 13:15:40 [PID 3916272] Log en /home/jupyter-franciscosantiago/resultados_fenotipo/ciprofloxacin_Escherichia/ejecucion.log
+2026-11-28 13:15:40 [PID 3916272] >>> INICIA: get_data2 (carga de datos) | RAM 168 MB
+2026-11-28 13:15:40 [PID 3916272]     metadata: (29438, 11) | counts: (29438, 7023103)
+2026-11-28 13:15:40 [PID 3916272] <<< TERMINA: get_data2 (carga de datos) en 0.1 s | RAM 181 MB
+2026-11-28 13:15:40 [PID 3916272] >>> INICIA: sparse_fileter (ciprofloxacin_Escherichia) | RAM 181 MB
+2026-11-28 13:16:11 [PID 3916272]     metadata filtrada: (829, 12) | counts filtrados: (829, 7023103)
+2026-11-28 13:16:11 [PID 3916272] <<< TERMINA: sparse_fileter (ciprofloxacin_Escherichia) en 30.4 s | RAM 393 MB
+2026-11-28 13:16:11 [PID 3916272] >>> INICIA: get_y_ordinal | RAM 393 MB
+2026-11-28 13:16:11 [PID 3916272]     Y: (829,) | clases: {'susceptible': 425, 'resistant': 404}
+2026-11-28 13:16:11 [PID 3916272] <<< TERMINA: get_y_ordinal en 0.0 s | RAM 393 MB
+2026-11-28 13:16:11 [PID 3916272] >>> INICIA: partición 80/20 sobre los conteos | RAM 393 MB
+2026-11-28 13:16:11 [PID 3916272]     train: (663, 7023103) {'susceptible': 340, 'resistant': 323} | test: (166, 7023103) {'susceptible': 85, 'resistant': 81}
+2026-11-28 13:16:11 [PID 3916272] <<< TERMINA: partición 80/20 sobre los conteos en 0.1 s | RAM 394 MB
+2026-11-28 13:16:11 [PID 3916272]     folds: [133, 133, 133, 132, 132] muestras de validación por fold
+2026-11-28 13:16:11 [PID 3916272] >>> INICIA: representación por fold (5 folds, SVD, n_comp=100) | RAM 394 MB
+fold 1: ajustando TF-IDF + SVD con 530 muestras
+2026-11-28 13:16:40 [PID 3916272] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:01:00 | RAM 1546 MB
+2026-11-28 13:17:40 [PID 3916272] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:02:00 | RAM 1444 MB
+2026-11-28 13:18:40 [PID 3916272] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:03:00 | RAM 2295 MB
+fold 2: ajustando TF-IDF + SVD con 530 muestras
+2026-11-28 13:19:40 [PID 3916272] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:04:00 | RAM 3003 MB
+2026-11-28 13:20:40 [PID 3916272] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:05:00 | RAM 2867 MB
+2026-11-28 13:21:40 [PID 3916272] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:06:00 | RAM 2941 MB
+fold 3: ajustando TF-IDF + SVD con 530 muestras
+2026-11-28 13:22:40 [PID 3916272] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:07:00 | RAM 3010 MB
+2026-11-28 13:23:41 [PID 3916272] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:08:00 | RAM 2387 MB
+fold 4: ajustando TF-IDF + SVD con 531 muestras
+2026-11-28 13:24:41 [PID 3916272] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:09:00 | RAM 3017 MB
+2026-11-28 13:25:41 [PID 3916272] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:10:00 | RAM 2916 MB
+2026-11-28 13:26:41 [PID 3916272] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:11:00 | RAM 3017 MB
+fold 5: ajustando TF-IDF + SVD con 531 muestras
+2026-11-28 13:27:41 [PID 3916272] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:12:00 | RAM 3028 MB
+2026-11-28 13:28:41 [PID 3916272] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:13:00 | RAM 2388 MB
+2026-11-28 13:29:41 [PID 3916272] [latido] vivo | paso: representación por fold (5 folds, SVD, n_comp=100) | transcurrido 00:14:00 | RAM 2970 MB
+2026-11-28 13:29:42 [PID 3916272] <<< TERMINA: representación por fold (5 folds, SVD, n_comp=100) en 811.8 s | RAM 1000 MB
+2026-11-28 13:29:42 [PID 3916272] >>> INICIA: transforms2 con todo train (TF-IDF+SVD nuevos) | RAM 1000 MB
+columnas conservadas: 926587 de 7023103
+tfidf hecho
+inicia svd
+2026-11-28 13:30:41 [PID 3916272] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:15:00 | RAM 3196 MB
+2026-11-28 13:31:41 [PID 3916272] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:16:00 | RAM 2110 MB
+2026-11-28 13:32:41 [PID 3916272] [latido] vivo | paso: transforms2 con todo train (TF-IDF+SVD nuevos) | transcurrido 00:17:00 | RAM 3973 MB
+terminó svd
+amr inicia
+2026-11-28 13:33:30 [PID 3916272] <<< TERMINA: transforms2 con todo train (TF-IDF+SVD nuevos) en 227.4 s | RAM 1009 MB
+2026-11-28 13:33:30 [PID 3916272] >>> INICIA: transforms_test2 (test, solo transform) | RAM 1009 MB
+2026-11-28 13:33:34 [PID 3916272] <<< TERMINA: transforms_test2 (test, solo transform) en 4.1 s | RAM 987 MB
+2026-11-28 13:33:34 [PID 3916272] >>> INICIA: entrenamiento (lsa) | RAM 987 MB
+Entrenando RandomForest...
+    RandomForest: score CV (f1_macro) = 0.8707 ± 0.0190 | {'max_depth': None, 'min_samples_split': 2, 'n_estimators': 200}
+Entrenando KNN...
+2026-11-28 13:33:41 [PID 3916272] [latido] vivo | paso: entrenamiento (lsa) | transcurrido 00:18:01 | RAM 992 MB
+    KNN: score CV (f1_macro) = 0.8699 ± 0.0164 | {'n_neighbors': 3, 'weights': 'distance'}
+Entrenando LogisticRegression...
+    LogisticRegression: score CV (f1_macro) = 0.8728 ± 0.0188 | {'C': 10, 'solver': 'liblinear'}
+Entrenando SVC...
+    SVC: score CV (f1_macro) = 0.8895 ± 0.0255 | {'C': 10, 'gamma': 'scale', 'kernel': 'linear'}
+Entrenando LASSO...
+/miniconda3/lib/python3.9/site-packages/sklearn/linear_model/_sag.py:350: ConvergenceWarning: The max_iter was reached which means the coef_ did not converge
+  warnings.warn(
+    LASSO: score CV (f1_macro) = 0.8942 ± 0.0197 | {'C': 100, 'solver': 'saga'}
+2026-11-28 13:33:45 [PID 3916272] <<< TERMINA: entrenamiento (lsa) en 11.2 s | RAM 992 MB
+2026-11-28 13:33:45 [PID 3916272] >>> INICIA: evaluación en test (lsa) | RAM 992 MB
+===== KNN_ciprofloxacin_Escherichia_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.92      0.84      0.88        81
+ susceptible       0.86      0.93      0.89        85
+
+    accuracy                           0.89       166
+   macro avg       0.89      0.88      0.89       166
+weighted avg       0.89      0.89      0.89       166
+
+===== LASSO_ciprofloxacin_Escherichia_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.96      0.79      0.86        81
+ susceptible       0.83      0.96      0.89        85
+
+    accuracy                           0.88       166
+   macro avg       0.89      0.88      0.88       166
+weighted avg       0.89      0.88      0.88       166
+
+===== LogisticRegression_ciprofloxacin_Escherichia_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.95      0.78      0.86        81
+ susceptible       0.82      0.96      0.89        85
+
+    accuracy                           0.87       166
+   macro avg       0.89      0.87      0.87       166
+weighted avg       0.89      0.87      0.87       166
+
+===== RandomForest_ciprofloxacin_Escherichia_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.96      0.81      0.88        81
+ susceptible       0.85      0.96      0.90        85
+
+    accuracy                           0.89       166
+   macro avg       0.90      0.89      0.89       166
+weighted avg       0.90      0.89      0.89       166
+
+===== SVC_ciprofloxacin_Escherichia_lsa =====
+              precision    recall  f1-score   support
+
+   resistant       0.94      0.79      0.86        81
+ susceptible       0.83      0.95      0.89        85
+
+    accuracy                           0.87       166
+   macro avg       0.88      0.87      0.87       166
+weighted avg       0.88      0.87      0.87       166
+
+Scores guardados en 'resultados_fenotipo/ciprofloxacin_Escherichia/scores_ciprofloxacin_Escherichia_lsa.txt'.
+2026-11-28 13:33:47 [PID 3916272]     CV y test (lsa):
+                                          Modelo Representación  CV mean   CV std  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+      RandomForest_ciprofloxacin_Escherichia_lsa            lsa 0.870679 0.018967  0.891566       0.890804    0.890549              0.899602           0.891566
+               KNN_ciprofloxacin_Escherichia_lsa            lsa 0.869872 0.016415  0.885542       0.885221    0.885037              0.888082           0.885542
+LogisticRegression_ciprofloxacin_Escherichia_lsa            lsa 0.872802 0.018763  0.873494       0.872168    0.871815              0.885652           0.873494
+               SVC_ciprofloxacin_Escherichia_lsa            lsa 0.889542 0.025484  0.873494       0.872469    0.872153              0.882472           0.873494
+             LASSO_ciprofloxacin_Escherichia_lsa            lsa 0.894152 0.019741  0.879518       0.878403    0.878085              0.890224           0.879518
+2026-11-28 13:33:47 [PID 3916272] <<< TERMINA: evaluación en test (lsa) en 1.4 s | RAM 1002 MB
+2026-11-28 13:33:47 [PID 3916272] Resumen (ordenado por CV f1_macro):
+                                          Modelo Representación  CV mean   CV std  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+             LASSO_ciprofloxacin_Escherichia_lsa            lsa 0.894152 0.019741  0.879518       0.878403    0.878085              0.890224           0.879518
+               SVC_ciprofloxacin_Escherichia_lsa            lsa 0.889542 0.025484  0.873494       0.872469    0.872153              0.882472           0.873494
+LogisticRegression_ciprofloxacin_Escherichia_lsa            lsa 0.872802 0.018763  0.873494       0.872168    0.871815              0.885652           0.873494
+      RandomForest_ciprofloxacin_Escherichia_lsa            lsa 0.870679 0.018967  0.891566       0.890804    0.890549              0.899602           0.891566
+               KNN_ciprofloxacin_Escherichia_lsa            lsa 0.869872 0.016415  0.885542       0.885221    0.885037              0.888082           0.885542
+2026-11-28 13:33:47 [PID 3916272] Resultados en /home/jupyter-franciscosantiago/resultados_fenotipo/ciprofloxacin_Escherichia
+2026-11-28 13:33:47 [PID 3916272] === SCRIPT COMPLETADO OK en 00:18:06 ===

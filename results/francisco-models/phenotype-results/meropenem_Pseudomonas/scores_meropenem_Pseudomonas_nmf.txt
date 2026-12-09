@@ -1,0 +1,6 @@
+                                      Modelo  Accuracy  F1 (weighted)  F1 (macro)  Precision (weighted)  Recall (weighted)
+               KNN_meropenem_Pseudomonas_nmf  0.591667       0.563719    0.412340              0.542686           0.591667
+             LASSO_meropenem_Pseudomonas_nmf  0.608333       0.587094    0.470415              0.606133           0.608333
+LogisticRegression_meropenem_Pseudomonas_nmf  0.625000       0.597405    0.480528              0.668876           0.625000
+      RandomForest_meropenem_Pseudomonas_nmf  0.708333       0.674174    0.494632              0.644646           0.708333
+               SVC_meropenem_Pseudomonas_nmf  0.608333       0.595128    0.469690              0.587769           0.608333
